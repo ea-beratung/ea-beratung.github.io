@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="13.12. 00:40";</script>
+<script>window.TEA_VER="13.12. 00:55";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1312,6 +1312,14 @@ svg .ai-h{transform:none}
 .if3 .c b{display:block;font-family:"Source Serif 4",Georgia,serif;line-height:1.1}.if3 .c small{font-size:11.5px;color:var(--ink-soft)}
 .if3 .c.f b{font-size:24px;color:#4F7A5E}.if3 .c.h b{font-size:30px}.if3 .c.m{background:#FBF1EE;border:2px solid #C9776A;border-radius:12px;padding:6px}.if3 .c.m b{font-size:38px;color:#8E3B2F}
 @media (max-width:860px){.if3 .hd{display:none}.if3 .row{grid-template-columns:1fr 1fr 1fr}.if3 .row>i{display:none}.if3 .it{grid-column:1/-1}}
+.rl-prep2{margin:0 0 16px;border:2px solid var(--accent);border-radius:18px;background:#fff;overflow:hidden}
+.rl-prep2>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 20px;background:linear-gradient(135deg,#FBF4E6,#F3E6CC)}
+.rl-prep2>summary::-webkit-details-marker{display:none}
+.rl-prep2 .ic{font-size:28px}.rl-prep2 .tx{flex:1}.rl-prep2 .tx b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:22px}.rl-prep2 .tx small{font-size:13px;color:var(--ink-soft)}
+.rl-prep2 em{font-style:normal;font-size:13px;font-weight:800;border-radius:999px;padding:5px 12px}.rl-prep2 em.ok{background:#E3F0E6;color:#2F6B45}.rl-prep2 em.todo{background:#FBF1D3;color:#7A5B12}
+.rl-prep2 .ch{font-style:normal;font-size:20px;color:var(--accent-deep);transition:transform .2s}.rl-prep2[open] .ch{transform:rotate(180deg)}
+.rl-prep2>#rlCard{margin:0;border:0;border-radius:0;box-shadow:none}
+@media screen{#rlCard .rl-rv,#rlCard .rl-bar,#rlCard #rlLeg,#rlCard .vr-kpis,#rlAha,#rlReal,#rlCard .rl-life,#rlCard .rl-leib,#rlCard .rl-avx,#rlCard .rl-prog,#rlCard .rl-act,#rlTaxEmpty,#rlTaxBody,#rlWow,#rlCard .rl-tchart,#rlBavBox,#rlAvdBox,#rlPrivBox,#rlInfOut{display:none!important}}
 /* ===== Gesprächsmodus ===== */
 .gs-launch{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--accent);border-radius:18px;padding:22px 26px;margin-bottom:22px}
 .gs-launch h2{margin:2px 0 4px;font-size:24px}.gs-launch p{margin:0;color:var(--ink-soft);font-size:14px}
@@ -3195,24 +3203,8 @@ setTopic(topic);
 <section class="wrap rl-sec">
   <details class="rl-set no-print" id="rlSet"><summary><span class="ic">⚙</span> Einstellungen <em id="rlSetSum"></em></summary>
   <div class="rl-selbar"><div class="row"><span>Schichten</span><button type="button" data-s="basis">Basisrente</button><button type="button" data-s="bav">Betriebsrente (bAV)</button><button type="button" data-s="avd">Altersvorsorgedepot</button><button type="button" data-s="priv">Private Vorsorge</button></div><div class="row"><span>Bausteine</span><button type="button" id="rlDwOn" class="rl-xt">Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt">Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt">Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt">Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt">Dynamik</button></div><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan.</em></div></details>
-  <div class="gs-launch no-print">
-    <div class="grow"><div class="eyebrow">Gespräch mit dem Mandanten</div><h2>Dein Ruhestandsplan – Schritt für Schritt</h2><p>Zahlen unten vorbereiten – dann im Vollbild gemeinsam durchgehen. Pfeiltasten zum Blättern, „N“ für den Sprechzettel.</p></div>
-    <button class="btn" type="button" id="gsStart">▶ Gespräch starten</button>
-    <button class="btn ghost" type="button" id="ctBtn">Ruhestandsplan drucken</button>
-    <button class="btn ghost rg-open" type="button">Spielregeln</button>
-  </div>
-  <section id="rlCert" aria-hidden="true">
-    <div class="ct-eb">◆ #TeamErfolgsakademie ◆</div>
-    <div class="ct-h">Dein Ruhestandsplan</div>
-    <div class="ct-for" id="ctFor"></div><div class="ct-date" id="ctDate"></div>
-    <div class="ct-k"><div><span>Dein Wunsch</span><b id="ctWish"></b></div><div><span>Schon da</span><b id="ctGes"></b></div><div class="r"><span>Deine Lücke</span><b id="ctGap"></b></div><div class="g"><span>Mit Plan</span><b id="ctLeib"></b></div></div>
-    <table class="ct-t"><tbody id="ctItems"></tbody></table>
-    <div class="ct-day"><div class="a">Für</div><b id="ctDay"></b><div class="c">am Tag bleibt dein Lebensstandard – ein Leben lang.</div><div class="a" id="ctMonth"></div></div>
-    <div class="ct-why" id="ctWhyBox"><small>Mein Warum</small><span id="ctWhy"></span></div>
-    <div class="sigs rl-sigs print-only" style="display:none"><div>Ort, Datum</div><div>Unterschrift Mandant</div><div>Unterschrift Vermögensberater</div></div>
-    <div class="ct-ass" id="ctAss"></div>
-  </section>
-  <section class="card" id="rlCard">
+  <details class="rl-prep2" id="rlPrep"><summary><span class="ic">📝</span><span class="tx"><b>Vorbereitung – vor dem Termin ausfüllen</b><small>Zahlen aus der Analyse · Renteninfo · Beiträge &amp; Werte laut Angebot</small></span><i class="ch">▾</i></summary>
+<section class="card" id="rlCard">
     <div class="eyebrow">Reicht dein Einkommen im Ruhestand?</div>
     <h2>Deine Vorsorgelücke</h2>
     <p class="sub">Vier Zahlen genügen. Danach siehst du, was im Alter fehlt und was es kostet, die Lücke zu schließen.</p>
@@ -3427,6 +3419,25 @@ setTopic(topic);
     </div>
     <p class="fi-note" data-rv="6" style="margin-top:10px">Schätzung, keine Rentenauskunft. Gesetzliche Rente über Entgeltpunkte (aktueller Rentenwert 42,52 €, Durchschnittsentgelt 2026 51.944 €, Beitragsjahre ab 22, Beitragsbemessungsgrenze beachtet), abzüglich ca. 17 % für Kranken-/Pflegeversicherung und Steuer. Alle Beträge in heutiger Kaufkraft; die gesetzliche Rente wächst mit der gewählten Rentenanpassung (Lohnentwicklung), Kaufkraftverlust entsteht, wenn die Inflation darüber liegt. Beträge mit „lt. Angebot“ stammen aus dem Angebot des Anbieters (zum Ruhestand, in heutige Kaufkraft umgerechnet); alle anderen sind Modellrechnungen ohne Kosten. Sparrate und Beiträge mit der gewählten Rendite und Inflation (gleichbleibende Monatsbeiträge), Auszahlung bis zum gewählten Alter mit 1 % realer Verzinsung. Ohne Kosten und Steuern im Ruhestand; Förderung bei Basisrente (Steuer), bAV (Steuer, Sozialabgaben, Arbeitgeber) und Altersvorsorgedepot (Grund-, Kinderzulage, Einsteigerbonus nach dem Altersvorsorgereformgesetz, ab 2027; ohne Günstigerprüfung) gerechnet. Steuer-Hebel nach Tarif § 32a EStG 2026 inkl. Soli, Erstattung konstant, Einkommen gleichbleibend. Die Basisrente wird als lebenslanges Einkommen ausgezahlt und ist im Alter steuerpflichtig (Anteil steigt bis 2058 auf 100 %). Das Steuer-Depot bleibt frei verfügbar. bAV: Entgeltumwandlung bis 8 % BBG steuerfrei, bis 4 % sozialabgabenfrei (2026: 4.056 €/Jahr), 15 % Arbeitgeberzuschuss; senkt die gesetzliche Rente leicht, bAV-Rente später steuer- und KV-pflichtig.</p>
   </section>
+</details>
+<div class="gs-launch no-print">
+    <div class="grow"><div class="eyebrow">Gespräch mit dem Mandanten</div><h2>Dein Ruhestandsplan – Schritt für Schritt</h2><p>Zahlen oben in der Vorbereitung eintragen – dann im Vollbild gemeinsam durchgehen. Pfeiltasten zum Blättern, „N“ für den Sprechzettel.</p></div>
+    <button class="btn" type="button" id="gsStart">▶ Gespräch starten</button>
+    <button class="btn ghost" type="button" id="ctBtn">Ruhestandsplan drucken</button>
+    <button class="btn ghost rg-open" type="button">Spielregeln</button>
+  </div>
+  <section id="rlCert" aria-hidden="true">
+    <div class="ct-eb">◆ #TeamErfolgsakademie ◆</div>
+    <div class="ct-h">Dein Ruhestandsplan</div>
+    <div class="ct-for" id="ctFor"></div><div class="ct-date" id="ctDate"></div>
+    <div class="ct-k"><div><span>Dein Wunsch</span><b id="ctWish"></b></div><div><span>Schon da</span><b id="ctGes"></b></div><div class="r"><span>Deine Lücke</span><b id="ctGap"></b></div><div class="g"><span>Mit Plan</span><b id="ctLeib"></b></div></div>
+    <table class="ct-t"><tbody id="ctItems"></tbody></table>
+    <div class="ct-day"><div class="a">Für</div><b id="ctDay"></b><div class="c">am Tag bleibt dein Lebensstandard – ein Leben lang.</div><div class="a" id="ctMonth"></div></div>
+    <div class="ct-why" id="ctWhyBox"><small>Mein Warum</small><span id="ctWhy"></span></div>
+    <div class="sigs rl-sigs print-only" style="display:none"><div>Ort, Datum</div><div>Unterschrift Mandant</div><div>Unterschrift Vermögensberater</div></div>
+    <div class="ct-ass" id="ctAss"></div>
+  </section>
+  
 </section>
 
 <section class="input-card">
@@ -4221,7 +4232,7 @@ setTopic(topic);
     var COL={ges:["#A39C92","Gesetzliche Rente","1. Schicht"],basis:["#6E5229","Basisrente","1. Schicht"],bav:["#8E6C38","bAV","2. Schicht"],riester:["#B8955A","Riester","2. Schicht"],privat:["#D9C39A","Privat","3. Schicht"],avd:["#9C7A3C","Altersvorsorgedepot","2. Schicht"],prente:["#A8772F","Private Rente","3. Schicht"],depot:["#3F3A33","Depot","Vermögen"],stdepot:["#4F6B5A","Steuer-Depot","Vermögen"]};
     var E=function(n){ return fmtEUR.format(Math.round(n)); };
     function save(){ try{ localStorage.setItem(K,JSON.stringify(v)); }catch(e){} }
-    function fill(){ Object.keys(F).forEach(function(k){ F[k].value = ((k==="info"||k==="zve"||k==="wishE"||k==="kids"||k.charAt(0)==="a"&&k!=="age") && !v[k]) ? "" : fmtNum.format(v[k]); }); $("rlConv").checked=!!v.conv; $("rlReinv").checked=!!v.reinv; chipsOn(); }
+    function fill(){ Object.keys(F).forEach(function(k){ F[k].value = ((k==="info"||k==="zve"||k==="wishE"||k==="kids"||k.charAt(0)==="a"&&k!=="age"||k==="kPriv") && !v[k]) ? "" : fmtNum.format(v[k]); }); $("rlConv").checked=!!v.conv; $("rlReinv").checked=!!v.reinv; chipsOn(); }
     function chipsOn(){ [].forEach.call(document.querySelectorAll("#rlCard .vr-chips"),function(ch){ var key={rlRet:"ret",rlWish:"wish",rlNiv:"niv",rlBis:"bis",rlStat:"status",rlFam:"fam",rlKi:"kirche",rlInf:"inf",rlZins:"zins",rlAdj:"adj",rlLifeAge:"lifeAge",rlGar:"gar"}[ch.dataset.for];
       [].forEach.call(ch.children,function(b){ var on=String(b.dataset.v)===String(v[key]); b.classList.toggle("on",on); b.style.background=on?"var(--primary)":""; b.style.color=on?"#fff":""; b.style.borderColor=on?"var(--primary)":""; }); }); }
     function vr(){ return {z:v.zins/100, i:v.inf/100}; }
@@ -7511,5 +7522,6 @@ module.exports = QRCode;
 })();
 </script>
 <script>(function(){ var d=document.getElementById("rlSet"); if(!d) return; function upd(){ var a=d.querySelectorAll("[data-s].on").length, b=d.querySelectorAll(".rl-xt.on").length; document.getElementById("rlSetSum").textContent="· "+a+" Schichten, "+b+" Bausteine aktiv"; } d.addEventListener("click",function(){ setTimeout(upd,30); }); setTimeout(upd,300); })();</script>
+<script>(function(){ var d=document.getElementById("rlPrep"); if(!d) return; function st(){ return; var n=document.getElementById("rlNetto"), e=document.getElementById("rlPrepSt"); var ok=n&&String(n.value).replace(/[^0-9]/g,"")!==""&&String(n.value).replace(/[^0-9]/g,"")!=="0"; e.className=ok?"ok":"todo"; e.textContent=ok?"✓ vorbereitet":"noch ausfüllen"; } d.addEventListener("input",st); d.addEventListener("toggle",st); setTimeout(st,400); window.addEventListener("beforeprint",function(){ d.open=true; }); })();</script>
 </body>
 </html>
