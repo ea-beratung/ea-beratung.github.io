@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="12.12. 10:25";</script>
+<script>window.TEA_VER="12.12. 13:50";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1168,6 +1168,23 @@ body.gs-on{overflow:hidden}body.gs-on #gs{display:flex}
 .gs-eb{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 .gs-h{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(28px,4vw,50px);line-height:1.12;color:var(--ink);margin:0 0 10px}
 .gs-h.xl{font-size:clamp(44px,7vw,92px)}
+.dw-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;margin:22px auto 0}
+.dw-c{border:1.5px solid var(--line);border-radius:20px;background:#fff;padding:16px 14px 14px}
+.dw-c small{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.dw-c .ppl{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:74px;margin:10px 0 6px}
+.dw-c i{display:inline-block;width:24px;height:40px;line-height:0}.dw-c i svg{width:100%;height:100%}
+.dw-c i.w{fill:var(--primary);animation:kvPop .5s both}.dw-c i.part{opacity:.3}
+.dw-c i.rt{width:34px;height:56px;fill:#A39C92}.dw-c .eq{font-size:11px;font-weight:700;color:var(--ink-faint);margin:0 6px 14px;text-transform:uppercase;letter-spacing:.08em}
+.dw-c b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,4vw,52px);line-height:1.05}
+.dw-c>span{display:block;font-size:13px;color:var(--ink-soft)}.dw-c em{display:block;font-style:normal;font-size:14px;font-weight:700;margin-top:8px;color:var(--accent-deep)}
+.dw-c.bad{border:2px solid #C9776A;background:#FBF1EE}.dw-c.bad b,.dw-c.bad em{color:#8E3B2F}
+.dw-claim{margin:20px auto 0;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.4vw,28px)}.dw-claim b{color:var(--accent-deep)}
+.dw-ch{width:100%;max-width:980px;height:auto;display:block;margin:4px auto 0}.dw-ch text{font-family:Inter,Arial,sans-serif}
+.dw-line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dwDraw 2.4s .2s ease-out forwards}@keyframes dwDraw{to{stroke-dashoffset:0}}
+.dw-st{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:820px;margin:10px auto 0}
+.dw-st>div{border:2px solid #C9776A;background:#FBF1EE;border-radius:18px;padding:12px 14px}
+.dw-st b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.6vw,44px);line-height:1.05;color:#8E3B2F}.dw-st span{display:block;font-size:14.5px}.dw-st small{display:block;font-size:11px;color:var(--ink-faint);margin-top:4px}
+@media (max-width:800px){.dw-g,.dw-st{grid-template-columns:1fr}}
 .gold{color:var(--accent-deep)}.red{color:var(--warn-ink)!important}
 .gs-sub{font-size:clamp(18px,2vw,24px);font-weight:600;color:var(--accent-deep);margin:10px 0}
 .gs-p{font-size:clamp(16px,1.7vw,21px);color:var(--ink-soft);max-width:760px;margin:10px auto;line-height:1.5}.gs-p b{color:var(--ink)}
@@ -3010,7 +3027,7 @@ setTopic(topic);
     </div>
     <div class="rl-prin"><div class="n">Unser Prinzip</div><div><b>Erst lebenslanges Einkommen – dann Vermögen.</b> Die laufenden Kosten im Ruhestand decken wir mit lebenslangem Einkommen – das fließt, egal wie alt du wirst. Alles darüber ist Vermögen: Depot, Immobilien, Edelmetalle.</div></div></div></div>
 <section class="wrap rl-sec">
-  <div class="rl-selbar no-print"><span>Heute im Gespräch:</span><button type="button" data-s="basis"><small>Schicht 1</small>Basisrente</button><button type="button" data-s="bav"><small>Schicht 2</small>Betriebsrente (bAV)</button><button type="button" data-s="avd"><small>Schicht 2</small>Altersvorsorgedepot</button><button type="button" data-s="priv"><small>Schicht 3</small>Private Vorsorge</button><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan.</em><button type="button" id="rlRgOn" class="rl-xt"><small>Baustein</small>Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt"><small>Baustein</small>Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt"><small>Baustein</small>Dynamik</button></div>
+  <div class="rl-selbar no-print"><span>Heute im Gespräch:</span><button type="button" data-s="basis"><small>Schicht 1</small>Basisrente</button><button type="button" data-s="bav"><small>Schicht 2</small>Betriebsrente (bAV)</button><button type="button" data-s="avd"><small>Schicht 2</small>Altersvorsorgedepot</button><button type="button" data-s="priv"><small>Schicht 3</small>Private Vorsorge</button><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan.</em><button type="button" id="rlDwOn" class="rl-xt"><small>Baustein</small>Früher &amp; heute</button><button type="button" id="rlRgOn" class="rl-xt"><small>Baustein</small>Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt"><small>Baustein</small>Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt"><small>Baustein</small>Dynamik</button></div>
   <div class="gs-launch no-print">
     <div class="grow"><div class="eyebrow">Gespräch mit dem Mandanten</div><h2>Dein Ruhestandsplan – Schritt für Schritt</h2><p>Zahlen unten vorbereiten – dann im Vollbild gemeinsam durchgehen. Pfeiltasten zum Blättern, „N“ für den Sprechzettel.</p></div>
     <button class="btn" type="button" id="gsStart">▶ Gespräch starten</button>
@@ -4340,6 +4357,20 @@ setTopic(topic);
     var GS=[
       {k:"intro", note:"Rahmen setzen: „Ich zeig dir in 10 Minuten, ob dein Einkommen im Ruhestand reicht – und wie du es sicher machst. Darf ich dabei ehrlich sein?“",
        html:function(){ var n=NAME(); return '<div class="gs-c"><div class="gs-eb">#TeamErfolgsakademie</div><div class="gs-h xl">Dein Ruhestand.<br><span class="gold">Dein Plan.</span></div>'+(n?'<div class="gs-sub">Für '+esc($("forName").value.trim())+'</div>':'')+'<p class="gs-p">In 10 Minuten weißt du, ob dein Einkommen im Ruhestand reicht – und wie du es für immer sicher machst.</p></div>'; }},
+      {k:"demo", show:function(){ return v.dwOn!==false; }, note:"Frage zuerst: „Weißt du eigentlich, wer deine Rente bezahlt?“ – „Die, die dann arbeiten.“ Dann die drei Gruppen aufdecken. Pointe: „Früher haben 6 Leute einen Rentner getragen. Wenn du in Rente gehst, sind es gerade mal gut einer. Das kann nicht dasselbe bleiben.“ Für Partner: 1962 6 : 1 (BiB/DRV), heute rund 2 : 1, 2050 ca. 1,3 : 1 (Vorausberechnung).",
+       html:function(){ var P='<svg viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40V22a10 10 0 0 1 20 0v18z"/></svg>', G=function(n,cls){ var h='', f=Math.floor(n), r=n-f; for(var i=0;i<f;i++) h+='<i class="w" style="animation-delay:'+(0.1+i*0.08)+'s">'+P+'</i>'; if(r>0.2) h+='<i class="w part" style="--r:'+r+'">'+P+'</i>'; return h; };
+         var C=[["1962","6","Beitragszahler pro Rentner",6,"Damals: Die Rente war entspannt."],["Heute","2","Beitragszahler pro Rentner",2.1,"Die Babyboomer gehen jetzt in Rente."],["2050","1,3","Beitragszahler pro Rentner",1.3,"Wenn du in Rente gehst."]];
+         return '<div class="gs-c"><div class="gs-eb">Der Generationenvertrag</div><div class="gs-h">Wer bezahlt eigentlich <span class="gold">deine</span> Rente?</div><div class="dw-g">'+C.map(function(c,i){ return '<div class="dw-c'+(i===2?' bad':'')+' bs-up" style="animation-delay:'+(0.3+i*0.9)+'s"><small>'+c[0]+'</small><div class="ppl">'+G(c[3])+'<span class="eq">trägt</span><i class="rt">'+P+'</i></div><b>'+c[1]+' : 1</b><span>'+c[2]+'</span><em>'+c[4]+'</em></div>'; }).join("")+'</div><div class="dw-claim bs-up" style="animation-delay:3s">Immer weniger tragen immer mehr – <b>das System allein reicht nicht mehr.</b></div><p class="gs-fine">Quellen: Deutsche Rentenversicherung / Bundesinstitut für Bevölkerungsforschung (1962: 6 : 1; heute rund 2 : 1); Vorausberechnung 2050 ca. 1,3 : 1.</p></div>'; }},
+      {k:"armut", show:function(){ return v.dwOn!==false; }, note:"„Früher hat die gesetzliche Rente fast gereicht. Heute nicht mehr.“ Linie langsam zeigen: 1990 gab es von 100 € Durchschnittslohn 55 € Rente – nach 2031 nur noch 46 €. Wichtig, ehrlich bleiben: Die Rente steigt weiter in Euro, aber sie hält mit den Löhnen nicht Schritt. Dann die zwei roten Zahlen. Abschluss: „Du hast es heute noch selbst in der Hand.“ Für Partner: Rentenniveau vor Steuern; Haltelinie 48 % bis 2031, danach 46,4 % bis 2040 (Rentenversicherungsbericht 2026); Armutsgefährdung 65+ 19,7 % (Destatis 2025); Grundsicherung im Alter Ende 2025 rund 764.000 (Höchststand).",
+       html:function(){ var D=[[1990,55],[1995,54],[2000,52.9],[2005,52.6],[2010,51.6],[2014,48.1],[2018,47.6],[2026,48],[2031,48],[2035,46.8],[2040,46.4]], W=1000,H=280,L=60,R=960,T=40,B=230, X=function(y){ return L+(y-1990)/(2040-1990)*(R-L); }, Y=function(p){ return B-(p-44)/(56-44)*(B-T); };
+         var d=D.map(function(q,i){ return (i?'L':'M')+X(q[0])+','+Y(q[1]); }).join(' ');
+         var g='<rect x="'+X(2026)+'" y="'+T+'" width="'+(R-X(2026))+'" height="'+(B-T)+'" fill="#F6E5E1" opacity=".6"/><text x="'+(X(2026)+8)+'" y="'+(T+16)+'" font-size="12" font-weight="700" fill="#8E3B2F">Vorausberechnung</text>'+
+           [46,48,50,52,54].map(function(p){ return '<line x1="'+L+'" x2="'+R+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="#E6DDCD"/><text x="'+(L-10)+'" y="'+(Y(p)+4)+'" text-anchor="end" font-size="12" fill="#6B6358">'+p+' %</text>'; }).join("")+
+           '<path class="dw-line" d="'+d+'" fill="none" stroke="#8E6C38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+           [[1990,55,'55 €','1990'],[2026,48,'48 €','heute'],[2040,46.4,'46 €','2040']].map(function(q,i){ return '<g class="bs-pop" style="animation-delay:'+(0.4+i*0.8)+'s"><circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="9" fill="'+(i===2?'#8E3B2F':'#8E6C38')+'" stroke="#fff" stroke-width="3"/><text x="'+X(q[0])+'" y="'+(Y(q[1])-18)+'" text-anchor="'+(i===0?'start':(i===2?'end':'middle'))+'" font-size="22" font-weight="800" font-family="Source Serif 4,Georgia,serif" fill="'+(i===2?'#8E3B2F':'#1B1915')+'">'+q[2]+'</text><text x="'+X(q[0])+'" y="'+(B+22)+'" text-anchor="'+(i===0?'start':(i===2?'end':'middle'))+'" font-size="13" font-weight="700" fill="#6E5229">'+q[3]+'</text></g>'; }).join("");
+         return '<div class="gs-c"><div class="gs-eb">Früher &amp; heute</div><div class="gs-h">Früher hat die Rente gereicht.<br><span class="gold">Heute musst du handeln.</span></div><p class="gs-p" style="margin:6px 0 0">Von <b>100 €</b> Durchschnittslohn bleiben als gesetzliche Rente:</p><svg class="dw-ch" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>'+
+           '<div class="dw-st"><div class="bs-pop" style="animation-delay:2.6s"><b>jeder 5.</b><span>ab 65 ist heute armutsgefährdet</span><small>19,7 % · Statistisches Bundesamt 2025</small></div><div class="bs-pop" style="animation-delay:3.1s"><b>764.000</b><span>Menschen brauchen Grundsicherung im Alter – so viele wie nie</span><small>Ende 2025 · Statistisches Bundesamt</small></div></div>'+
+           '<div class="dw-claim bs-up" style="animation-delay:3.7s">Die gute Nachricht: <b>Du hast es heute noch selbst in der Hand.</b></div><p class="gs-fine">Rentenniveau vor Steuern (Standardrente, 45 Jahre Durchschnittsverdienst). Ab 2032 nach Rentenversicherungsbericht 2026 – Modellrechnung nach geltendem Recht.</p></div>'; }},
       {k:"regeln", show:function(){ return v.rgOn!==false; }, note:"Grundregel erklären: „Was beim Einzahlen gefördert wird, wird beim Auszahlen versteuert – das regelt das Alterseinkünftegesetz.“ Schritt für Schritt durchklicken. Nur so tief, wie der Mandant es wissen will.",
        html:function(){ return '<div class="gs-c gs-rules">'+$("rgCard").innerHTML.replace(/<div class="no-print"[\s\S]*$/,'').replace(/ data-init="1"/g,'').replace(/ rg-hid| rg-d| rg-on| rg-cur| rg-new/g,'').replace(/data-step="\d"/,'data-step="1"')+'</div>'; },
        after:function(el){ if(window.rgInit) window.rgInit(el); }},
@@ -4603,8 +4634,8 @@ setTopic(topic);
       if(v.sel[k]){ v.stash[k]={}; PK[k].forEach(function(f){ v.stash[k][f]=v[f]; v[f]=0; }); v.sel[k]=0; }
       else { v.sel[k]=1; var st0=v.stash[k]||{}; PK[k].forEach(function(f){ if(st0[f]) v[f]=st0[f]; }); }
       fill(); calc(); }); });
-    function drawXt(){ $("rlRgOn").classList.toggle("on",v.rgOn!==false); $("rlBbOn").classList.toggle("on",v.bbOn!==false); $("rlDyOn").classList.toggle("on",v.dyOn!==false); }
-    $("rlRgOn").addEventListener("click",function(){ v.rgOn=(v.rgOn===false); save(); drawXt(); }); $("rlBbOn").addEventListener("click",function(){ v.bbOn=(v.bbOn===false); save(); drawXt(); }); $("rlDyOn").addEventListener("click",function(){ v.dyOn=(v.dyOn===false); save(); drawXt(); }); drawXt();
+    function drawXt(){ $("rlDwOn").classList.toggle("on",v.dwOn!==false); $("rlRgOn").classList.toggle("on",v.rgOn!==false); $("rlBbOn").classList.toggle("on",v.bbOn!==false); $("rlDyOn").classList.toggle("on",v.dyOn!==false); }
+    $("rlDwOn").addEventListener("click",function(){ v.dwOn=(v.dwOn===false); save(); drawXt(); }); $("rlRgOn").addEventListener("click",function(){ v.rgOn=(v.rgOn===false); save(); drawXt(); }); $("rlBbOn").addEventListener("click",function(){ v.bbOn=(v.bbOn===false); save(); drawXt(); }); $("rlDyOn").addEventListener("click",function(){ v.dyOn=(v.dyOn===false); save(); drawXt(); }); drawXt();
     $("avdEx").addEventListener("click",function(){ v.pAvd=50; fill(); calc(); });
     $("bavEx").addEventListener("click",function(){ v.pBav=100; fill(); calc(); });
     $("pvEx").addEventListener("click",function(){ v.pPriv=100; fill(); calc(); });
