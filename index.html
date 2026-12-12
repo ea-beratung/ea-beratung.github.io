@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="12.12. 23:20";</script>
+<script>window.TEA_VER="12.12. 23:30";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1260,8 +1260,11 @@ svg .ai-h{transform:none}
 .pz-col{display:flex;flex-direction:column;gap:6px;border-radius:20px;padding:12px;background:#fff;border:1.5px solid var(--line)}
 .pz-col.rt{border:2px solid #3F8A5B}
 .pz-t{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:700}.pz-t small{display:block;font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:600;color:var(--ink-soft)}
-.pz-v{border:1.5px dashed #B8955A;border-radius:14px;padding:8px 10px;background:#FBF7EF}.pz-v b{font-size:15px}.pz-v span{display:block;font-size:12px;color:var(--ink-soft)}.pz-v em{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--accent-deep);margin-top:4px}
-.pz-k{border-radius:14px;padding:8px 10px;background:#F4EEE3}.pz-k b{font-size:15px}
+.pz-v{border:2px solid #B8955A;border-radius:14px;padding:8px 10px;background:linear-gradient(135deg,#F7E7C4,#EBD3A0)}.pz-v b{color:#6E5229}.pz-v .pz-ch i{border-color:#D9C39A}.pz-v b{font-size:15px}.pz-v span{display:block;font-size:12px;color:var(--ink-soft)}.pz-v em{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--accent-deep);margin-top:4px}
+.pz-k{border-radius:14px;padding:8px 10px;background:#F6E1DC;border:2px solid #C9776A}.pz-k b{font-size:15px;color:#8E3B2F}.pz-k .pz-ch i{border-color:#E8C3BB;color:#8E3B2F}
+.pz-rt{background:#fff;border:2px solid #3F8A5B;color:var(--ink)}.pz-rt span{opacity:1;color:var(--ink-soft)}.pz-rt b{color:#2F6B45}
+.pz-sp{display:flex;gap:3px;margin-top:8px;border-radius:10px;overflow:hidden}.pz-sp i{font-style:normal;font-size:13px;font-weight:800;color:#fff;padding:9px 8px;line-height:1.3;display:flex;flex-direction:column;justify-content:center}.pz-sp i small{font-weight:600;font-size:11px;opacity:.9}
+.pz-sp .g{background:#A39C92}.pz-sp .p{background:linear-gradient(135deg,#4F8F6B,#2F6B45);animation:lsX 1.1s 1.9s cubic-bezier(.2,.7,.2,1) both;transform-origin:left}
 .pz-ch{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:5px}.pz-ch i{font-style:normal;font-size:12.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 .pz-arr{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ink-soft)}
 .pz-i{border-radius:14px;padding:12px;color:#fff}.pz-i b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.3vw,26px)}.pz-i span{font-size:12.5px;opacity:.92}
@@ -4545,16 +4548,16 @@ setTopic(topic);
          '<div class="if-two"><div class="if-note bs-up" style="animation-delay:1.5s"><div class="bill"><b>100 €</b><span>heute</span></div><i>→</i><div class="bwrap"><div class="bill sm" style="--k:'+(kk/100)+'"><b>'+E(kk)+'</b></div><span class="cap">Kaufkraft mit '+v.ret+'</span></div></div>'+
          '<div class="if-w bs-up" style="animation-delay:2s"><small>Für dasselbe Leben brauchst du statt '+E(w)+'</small><b>'+E(wn)+'</b><span>im Monat – mit '+v.ret+'</span></div></div>'+
          '<p class="gs-fine">Bei '+fmtNum.format(v.inf)+' % Inflation pro Jahr über '+n+' Jahre (Faktor '+f.toLocaleString("de-DE",{maximumFractionDigits:2})+').</p></div>'; }},
-      {k:"prinzip", note:"Vom Heute ausgehen: „Wie bezahlst du heute deine Miete, dein Essen, dein Auto? – Mit deinem Gehalt. Jeden Monat. Und was du zur Seite legst, ist für Wünsche und Notfälle.“ Dann nach rechts: „Im Ruhestand ist es genauso – nur das Gehalt fällt weg. Deshalb bauen wir dir ein Gehalt für den Ruhestand: lebenslanges Einkommen. Das zahlt die Kosten – egal wie alt du wirst. Und dein Vermögen bleibt für alles, was Spaß macht.“",
+      {k:"prinzip", note:"Rot = Kosten, Gold = Vermögen. Vom Heute ausgehen: „Wie bezahlst du heute deine Miete, dein Essen, dein Auto? – Mit deinem Gehalt. Jeden Monat. Und was du zur Seite legst, ist für Wünsche und Notfälle.“ Dann nach rechts: „Im Ruhestand ist es genauso – nur das Gehalt fällt weg. Deshalb bauen wir dir ein Gehalt für den Ruhestand: ein kleiner Teil kommt vom Staat, den Rest füllen wir mit privater Vorsorge – als monatliches Gehalt, lebenslang. Das zahlt die Kosten – egal wie alt du wirst. Und dein Vermögen bleibt für alles, was Spaß macht.“",
        html:function(){ var s=st, net=v.netto||s.wish;
-         var K=['🏠 Wohnen','🛒 Essen','🚗 Auto','🛡️ Versicherungen'], W=['✈️ Urlaub','🎁 Familie','🛟 Notfälle'];
+         var gP=Math.max(25,Math.min(55,Math.round(s.have.ges/Math.max(1,s.wish)*100))), K=['🏠 Wohnen','🛒 Essen','🚗 Auto','🛡️ Versicherungen'], W=['✈️ Urlaub','🎁 Familie','🛟 Notfälle'];
          var col=function(t,sub,inc,incSub,incC,cls,d){ return '<div class="pz-col '+cls+' bs-up" style="animation-delay:'+d+'s"><div class="pz-t">'+t+'<small>'+sub+'</small></div>'+
            '<div class="pz-v"><b>Vermögen</b><span>Depot · Immobilie · Edelmetalle</span><div class="pz-ch">'+W.map(function(x){ return '<i>'+x+'</i>'; }).join("")+'</div><em>für Wünsche &amp; Notfälle</em></div>'+
            '<div class="pz-k"><b>Deine Kosten</b><div class="pz-ch">'+K.map(function(x){ return '<i>'+x+'</i>'; }).join("")+'</div></div>'+
            '<div class="pz-arr">▲ bezahlt jeden Monat</div>'+
-           '<div class="pz-i" style="background:'+incC+'"><b>'+inc+'</b><span>'+incSub+'</span></div></div>'; };
+           (cls==='rt'?'<div class="pz-i pz-rt"><b>'+inc+'</b><span>'+incSub+'</span><div class="pz-sp"><i class="g" style="flex:'+gP+'">Gesetzliche Rente<br><small>'+E(s.have.ges)+'</small></i><i class="p" style="flex:'+(100-gP)+'">+ Private Vorsorge<br><small>'+E(Math.max(0,s.wish-s.have.ges))+' im Monat – Lücke zu ✓</small></i></div></div>':'<div class="pz-i" style="background:'+incC+'"><b>'+inc+'</b><span>'+incSub+'</span></div>')+'</div>'; };
          return '<div class="gs-c"><div class="gs-eb">Unser Prinzip</div><div class="gs-h">Erst lebenslanges Einkommen – <span class="gold">dann Vermögen.</span></div>'+
-           '<div class="pz-g">'+col('Heute','du arbeitest','Dein Gehalt','jeden Monat · '+E(net)+' netto','linear-gradient(135deg,#C9A35E,#8E6C38)','',0.2)+
+           '<div class="pz-g">'+col('Heute','du arbeitest','Dein Gehalt','jeden Monat · '+E(net)+' netto','linear-gradient(135deg,#5A5046,#2E2822)','',0.2)+
            '<div class="pz-mid bs-pop" style="animation-delay:1s"><span>Mit '+v.ret+'</span><b>Das Gehalt fällt weg</b><i>→</i><em>Wir ersetzen es</em></div>'+
            col('Im Ruhestand','du genießt','Dein Gehalt im Ruhestand','lebenslanges Einkommen · egal wie alt du wirst','linear-gradient(135deg,#4F8F6B,#2F6B45)','rt',1.4)+'</div>'+
            '<div class="pz-msg bs-up" style="animation-delay:2s">Die <b>Kosten</b> zahlt immer ein Einkommen, das jeden Monat kommt. <b>Vermögen</b> ist für alles darüber – so musst du nie rechnen, wie lange dein Geld reicht.</div></div>'; }},
