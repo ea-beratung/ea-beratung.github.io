@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="12.12. 19:45";</script>
+<script>window.TEA_VER="12.12. 19:40";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1168,6 +1168,19 @@ body.pg-ak .deck-sec,body.pg-ak .input-card,body.pg-ak main,body.pg-ak .rl-sec,b
 .en-res b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,2.8vw,32px);line-height:1.2}.en-res span{font-size:12.5px;color:var(--ink-soft)}
 .en-res .g{background:var(--primary);border-color:var(--primary);color:#fff}.en-res .g small,.en-res .g span{color:rgba(255,255,255,.85)}
 @media (max-width:800px){.en-viz{grid-template-columns:1fr}.en-mid{padding:0}.en-res{grid-template-columns:1fr}}
+.rl-set{margin:0 0 12px}
+.rl-set summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-faint);padding:4px 2px;user-select:none}
+.rl-set summary::-webkit-details-marker{display:none}.rl-set summary .ic{font-size:13px}
+.rl-set summary em{font-style:normal;color:var(--ink-faint);font-weight:500}
+.rl-set[open] summary{color:var(--accent-deep)}
+.rl-selbar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:4px;display:grid;gap:8px}
+.rl-selbar .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rl-selbar .row>span{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);width:78px}
+.rl-selbar button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:4px 11px 4px 8px;font:inherit;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--ink-soft)}
+.rl-selbar button::before{content:"";width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line-strong);background:#fff;flex:none}
+.rl-selbar button.on{border-color:var(--primary);color:var(--ink);background:#FBF7EF}
+.rl-selbar button.on::before{background:var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat;border-color:var(--primary)}
+.rl-selbar>em{font-style:normal;font-size:11.5px;color:var(--ink-faint)}
 /* ===== Gesprächsmodus ===== */
 .gs-launch{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--accent);border-radius:18px;padding:22px 26px;margin-bottom:22px}
 .gs-launch h2{margin:2px 0 4px;font-size:24px}.gs-launch p{margin:0;color:var(--ink-soft);font-size:14px}
@@ -1413,13 +1426,13 @@ body.pg-rente .deck-sec,body.pg-rente .input-card,body.pg-rente main{display:non
 .avx-tiles span{font-size:12px;color:var(--ink-soft)}
 .avx-msg{background:#F7F0E2;border-left:4px solid var(--accent);padding:10px 14px;font-size:14.5px;line-height:1.5;margin-bottom:8px}
 @media (max-width:800px){.avx-tiles{grid-template-columns:1fr 1fr}}
-.rl-selbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px}
-.rl-selbar>span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin-right:4px}
-.rl-selbar button{display:flex;flex-direction:column;align-items:flex-start;border:2px solid var(--line-strong);background:#fff;border-radius:12px;padding:8px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink-soft);opacity:.7}
-.rl-selbar button small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.rl-selbar button.on{border-color:var(--primary);background:#F7F0E2;color:var(--ink);opacity:1}
-.rl-selbar button.on::after{content:"✓";position:absolute}
-.rl-selbar em{flex-basis:100%;font-style:normal;font-size:12.5px;color:var(--ink-soft)}
+
+
+
+
+
+
+
 .rl-prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .rl-prod{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#FFFDF8;display:flex;flex-direction:column;gap:10px}
 .rl-prod .ph small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep)}
@@ -3049,7 +3062,8 @@ setTopic(topic);
     </div>
     <div class="rl-prin"><div class="n">Unser Prinzip</div><div><b>Erst lebenslanges Einkommen – dann Vermögen.</b> Die laufenden Kosten im Ruhestand decken wir mit lebenslangem Einkommen – das fließt, egal wie alt du wirst. Alles darüber ist Vermögen: Depot, Immobilien, Edelmetalle.</div></div></div></div>
 <section class="wrap rl-sec">
-  <div class="rl-selbar no-print"><span>Heute im Gespräch:</span><button type="button" data-s="basis"><small>Schicht 1</small>Basisrente</button><button type="button" data-s="bav"><small>Schicht 2</small>Betriebsrente (bAV)</button><button type="button" data-s="avd"><small>Schicht 2</small>Altersvorsorgedepot</button><button type="button" data-s="priv"><small>Schicht 3</small>Private Vorsorge</button><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan.</em><button type="button" id="rlDwOn" class="rl-xt"><small>Baustein</small>Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt"><small>Baustein</small>Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt"><small>Baustein</small>Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt"><small>Baustein</small>Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt"><small>Baustein</small>Dynamik</button></div>
+  <details class="rl-set no-print" id="rlSet"><summary><span class="ic">⚙</span> Einstellungen <em id="rlSetSum"></em></summary>
+  <div class="rl-selbar"><div class="row"><span>Schichten</span><button type="button" data-s="basis">Basisrente</button><button type="button" data-s="bav">Betriebsrente (bAV)</button><button type="button" data-s="avd">Altersvorsorgedepot</button><button type="button" data-s="priv">Private Vorsorge</button></div><div class="row"><span>Bausteine</span><button type="button" id="rlDwOn" class="rl-xt">Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt">Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt">Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt">Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt">Dynamik</button></div><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan.</em></div></details>
   <div class="gs-launch no-print">
     <div class="grow"><div class="eyebrow">Gespräch mit dem Mandanten</div><h2>Dein Ruhestandsplan – Schritt für Schritt</h2><p>Zahlen unten vorbereiten – dann im Vollbild gemeinsam durchgehen. Pfeiltasten zum Blättern, „N“ für den Sprechzettel.</p></div>
     <button class="btn" type="button" id="gsStart">▶ Gespräch starten</button>
@@ -7276,5 +7290,6 @@ module.exports = QRCode;
   sw.addEventListener("change",function(){ st.on=sw.checked; save(); depot(); }); depot();
 })();
 </script>
+<script>(function(){ var d=document.getElementById("rlSet"); if(!d) return; function upd(){ var a=d.querySelectorAll("[data-s].on").length, b=d.querySelectorAll(".rl-xt.on").length; document.getElementById("rlSetSum").textContent="· "+a+" Schichten, "+b+" Bausteine aktiv"; } d.addEventListener("click",function(){ setTimeout(upd,30); }); setTimeout(upd,300); })();</script>
 </body>
 </html>
