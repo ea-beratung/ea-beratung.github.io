@@ -1063,7 +1063,28 @@ body.pg-ak .deck-sec,body.pg-ak .input-card,body.pg-ak main,body.pg-ak .rl-sec,b
 .ak-qin em{font-style:normal;color:var(--ink-soft);font-size:14px;text-transform:none;letter-spacing:0}
 .ak-qin .yn{display:flex;gap:6px}.ak-qin .yn button{font:inherit;font-weight:700;font-size:15px;border:2px solid var(--line-strong);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;text-transform:none;letter-spacing:0}
 .ak-qin .yn button.on{background:var(--primary);border-color:var(--primary);color:#fff}
-.ak-qc{width:100%;height:auto;display:block;margin-top:6px}.ak-qc text{font-family:Inter,Arial,sans-serif}
+.ak-set{display:flex;justify-content:flex-end;margin:-8px 0 2px}
+.ak-set label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--ink-faint);cursor:pointer;user-select:none}
+.ak-set input{position:absolute;opacity:0;pointer-events:none}
+.ak-set i{width:24px;height:14px;border-radius:999px;background:var(--line-strong);position:relative;transition:background .2s}
+.ak-set i::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:left .2s}
+.ak-set input:checked+i{background:var(--primary)}.ak-set input:checked+i::after{left:12px}
+.ak-set input:checked~*,.ak-set label:has(input:checked){color:var(--accent-deep)}
+.ak-card.full .ak-set{margin-top:0}
+.ak-qnow{max-width:900px;margin:14px auto 0}
+.ak-qnow .t{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.4vw,28px);margin-bottom:10px}.ak-qnow .t b{color:#8E3B2F;font-size:1.25em}
+.ak-qnow .bar{display:flex;height:62px;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(45deg,#F6E5E1 0 10px,#EFD3CC 10px 20px);border:2px solid #C9776A}
+.ak-qnow .g{width:0;background:#B8955A;display:flex;align-items:center;justify-content:center;transition:width 1.2s cubic-bezier(.2,.7,.2,1) .3s;overflow:hidden}
+.ak-qnow .g span{color:#fff;font-weight:700;font-size:17px;white-space:nowrap}
+.ak-qnow .r{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}.ak-qnow .r span{color:#8E3B2F;font-weight:800;font-size:clamp(15px,1.8vw,20px);white-space:nowrap}
+.ak-qsub{margin:18px 0 0;font-weight:700;color:var(--ink-soft);font-size:15px}
+.qc-g{transform-box:fill-box;transform-origin:bottom;animation:qcUp .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes qcUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ak-qtot{display:inline-flex;flex-direction:column;align-items:center;margin:6px auto 0;padding:14px 36px;border-radius:20px;background:#8E3B2F;color:#fff;box-shadow:0 10px 30px rgba(142,59,47,.25)}
+.ak-qtot small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.ak-qtot b{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(40px,5.5vw,66px);line-height:1.1}
+.ak-qtot span{font-size:15px}.ak-qtot u{text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}
+.ak-qc{width:100%;max-width:960px;height:auto;display:block;margin:4px auto 0}.ak-qc text{font-family:Inter,Arial,sans-serif}
 .ak-qk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:940px;margin:8px auto 0}
 .ak-qk>div{border-radius:16px;padding:12px 14px;border:1.5px solid var(--line);background:#fff}
 .ak-qk>div.bad{border:2px solid #C9776A;background:#F6E5E1}
@@ -2363,8 +2384,9 @@ $("printBtn").onclick=()=>{ try{window.print()}catch(e){$("printNote").style.dis
 </html>
 </script>
 <section class="wrap ak-sec"><section class="card ak-card" id="akCard">
+  <div class="ak-set no-print"><label title="Zwei Folien für einen bestehenden Vertrag ein-/ausblenden"><input type="checkbox" id="akQc"><i></i>⚙ Quick-Check Bestand</label></div>
   <div class="ak-head"><div><div class="eyebrow" id="akEb">Arbeitskraftabsicherung</div><h2>Dein wertvollstes Kapital: deine Arbeitskraft</h2></div>
-    <div class="ak-hbtn no-print"><div class="ak-prod" id="akProd"><button type="button" data-akp="bu">Berufsunfähigkeit</button><button type="button" data-akp="gf">Grundfähigkeit</button></div><button class="btn ghost kv-bkkt" type="button" id="akQc" title="Quick-Check für einen bestehenden Vertrag ein/aus">+ Quick-Check Bestand</button><button class="btn ghost" type="button" id="akNotes">Sprechzettel</button><button class="btn" type="button" id="akFull">▶ Vollbild</button></div></div>
+    <div class="ak-hbtn no-print"><div class="ak-prod" id="akProd"><button type="button" data-akp="bu">Berufsunfähigkeit</button><button type="button" data-akp="gf">Grundfähigkeit</button></div><button class="btn ghost" type="button" id="akNotes">Sprechzettel</button><button class="btn" type="button" id="akFull">▶ Vollbild</button></div></div>
   <details class="ak-prep no-print"><summary>Vorbereitung · Zahlen des Mandanten</summary>
     <div class="ak-in"><div class="vr-f"><label for="akAge">Alter heute</label><div class="pin2"><input id="akAge" inputmode="decimal"><span>Jahre</span></div></div><div class="vr-f"><label for="akRet">Arbeiten bis</label><div class="pin2"><input id="akRet" inputmode="decimal"><span>Jahre</span></div></div><div class="vr-f"><label for="akBrutto">Brutto / Monat</label><div class="pin2"><input id="akBrutto" inputmode="decimal"><span>€</span></div></div><div class="vr-f"><label for="akNetto">Netto / Monat</label><div class="pin2"><input id="akNetto" inputmode="decimal"><span>€</span></div></div><div class="vr-f"><label for="akG">Gehaltserhöhung p.a.</label><div class="pin2"><input id="akG" inputmode="decimal"><span>%</span></div></div><div class="vr-f"><label for="akRent">Miete je Partei (MFH)</label><div class="pin2"><input id="akRent" inputmode="decimal"><span>€ / Monat</span></div></div><div class="vr-f"><label for="akBU">BU-Rente lt. Angebot</label><div class="pin2"><input id="akBU" inputmode="decimal" placeholder="optional"><span>€ / Monat</span></div></div><div class="vr-f"><label for="akBeitrag">Beitrag lt. Angebot</label><div class="pin2"><input id="akBeitrag" inputmode="decimal" placeholder="optional"><span>€ / Monat</span></div></div></div>
   </details>
@@ -6417,28 +6439,32 @@ module.exports = QRCode;
       ];
       var QP={bu:[["Dein Beruf zählt","Gezahlt wird ab 50 %, wenn du DEINEN Beruf nicht mehr schaffst – kein Verweis auf irgendeinen anderen Job.","Generali: Maßstab ist deine zuletzt ausgeübte Tätigkeit · 6 Monate Prognose"],["Keine Meldefrist","Meldest du dich spät, bekommst du trotzdem alles – rückwirkend ab Beginn.","Generali: keine vertraglichen Fristen · Leistung ab Tag 1"],["Mitwachsender Schutz","Rente erhöhen bei Heirat, Kind, Gehaltssprung – ohne neue Gesundheitsfragen.","Generali: Nachversicherung bis 50 · Beitrag steigt nicht bei Berufs- oder Hobbywechsel"]],
         gf:[["Zahlt, auch wenn du weiterarbeitest","Entscheidend ist nur der Verlust einer Fähigkeit – nicht, ob du noch arbeitest.","Generali: Leistung nach 6 Monaten starker Beeinträchtigung"],["Umtausch in eine BU","Später in eine BU wechseln – ohne neue Gesundheitsprüfung.","Generali: bei Ausbildung, Studium oder nach 5 Vertragsjahren"],["Mitwachsender Schutz","Rente erhöhen – bei Anlässen und alle 5 Jahre ohne Anlass, ohne Gesundheitsfragen.","Generali: Nachversicherung bis 50"]]};
-      function qcCalc(x){ var gf=a.prod==="gf", R=a.exR||0, end=a.exEnd||a.ret, dyn=a.exDyn===1, st=gf?0:x.emV, pts=[], tot=0, endGap=0;
-        for(var y=0;y<x.yrs;y++){ var age=a.age+y, r=age<end?(dyn?R:R/Math.pow(1.02,y)):0, gap=Math.max(0,x.N-st-r); tot+=gap*12; pts.push([age,r,gap]); if(age>=end) endGap+=gap*12; }
-        var now=Math.max(0,x.N-st-R), real=dyn?R:R/Math.pow(1.02,Math.max(0,Math.min(end,a.ret)-a.age));
-        return {gf:gf,R:R,end:end,dyn:dyn,st:st,pts:pts,tot:tot,now:now,real:real,endGap:endGap}; }
-      function qcChart(x,q){ var W=1000,H=270,L=20,R=980,T=30,base=220, A0=a.age, A1=a.ret, X=function(v){ return L+(v-A0)/(A1-A0)*(R-L); }, top=x.N*1.05, Y=function(v){ return base-v/top*(base-T); }, g=[], lim=Math.min(q.end,A1);
-        g.push('<rect x="'+L+'" y="'+Y(x.N)+'" width="'+(R-L)+'" height="'+(base-Y(x.N))+'" fill="#F6E5E1"/>');
-        if(q.st) g.push('<rect x="'+L+'" y="'+Y(q.st)+'" width="'+(R-L)+'" height="'+(base-Y(q.st))+'" fill="#A39C92"/><text x="'+(L+12)+'" y="'+(Y(q.st)+(base-Y(q.st))/2+5)+'" text-anchor="start" font-size="12.5" font-weight="700" fill="#fff">Staat ca. '+Eu(q.st)+' – wenn überhaupt</text>');
-        if(q.R>0 && lim>A0){ var d='M'+X(A0)+','+Y(q.st), n=30; for(var i=0;i<=n;i++){ var age=A0+(lim-A0)*i/n, r=q.dyn?q.R:q.R/Math.pow(1.02,age-A0); d+=' L'+X(age)+','+Y(q.st+r); } d+=' L'+X(lim)+','+Y(q.st)+' Z'; g.push('<path d="'+d+'" fill="#B8955A" class="bs-up"/>');
-          g.push('<text x="'+(X(A0)+12)+'" y="'+(Y(q.st+q.R)+20)+'" font-size="14" font-weight="700" fill="#fff">'+(q.gf?'Deine GF-Rente':'Deine BU-Rente')+' '+Eu(q.R)+'</text>');
-          if(!q.dyn) g.push('<text x="'+(X(lim)-8)+'" y="'+(Y(q.st+q.real)-8)+'" text-anchor="end" font-size="12.5" font-weight="700" fill="#6E5229">ohne Dynamik nur noch ca. '+Eu(q.real)+' Kaufkraft</text>'); }
-        if(lim<A1){ g.push('<line x1="'+X(lim)+'" x2="'+X(lim)+'" y1="'+(T-6)+'" y2="'+base+'" stroke="#8E3B2F" stroke-width="2" stroke-dasharray="5 4"/><text x="'+((X(lim)+R)/2)+'" y="'+(Y(x.N)+28)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#8E3B2F">ab '+lim+': kein Schutz</text>'); }
-        g.push('<text x="'+((L+(lim<A1?X(lim):R))/2+40)+'" y="'+(Y(x.N)+24)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#8E3B2F">Lücke</text>');
-        g.push('<line x1="'+L+'" x2="'+R+'" y1="'+Y(x.N)+'" y2="'+Y(x.N)+'" stroke="#1B1915" stroke-dasharray="6 5"/><text x="'+R+'" y="'+(Y(x.N)-8)+'" text-anchor="end" font-size="13" font-weight="700" fill="#1B1915">Dein Netto '+Eu(x.N)+'</text>');
-        g.push('<line x1="'+L+'" x2="'+R+'" y1="'+base+'" y2="'+base+'" stroke="#1B1915"/>');
-        [A0,lim<A1?lim:null,A1].forEach(function(v,i){ if(v===null) return; g.push('<text x="'+X(v)+'" y="'+(base+20)+'" text-anchor="'+(i===0?'start':(v===A1?'end':'middle'))+'" font-size="12.5" font-weight="700" fill="#6E5229">'+(i===0?'heute · '+v:v)+'</text>'); });
+      function qcCalc(x){ var gf=a.prod==="gf", R=a.exR||0, end=Math.min(a.exEnd||a.ret,a.ret), dyn=a.exDyn===1, tot=0, endGap=0;
+        var kk=function(age){ return age>=end?0:(dyn?R:R/Math.pow(1.02,age-a.age)); };
+        for(var y=0;y<x.yrs;y++){ var age=a.age+y, gap=Math.max(0,x.N-kk(age)); tot+=gap*12; if(age>=end) endGap+=gap*12; }
+        var now=Math.max(0,x.N-R), pct=Math.round(Math.min(R,x.N)/x.N*100), real=dyn?R:R/Math.pow(1.02,Math.max(0,end-1-a.age));
+        return {gf:gf,R:R,end:end,dyn:dyn,kk:kk,tot:tot,now:now,pct:pct,real:real,endGap:endGap,yrsNo:tot/(x.N*12)}; }
+      function qcChart(x,q){ var ages=[], last=Math.max(a.age,q.end-1), span=last-a.age;
+        [0,1/3,2/3,1].forEach(function(f){ var v=a.age+Math.round(span*f); if(ages.indexOf(v)<0) ages.push(v); }); if(q.end<a.ret) ages.push(q.end);
+        var W=1000,H=250,T=34,base=205,n=ages.length,gw=(W-40)/n,bw=Math.min(120,gw*0.55),Y=function(v){ return base-v/x.N*(base-T); },g=[];
+        g.push('<line x1="10" x2="'+(W-10)+'" y1="'+T+'" y2="'+T+'" stroke="#1B1915" stroke-dasharray="6 5"/><text x="'+(W-10)+'" y="'+(T-9)+'" text-anchor="end" font-size="13" font-weight="700" fill="#1B1915">Dein Netto '+Eu(x.N)+' – das brauchst du</text>');
+        ages.forEach(function(age,i){ var cx=20+gw*i+gw/2, r=q.kk(age), x0=cx-bw/2, d=(0.15+i*0.25)+'s';
+          g.push('<rect x="'+x0+'" y="'+T+'" width="'+bw+'" height="'+(base-T)+'" rx="8" fill="#F6E5E1" stroke="#C9776A" stroke-width="2" stroke-dasharray="5 4"/>');
+          if(r>0) g.push('<rect class="qc-g" style="animation-delay:'+d+'" x="'+x0+'" y="'+Y(r)+'" width="'+bw+'" height="'+(base-Y(r))+'" rx="8" fill="#B8955A"/><text x="'+cx+'" y="'+(Y(r)+24)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">'+Eu(r)+'</text>');
+          else g.push('<text x="'+cx+'" y="'+(base-18)+'" text-anchor="middle" font-size="30" font-weight="700" fill="#8E3B2F">0 €</text>');
+          g.push('<text x="'+cx+'" y="'+(T+24)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#8E3B2F">− '+Eu(x.N-Math.min(r,x.N))+'</text>');
+          g.push('<text x="'+cx+'" y="'+(base+22)+'" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6E5229">'+(i===0?'heute':(age>=q.end?'ab '+age:'mit '+age))+'</text>');
+          if(age>=q.end) g.push('<text x="'+cx+'" y="'+(base+40)+'" text-anchor="middle" font-size="12" fill="#8E3B2F">Vertrag zu Ende</text>'); else if(i>0&&!q.dyn) g.push('<text x="'+cx+'" y="'+(base+40)+'" text-anchor="middle" font-size="12" fill="#6B6358">Kaufkraft</text>'); });
         return '<svg class="ak-qc" viewBox="0 0 '+W+' '+H+'">'+g.join("")+'</svg>'; }
       function qIn(k,l,u){ return '<label><span>'+l+'</span><div><input data-k="'+k+'" inputmode="decimal" value="'+(a[k]?fmtNum.format(a[k]):"")+'" placeholder="?"><em>'+u+'</em></div></label>'; }
       var QC=[
-        {t:"Quick-Check: Wie bist du aufgestellt?", note:"„Du hast ja schon etwas – lass uns kurz draufschauen.“ Mandant nennt Rente, Endalter und ob eine Dynamik drin ist (steht im Versicherungsschein). Dann die Grafik wirken lassen. Ohne Dynamik: „In 20 Jahren kaufst du dir von deiner Rente deutlich weniger.“ Endet der Vertrag vor deinem Rentenbeginn, ist die Zeit danach komplett offen. Für Partner: Rechnung in heutiger Kaufkraft, 2 % Inflation; Staat nur bei BU als grobe EM-Faustregel.",
+        {t:"Quick-Check: Wie bist du aufgestellt?", note:"„Du hast ja schon etwas – lass uns kurz draufschauen.“ Mandant nennt Rente, Endalter und ob eine Dynamik drin ist (steht im Versicherungsschein). Dann die Grafik wirken lassen. Ohne Dynamik: „In 20 Jahren kaufst du dir von deiner Rente deutlich weniger.“ Endet der Vertrag vor deinem Rentenbeginn, ist die Zeit danach komplett offen. Dann auf die rote Zahl zeigen: „So viele Jahre würdest du ohne Gehalt arbeiten.“ Für Partner: Rechnung in heutiger Kaufkraft, 2 % Inflation; Erwerbsminderungsrente bewusst nicht eingerechnet (unsicher).",
          h:function(x){ var q=qcCalc(x), rdy=q.R>0&&a.exEnd>0&&(a.exDyn===0||a.exDyn===1), lab=q.gf?"Grundfähigkeit":"BU", lab2=q.gf?"GF":"BU";
            return '<div class="ak-q">Quick-Check · deine '+lab+' heute</div><div class="gs-h">Wie bist du aktuell aufgestellt?</div><div class="ak-qin">'+qIn("exR","Deine "+lab2+"-Rente","€ / Monat")+qIn("exEnd","Läuft bis","Jahre")+'<label><span>Dynamik drin?</span><div class="yn"><button type="button" data-qd="1" class="'+(a.exDyn===1?'on':'')+'">Ja</button><button type="button" data-qd="0" class="'+(a.exDyn===0?'on':'')+'">Nein</button></div></label></div>'+
-             (rdy?qcChart(x,q)+'<div class="ak-qk"><div class="'+(q.now>0?'bad':'')+' bs-pop"><small>Heute fehlen dir</small><b>'+Eu(q.now)+'</b><span>jeden Monat zu deinem Netto</span></div><div class="'+(q.dyn?'':'bad')+' bs-pop" style="animation-delay:.15s"><small>'+(q.dyn?'Kaufkraft gesichert':'Ohne Dynamik')+'</small><b>'+(q.dyn?'✓':Eu(q.real))+'</b><span>'+(q.dyn?'Deine Rente wächst mit':'Kaufkraft deiner '+Eu(q.R)+' bei Ende')+'</span></div><div class="bad bs-pop" style="animation-delay:.3s"><small>Deine Lücke bis '+a.ret+'</small><b>'+Eu(q.tot)+'</b><span>in heutiger Kaufkraft'+(q.endGap>0?' · davon '+Eu(q.endGap)+' nach Vertragsende':'')+'</span></div></div>':'<p class="gs-fine" style="margin-top:18px">Werte aus dem Versicherungsschein eintragen – dann zeigt sich die Lücke.</p>'); }},
+             (rdy?'<div class="ak-qnow bs-up"><div class="t">Im Ernstfall bleiben dir heute nur <b>'+q.pct+' %</b> deines Nettos.</div><div class="bar"><div class="g" data-w="'+q.pct+'%"><span>'+Eu(Math.min(q.R,x.N))+'</span></div><div class="r"><span>es fehlen '+Eu(q.now)+' – jeden Monat</span></div></div></div>'+
+               '<div class="ak-qsub bs-up" style="animation-delay:.5s">'+(q.dyn?'Und so sieht das bis '+a.ret+' aus:':'Und ohne Dynamik wird es jedes Jahr weniger wert:')+'</div>'+qcChart(x,q)+
+               '<div class="ak-qtot bs-pop" style="animation-delay:1.6s"><small>Bis '+a.ret+' fehlen dir insgesamt</small><b>'+Eu(q.tot)+'</b><span>Das ist so, als würdest du <u>'+fmtNum.format(Math.round(q.yrsNo))+' Jahre ohne Gehalt</u> arbeiten.</span></div>'+
+               (q.gf?'':'<p class="gs-fine">Erwerbsminderungsrente nicht eingerechnet – die gibt es nur, wenn du in irgendeinem Job kaum noch arbeiten kannst.</p>'):'<p class="gs-fine" style="margin-top:18px">Werte aus dem Versicherungsschein eintragen – dann zeigt sich die Lücke.</p>'); }},
         {t:"Quick-Check: Hält dein Vertrag mit?", note:"Jeden Punkt kurz erklären und den Mandanten fragen: „Steht das so in deinem Vertrag?“ Ehrlich bleiben – „Weiß nicht“ ist völlig okay; dann prüfen wir die Bedingungen gemeinsam. Keine Fremdanbieter nennen.",
          h:function(){ var P=QP[a.prod==="gf"?"gf":"bu"], A=a.qcA||{}, n=0, open=0; P.forEach(function(p,i){ if(A[i]!==undefined){ n++; if(A[i]!==1) open++; } });
            return '<div class="ak-q">Quick-Check · die 3 wichtigsten Punkte</div><div class="gs-h">Hält dein Vertrag da mit?</div><div class="ak-q3">'+P.map(function(p,i){ var v=A[i]; return '<div class="bs-pop '+(v===1?'ja':(v===0||v===2?'no':''))+'" style="animation-delay:'+(i*0.12)+'s"><div class="n">'+(i+1)+'</div><div><b>'+p[0]+'</b><span>'+p[1]+'</span><div class="g">✓ '+p[2]+'</div></div><div class="yn"><small>Dein Vertrag?</small><div><button type="button" data-qa="'+i+'" data-v="1" class="'+(v===1?'on':'')+'">Ja</button><button type="button" data-qa="'+i+'" data-v="0" class="'+(v===0?'on':'')+'">Nein</button><button type="button" data-qa="'+i+'" data-v="2" class="'+(v===2?'on':'')+'">Weiß nicht</button></div></div></div>'; }).join("")+'</div>'+
@@ -6464,7 +6490,7 @@ module.exports = QRCode;
       function house(x){ var g=['<svg viewBox="0 0 300 260"><polygon points="150,10 290,90 10,90" fill="#8E6C38"/><rect x="30" y="90" width="240" height="160" fill="#F7F0E2" stroke="#8E6C38" stroke-width="3"/>'];
         for(var r=0;r<3;r++) for(var cI=0;cI<2;cI++){ var x0=55+cI*120, y0=105+r*48; g.push('<rect x="'+x0+'" y="'+y0+'" width="70" height="36" rx="4" fill="#fff" stroke="#B8955A" stroke-width="2"/><text x="'+(x0+35)+'" y="'+(y0+23)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#6E5229" font-family="Inter,Arial,sans-serif">'+(LV.rent?Eu(a.rent):'?')+'</text>'); }
         g.push('</svg>'); return g.join(""); }
-      function render(keep){ var x=c(), st0=$("akStage"); if(!st0) return; var pr=a.prod==="gf"?"gf":"bu"; S=S0.concat(a.qc?QC:[],pr==="gf"?SGF:SBU); $("akQc").classList.toggle("on",!!a.qc); $("akQc").textContent=(a.qc?"✓ ":"+ ")+"Quick-Check Bestand"; if(step>=S.length) step=S.length-1;
+      function render(keep){ var x=c(), st0=$("akStage"); if(!st0) return; var pr=a.prod==="gf"?"gf":"bu"; S=S0.concat(a.qc?QC:[],pr==="gf"?SGF:SBU); $("akQc").checked=!!a.qc; if(step>=S.length) step=S.length-1;
         $("akEb").textContent="Arbeitskraftabsicherung · "+(pr==="gf"?"Grundfähigkeit":"Berufsunfähigkeit"); [].forEach.call(document.querySelectorAll("#akProd [data-akp]"),function(b){ b.classList.toggle("on",b.dataset.akp===pr); });
         st0.innerHTML='<div class="ak-scr">'+S[step].h(x)+'</div>';
         $("akDots").innerHTML=S.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===step?'on':(i<step?'done':''))+'" aria-label="Schritt '+(i+1)+'"></button>'; }).join("");
@@ -6483,7 +6509,7 @@ module.exports = QRCode;
         [].forEach.call(st0.querySelectorAll("[data-gx] button"),function(b){ b.addEventListener("click",function(){ gfEx=b.dataset.v; render(); }); }); }
       [].forEach.call(document.querySelectorAll("#akProd [data-akp]"),function(b){ b.addEventListener("click",function(){ a.prod=b.dataset.akp; saveA(); if(step>=S0.length) step=S0.length; render(); }); });
       window.akRender=render;
-      $("akQc").addEventListener("click",function(){ a.qc=!a.qc; saveA(); step=a.qc?S0.length:Math.min(step,S0.length-1); render(); });
+      $("akQc").addEventListener("change",function(){ a.qc=this.checked; saveA(); step=a.qc?S0.length:Math.min(step,S0.length-1); render(); });
       document.querySelector("#akCard .ak-next").addEventListener("click",function(){ if(step<S.length-1){ step++; render(); } });
       document.querySelector("#akCard .ak-prev").addEventListener("click",function(){ if(step>0){ step--; render(); } });
       $("akNotes").addEventListener("click",function(){ $("akCard").classList.toggle("notes"); });
