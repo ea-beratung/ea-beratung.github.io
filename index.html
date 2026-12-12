@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<script>window.TEA_VER="12.12. 10:05";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -3264,7 +3265,7 @@ $("printBtn").onclick=()=>{ try{window.print()}catch(e){$("printNote").style.dis
     var pl = state.profile && PROFILES[state.profile] ? PROFILES[state.profile].label : "Individuell";
     $("pMeta").textContent = "Anlagesumme " + eur(S) + " · Risikoprofil: " + pl + " · Erstellt am " + fd(new Date());
 
-    $("stand").textContent = "Modellrechnung · Stand " + new Date().toLocaleDateString("de-DE",{month:"2-digit",year:"numeric"});
+    $("stand").textContent = "Modellrechnung · Stand " + new Date().toLocaleDateString("de-DE",{month:"2-digit",year:"numeric"}) + " · Version " + (window.TEA_VER||"");
     save();
   }
 
