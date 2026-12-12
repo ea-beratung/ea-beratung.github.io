@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="12.12. 21:45";</script>
+<script>window.TEA_VER="12.12. 22:10";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1222,6 +1222,19 @@ body.pg-ak .deck-sec,body.pg-ak .input-card,body.pg-ak main,body.pg-ak .rl-sec,b
 .sz-l .ic{font-size:26px;text-align:center}.sz-l b{display:block;font-size:16px}.sz-l small{font-size:12.5px;color:var(--ink-soft)}.sz-l em{font-style:normal;font-weight:800;font-size:18px;color:#2F6B45;white-space:nowrap}
 .sz-big{display:inline-flex;flex-direction:column;align-items:center;margin:16px auto 0;padding:14px 34px;border-radius:20px;background:#2F6B45;color:#fff}.sz-big small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85}.sz-big b{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(36px,5vw,58px);line-height:1.1}.sz-big span{font-size:13.5px;opacity:.9}
 @media (max-width:800px){.ls-row{flex-direction:column}.ls-row>i{display:none}.if-b{grid-template-columns:1fr 1fr}.if-two,.sz-g{grid-template-columns:1fr}}
+.ai-g{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:center;max-width:1060px;margin:10px auto 0;text-align:left}
+.ai-pot{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}.ai-pot text{font-family:Inter,Arial,sans-serif}
+.ai-flow{stroke-dasharray:90;stroke-dashoffset:90;animation:dwDraw 1s .6s ease-out forwards}
+.ai-fill{transform-box:fill-box;transform-origin:bottom;animation:lsY 1.2s .9s cubic-bezier(.2,.7,.2,1) both}
+.ai-line{stroke-dasharray:300;stroke-dashoffset:300;animation:dwDraw 1.4s 1.6s ease-out forwards}
+.ai-t{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ai-t>div{border:1.5px solid #CFE3D5;background:#F3F9F5;border-radius:14px;padding:10px 12px}
+.ai-t>div.hi{border:2px solid #3F8A5B;box-shadow:0 0 0 3px rgba(63,138,91,.15)}
+.ai-t small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.ai-t b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.3vw,27px);color:#2F6B45;line-height:1.2}.ai-t span{font-size:12.5px;color:var(--ink-soft);line-height:1.35;display:block}
+.ai-pc{margin-top:10px}
+.ai-me{display:inline-block;margin:14px auto 0;padding:10px 22px;border-radius:999px;background:#2F6B45;color:#fff;font-size:16px}.ai-me b{font-size:19px}
+@media (max-width:860px){.ai-g{grid-template-columns:1fr}.ai-t{grid-template-columns:1fr}}
 /* ===== Gesprächsmodus ===== */
 .gs-launch{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--accent);border-radius:18px;padding:22px 26px;margin-bottom:22px}
 .gs-launch h2{margin:2px 0 4px;font-size:24px}.gs-launch p{margin:0;color:var(--ink-soft);font-size:14px}
@@ -4509,6 +4522,21 @@ setTopic(topic);
        html:function(){ var b=st.bav, help=b.tax+b.sv+b.ag, tot=v.pBav+b.ag; return '<div class="gs-c gs-avd"><div class="gs-eb">Schicht 2 · Betriebsrente</div><div class="gs-h">Aus dem Brutto – Staat und Chef zahlen mit.</div>'+
          '<div class="avd-pot"><div class="avd-col"><small>Dein Netto sinkt nur um</small><b>'+E(b.net)+'</b><span>im Monat</span></div><div class="avd-plus">+</div><div class="avd-col st"><small>Staat &amp; Chef</small><b>'+E(help)+'</b><span>im Monat</span></div><div class="avd-plus">=</div><div class="avd-col tot"><small>In deinen Topf</small><b>'+E(tot)+'</b><span>im Monat</span></div></div>'+
          '<p class="gs-p">Davon vom Chef: <b>'+E(b.ag)+'</b> · gesparte Steuer: <b>'+E(b.tax)+'</b> · gesparte Sozialabgaben: <b>'+E(b.sv)+'</b>.<br>Ergibt <b>+ '+E(st.plan.bav)+'</b> im Monat lebenslang (heute).</p></div>'; }},
+      {k:"avdinfo", show:function(){ return v.sel.avd; }, note:"Erst das Prinzip, dann die Zahlen: „Ab 2027 gibt es einen neuen Topf vom Staat – den Nachfolger der Riester-Rente. Du zahlst ein, der Staat legt für jeden Euro etwas obendrauf, und das Geld arbeitet in Fonds.“ Topf erklären: drei Zuflüsse oben, Auszahlung unten ab 65. Dann die Förderung rechts – bei Kindern auf die Kinderzulage zeigen: „Schon ab 25 € im Monat gibt es die vollen 300 € pro Kind.“ Ehrlich: Auszahlung frühestens ab 65 und wird später versteuert. Für Partner: Altersvorsorgereformgesetz, Bundestag 27.03.2026, Bundesrat 08.05.2026, Start 01.01.2027.",
+       html:function(){ var A=st.avd, kids=Math.max(0,Math.round(v.kids||0)), mine=v.pAvd>0, zm=A.z/12;
+         var pot='<svg viewBox="0 0 420 380" class="ai-pot"><defs><linearGradient id="aiG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A35E"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs>'+
+           [[90,"Du","#B8955A","dein Beitrag"],[210,"Staat","#3F8A5B","Zulage"],[330,"Kinder","#5FA77A","Kinderzulage"]].map(function(q,i){ return '<g class="bs-up" style="animation-delay:'+(0.2+i*0.25)+'s"><rect x="'+(q[0]-48)+'" y="4" width="96" height="44" rx="22" fill="'+q[2]+'"/><text x="'+q[0]+'" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">'+q[1]+'</text><text x="'+q[0]+'" y="40" text-anchor="middle" font-size="10.5" fill="#fff">'+q[3]+'</text><path d="M'+q[0]+',52 C'+q[0]+',80 210,78 210,104" fill="none" stroke="'+q[2]+'" stroke-width="5" stroke-linecap="round" class="ai-flow"/></g>'; }).join("")+
+           '<path d="M80 110 h260 l-18 170 a34 34 0 0 1 -34 30 h-156 a34 34 0 0 1 -34 -30 z" fill="#F4EEE3" stroke="#B8955A" stroke-width="3"/>'+
+           '<path class="ai-fill" d="M96 170 h228 l-11 108 a26 26 0 0 1 -26 22 h-154 a26 26 0 0 1 -26 -22 z" fill="url(#aiG)"/>'+
+           '<polyline points="118,262 150,240 176,250 206,214 236,226 268,190 298,198" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="ai-line"/>'+
+           '<text x="210" y="146" text-anchor="middle" font-size="15" font-weight="800" fill="#6E5229">Fonds &amp; ETFs</text><text x="210" y="290" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">arbeiten für dich</text>'+
+           '<path d="M210 314 v26" stroke="#1B1915" stroke-width="3"/><polygon points="202,336 218,336 210,348" fill="#1B1915"/><text x="210" y="372" text-anchor="middle" font-size="14" font-weight="800" fill="#1B1915">ab 65: Auszahlung</text></svg>';
+         var T=[["Grundzulage","bis 540 € / Jahr","50 Cent je Euro auf die ersten 360 € – darüber bis 1.800 € noch 25 Cent je Euro"],["Kinderzulage","bis 300 € je Kind","100 % auf deine Beiträge – voll schon ab 25 € im Monat"],["Berufseinsteiger","200 € einmalig","bei Abschluss vor dem 25. Geburtstag"],["Steuer","zusätzlich möglich","Beiträge als Sonderausgaben – das Finanzamt prüft automatisch"]];
+         return '<div class="gs-c"><div class="gs-eb">Schicht 2 · neu ab 2027</div><div class="gs-h">Das Altersvorsorgedepot – <span class="gold">so funktioniert dein Topf.</span></div><p class="gs-p" style="margin-top:4px">Der Nachfolger der Riester-Rente: Fonds &amp; ETFs statt Mini-Zinsen – und der Staat legt für jeden Euro etwas obendrauf.</p>'+
+         '<div class="ai-g"><div>'+pot+'</div><div><div class="ai-t">'+T.map(function(t,i){ return '<div class="bs-up'+(i===1&&kids>0?' hi':'')+'" style="animation-delay:'+(0.9+i*0.2)+'s"><small>'+t[0]+'</small><b>'+t[1]+'</b><span>'+t[2]+'</span></div>'; }).join("")+'</div>'+
+         '<ul class="rg-pc ai-pc bs-up" style="animation-delay:1.8s"><li class="p">Renditechancen mit Fonds &amp; ETFs – Kosten gesetzlich gedeckelt</li><li class="p">Geschützt vor Jobcenter und Pfändung in der Ansparphase</li><li class="p">Auszahlung flexibel: lebenslange Rente, Auszahlungsplan oder bis 30 % als Kapital</li><li class="c">Auszahlung ab 65 – und wird dann versteuert</li><li class="c">Mindestens 10 € im Monat, damit die Zulage fließt</li></ul></div></div>'+
+         (mine?'<div class="ai-me bs-pop" style="animation-delay:2.2s">Für dich: <b>'+E(v.pAvd)+'</b> im Monat – der Staat legt <b>'+E(zm)+'</b> dazu'+(kids>0?' (inkl. '+kids+' '+(kids===1?'Kind':'Kinder')+')':'')+'.</div>':'')+
+         '<p class="gs-fine">Altersvorsorgereformgesetz: Bundestag 27.03.2026, Bundesrat 08.05.2026 · Start 01.01.2027. Kinderzulage für kindergeldberechtigte Kinder.</p></div>'; }},
       {k:"avdtopf", show:function(){ return v.sel.avd && v.pAvd>0 && st.n>0; }, note:"„Du zahlst ein – und der Staat zahlt in denselben Topf mit. Schau, was am Ende zusammenkommt.“ Auf die grüne Fläche zeigen: Das ist geschenktes Geld vom Staat.",
        html:function(){ var A=st.avd, zm=A.z/12; return '<div class="gs-c gs-avd"><div class="gs-eb">Schicht 2 · Altersvorsorgedepot</div><div class="gs-h">Du zahlst ein – und der Staat zahlt mit.</div>'+
          '<div class="avd-pot"><div class="avd-col"><small>Du zahlst</small><b>'+E(v.pAvd)+'</b><span>im Monat</span></div><div class="avd-plus">+</div><div class="avd-col st"><small>Der Staat zahlt</small><b>'+E(zm)+'</b><span>im Monat</span></div><div class="avd-plus">=</div><div class="avd-col tot"><small>In deinen Topf</small><b>'+E(v.pAvd+zm)+'</b><span>im Monat</span></div></div>'+
