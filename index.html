@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="13.12. 00:10";</script>
+<script>window.TEA_VER="13.12. 00:20";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1300,6 +1300,15 @@ svg .ai-h{transform:none}
 .pv-wow .big{background:#2F6B45;border-color:#2F6B45}.pv-wow .big small,.pv-wow .big span{color:rgba(255,255,255,.85)}.pv-wow .big b{color:#fff;font-size:clamp(34px,4.5vw,52px)}
 .pv-s.vis .pv-wow>div{animation:kvPop .6s both}.pv-s.vis .pv-wow>div+div{animation-delay:.2s}
 @media (max-width:860px){.pv-adv2{grid-template-columns:1fr 1fr}.pv-cmp,.pv-why{grid-template-columns:1fr}}
+.if3{max-width:980px;margin:14px auto 0;display:grid;gap:10px}
+.if3 .hd,.if3 .row{display:grid;grid-template-columns:200px 1fr 36px 1fr 36px 1.2fr;align-items:center;gap:6px}
+.if3 .hd b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}.if3 .hd b.m{color:#8E3B2F}
+.if3 .row{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 12px}
+.if3 .it{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-align:left}.if3 .it em{font-style:normal;font-size:38px}
+.if3 .row>i{font-style:normal;font-size:22px;color:var(--accent);font-weight:700}
+.if3 .c b{display:block;font-family:"Source Serif 4",Georgia,serif;line-height:1.1}.if3 .c small{font-size:11.5px;color:var(--ink-soft)}
+.if3 .c.f b{font-size:24px;color:#4F7A5E}.if3 .c.h b{font-size:30px}.if3 .c.m{background:#FBF1EE;border:2px solid #C9776A;border-radius:12px;padding:6px}.if3 .c.m b{font-size:38px;color:#8E3B2F}
+@media (max-width:860px){.if3 .hd{display:none}.if3 .row{grid-template-columns:1fr 1fr 1fr}.if3 .row>i{display:none}.if3 .it{grid-column:1/-1}}
 /* ===== Gesprächsmodus ===== */
 .gs-launch{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--accent);border-radius:18px;padding:22px 26px;margin-bottom:22px}
 .gs-launch h2{margin:2px 0 4px;font-size:24px}.gs-launch p{margin:0;color:var(--ink-soft);font-size:14px}
@@ -4571,14 +4580,15 @@ setTopic(topic);
          return '<div class="gs-c"><div class="gs-eb">Deine Lücke</div><div class="gs-h">Jeden Monat fehlen dir <span class="lu-red">'+E(g)+'</span>.</div><p class="gs-p">So sieht dein Wunsch-Ruhestand von <b>'+E(s.wish)+'</b> im Monat aus – und das deckt, was schon da ist (<b>'+E(s.haveSum)+'</b>):</p>'+
          '<div class="lu-g">'+tiles+'</div>'+
          '<div class="lu-sum"><div class="bs-pop" style="animation-delay:1.9s"><small>Im Jahr</small><b>'+E(g*12)+'</b></div><div class="bs-pop big" style="animation-delay:2.2s"><small>Von '+v.ret+' bis '+(v.bis||90)+' zusammen</small><b>'+E(g*12*yrs)+'</b><span>die dir fehlen – in heutiger Kaufkraft</span></div>'+(s.n>0?'<div class="bs-pop" style="animation-delay:2.5s"><small>Mit '+v.ret+' in Euro von dann</small><b>'+E(s.gapNom)+'</b><span>im Monat</span></div>':'')+'</div></div>'; }},
-      {k:"inflation", note:"„Das ist kein Rechentrick, das ist Inflation.“ Erst den Warenkorb zeigen – das versteht jeder. Dann den Schein: „Deine 100 € von heute sind dann nur noch so viel wert.“ Mit 2 % verdoppeln sich die Preise in rund 35 Jahren.",
-       html:function(){ var s=st, w=s.wish, wn=s.infx.wishNom, f=wn/Math.max(1,w), n=Math.max(0,v.ret-v.age), kk=100/f;
-         var B=[["☕","Cappuccino",3.8],["🛒","Wocheneinkauf",120],["⛽","Volltanken",90],["✈️","Urlaub zu zweit",2500]];
-         return '<div class="gs-c"><div class="gs-eb">Inflation</div><div class="gs-h">Und die Inflation frisst mit.</div><p class="gs-p">Was heute … kostet, kostet mit '+v.ret+':</p>'+
-         '<div class="if-b">'+B.map(function(b,i){ var t=b[2]*f; return '<div class="bs-up" style="animation-delay:'+(0.2+i*0.3)+'s"><span class="ic">'+b[0]+'</span><small>'+b[1]+'</small><div class="pr"><em>'+(b[2]<10?b[2].toLocaleString("de-DE",{minimumFractionDigits:2})+' €':E(b[2]))+'</em><i>→</i><b>'+(t<10?t.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+' €':E(t))+'</b></div></div>'; }).join("")+'</div>'+
-         '<div class="if-two"><div class="if-note bs-up" style="animation-delay:1.5s"><div class="bill"><b>100 €</b><span>heute</span></div><i>→</i><div class="bwrap"><div class="bill sm" style="--k:'+(kk/100)+'"><b>'+E(kk)+'</b></div><span class="cap">Kaufkraft mit '+v.ret+'</span></div></div>'+
-         '<div class="if-w bs-up" style="animation-delay:2s"><small>Für dasselbe Leben brauchst du statt '+E(w)+'</small><b>'+E(wn)+'</b><span>im Monat – mit '+v.ret+'</span></div></div>'+
-         '<p class="gs-fine">Bei '+fmtNum.format(v.inf)+' % Inflation pro Jahr über '+n+' Jahre (Faktor '+f.toLocaleString("de-DE",{maximumFractionDigits:2})+').</p></div>'; }},
+      {k:"inflation", note:"Mit Alltagsbeispielen arbeiten, Zeile für Zeile: „Weißt du noch, was eine Kugel Eis früher gekostet hat?“ – Mandant raten lassen. Dann Heute, dann „mit 67“. „Das ist kein Rechentrick, das ist Inflation – und die hört nicht auf.“ Zum Schluss der Wunsch: „Für dasselbe Leben brauchst du dann so viel.“ Quellen für Partner: Eis vor 10 Jahren ca. 1 €, 2025 im Schnitt 1,81 €; Magnum 2000 1,30 €, heute 2,90 € (IW Köln); Döner seit 2019 im Median +75 %.",
+       html:function(){ var s=st, n=Math.max(0,v.ret-v.age), f=Math.pow(1+(v.inf||2)/100,n), w=s.wish, wn=s.infx.wishNom;
+         var fm=function(x){ return x<10?x.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+' €':E(x); };
+         var R=[["🍦","Kugel Eis","vor 10 Jahren",1.00,1.81],["🍫","Magnum","im Jahr 2000",1.30,2.90],["🥙","Döner","2019",4.00,7.00]];
+         return '<div class="gs-c"><div class="gs-eb">Inflation</div><div class="gs-h">Und die Inflation frisst mit.</div>'+
+           '<div class="if3"><div class="hd"><span></span><b>Früher</b><i></i><b>Heute</b><i></i><b class="m">Mit '+v.ret+'</b></div>'+
+           R.map(function(r,k){ var m=r[4]*f; return '<div class="row bs-up" style="animation-delay:'+(0.3+k*0.5)+'s"><span class="it"><em>'+r[0]+'</em>'+r[1]+'</span><div class="c f"><b>'+fm(r[3])+'</b><small>'+r[2]+'</small></div><i>→</i><div class="c h"><b>'+fm(r[4])+'</b><small>heute</small></div><i>→</i><div class="c m"><b>'+fm(m)+'</b><small>in '+n+' Jahren</small></div></div>'; }).join("")+'</div>'+
+           '<div class="if-w bs-up" style="animation-delay:1.9s;max-width:760px;margin:16px auto 0"><small>Und für dein Leben im Ruhestand brauchst du statt '+E(w)+' heute</small><b>'+E(wn)+' im Monat</b><span>mit '+v.ret+' – für genau dasselbe Leben</span></div>'+
+           '<p class="gs-fine">Mit '+v.ret+': hochgerechnet mit '+fmtNum.format(v.inf)+' % Inflation pro Jahr. Früher/Heute: Durchschnittspreise, gerundet.</p></div>'; }},
       {k:"prinzip", enter:function(d){ PZS=d<0?2:0; }, step:function(d){ if(d>0&&PZS<2){ PZS++; pzApply(); return true; } if(d<0&&PZS>0){ PZS--; pzApply(); return true; } return false; }, after:function(el){ pzApply(); var w=el.querySelector(".pz-g"); if(w) w.addEventListener("click",function(){ if(PZS<2){ PZS++; pzApply(); } }); }, note:"Schritt für Schritt (Klick oder ›): erst nur HEUTE, dann „Mit 67 fällt das Gehalt weg“, dann IM RUHESTAND. Rot = Kosten, Gold = Vermögen. Vom Heute ausgehen: „Wie bezahlst du heute deine Miete, dein Essen, dein Auto? – Mit deinem Gehalt. Jeden Monat. Und was du zur Seite legst, ist für Wünsche und Notfälle.“ Dann nach rechts: „Im Ruhestand ist es genauso – nur das Gehalt fällt weg. Deshalb bauen wir dir ein Gehalt für den Ruhestand: ein kleiner Teil kommt vom Staat, den Rest füllen wir mit privater Vorsorge – als monatliches Gehalt, lebenslang. Das zahlt die Kosten – egal wie alt du wirst. Und dein Vermögen bleibt für alles, was Spaß macht.“",
        html:function(){ var s=st, net=v.netto||s.wish;
          var gP=Math.max(25,Math.min(55,Math.round(s.have.ges/Math.max(1,s.wish)*100))), K=['🏠 Wohnen','🛒 Essen','🚗 Auto','🛡️ Versicherungen'], W=['✈️ Urlaub','🎁 Familie','🛟 Notfälle'];
