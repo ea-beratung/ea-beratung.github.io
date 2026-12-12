@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="13.12. 01:15";</script>
+<script>window.TEA_VER="13.12. 01:25";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1186,6 +1186,7 @@ body.pg-ak .deck-sec,body.pg-ak .input-card,body.pg-ak main,body.pg-ak .rl-sec,b
 .rl-selbar button::before{content:"";width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line-strong);background:#fff;flex:none}
 .rl-selbar button.on{border-color:var(--primary);color:var(--ink);background:#FBF7EF}
 .rl-selbar button.on::before{background:var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat;border-color:var(--primary)}
+#rlSkip{display:flex;flex-wrap:wrap;gap:6px;flex:1}.rl-skr{align-items:flex-start!important}.rl-skr>span{padding-top:6px}
 .rl-selbar>em{font-style:normal;font-size:11.5px;color:var(--ink-faint)}
 /* Lebensstrahl-Folien */
 .ls-svg{width:100%;max-width:1000px;height:auto;display:block;margin:10px auto 0}.ls-svg text{font-family:Inter,Arial,sans-serif}
@@ -3204,7 +3205,7 @@ setTopic(topic);
     <div class="rl-prin"><div class="n">Unser Prinzip</div><div><b>Erst lebenslanges Einkommen – dann Vermögen.</b> Die laufenden Kosten im Ruhestand decken wir mit lebenslangem Einkommen – das fließt, egal wie alt du wirst. Alles darüber ist Vermögen: Depot, Immobilien, Edelmetalle.</div></div></div></div>
 <section class="wrap rl-sec">
   <details class="rl-set no-print" id="rlSet"><summary><span class="ic">⚙</span> Einstellungen <em id="rlSetSum"></em></summary>
-  <div class="rl-selbar"><div class="row"><span>Schichten</span><button type="button" data-s="basis">Basisrente</button><button type="button" data-s="bav">Betriebsrente (bAV)</button><button type="button" data-s="avd">Altersvorsorgedepot</button><button type="button" data-s="priv">Private Vorsorge</button></div><div class="row"><span>Bausteine</span><button type="button" id="rlDwOn" class="rl-xt">Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt">Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt">Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt">Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt">Dynamik</button></div><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan.</em></div><details class="rl-prep2" id="rlPrep"><summary><span class="ic">📝</span><span class="tx"><b>Vorbereitung – vor dem Termin ausfüllen</b><small>Zahlen aus der Analyse · Renteninfo · Beiträge &amp; Werte laut Angebot</small></span><i class="ch">▾</i></summary>
+  <div class="rl-selbar"><div class="row"><span>Schichten</span><button type="button" data-s="basis">Basisrente</button><button type="button" data-s="bav">Betriebsrente (bAV)</button><button type="button" data-s="avd">Altersvorsorgedepot</button><button type="button" data-s="priv">Private Vorsorge</button></div><div class="row"><span>Bausteine</span><button type="button" id="rlDwOn" class="rl-xt">Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt">Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt">Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt">Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt">Dynamik</button></div><div class="row rl-skr"><span>Folien</span><div id="rlSkip"></div></div><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan. Abgewählte Folien werden im Gespräch übersprungen.</em></div><details class="rl-prep2" id="rlPrep"><summary><span class="ic">📝</span><span class="tx"><b>Vorbereitung – vor dem Termin ausfüllen</b><small>Zahlen aus der Analyse · Renteninfo · Beiträge &amp; Werte laut Angebot</small></span><i class="ch">▾</i></summary>
 <section class="card" id="rlCard">
     <div class="eyebrow">Reicht dein Einkommen im Ruhestand?</div>
     <h2>Deine Vorsorgelücke</h2>
@@ -4758,7 +4759,7 @@ setTopic(topic);
     ];
     window.rlInfo=function(){ try{ calc(); var pi=planInfo(); return {v:v,st:st,pi:pi}; }catch(e){ return null; } };
     function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
-    function gsList(){ return GS.filter(function(x){ return !x.show||x.show(); }); }
+    function gsList(){ var sk=v.skip||{}; return GS.filter(function(x){ return !sk[x.k] && (!x.show||x.show()); }); }
     function gsRender(dir){ var L=gsList(); GSI=Math.max(0,Math.min(L.length-1,GSI)); var sc=L[GSI], m=$("gsMain");
       m.innerHTML='<div class="gs-scr '+(dir<0?'back':'')+'">'+sc.html()+'</div>'; if(sc.after) sc.after(m); grow(m);
       $("gsDots").innerHTML=L.map(function(x,i){ return '<i class="'+(i===GSI?'on':(i<GSI?'done':''))+'"></i>'; }).join("");
@@ -4912,6 +4913,9 @@ setTopic(topic);
       if(v.sel[k]){ v.stash[k]={}; PK[k].forEach(function(f){ v.stash[k][f]=v[f]; v[f]=0; }); v.sel[k]=0; }
       else { v.sel[k]=1; var st0=v.stash[k]||{}; PK[k].forEach(function(f){ if(st0[f]) v[f]=st0[f]; }); }
       fill(); calc(); }); });
+    var SKL=[["intro","Start"],["demo","Wer zahlt deine Rente?"],["armut","Früher & heute"],["regeln","Spielregeln"],["life","Dein Wunsch"],["staat","Mit 67 kommt der Cut"],["luecke","Deine Lücke"],["inflation","Inflation"],["prinzip","Erst Einkommen – dann Vermögen"],["bavtopf","bAV: Staat & Chef zahlen mit"],["avdinfo","AVD: So funktioniert der Topf"],["avdtopf","AVD: Chart"],["avx","AVD: Auszahlungsplan oder lebenslang"],["avdopt","AVD: Auszahlungs-Optionen"],["priv","Schicht 3: Freiheits-Schicht"],["entn","Entnahmeplan"],["loesung","So schließen wir die Lücke"],["bbq","Frage: Was kündigst du?"],["bu","Dein Plan braucht dich (BU)"],["bbef","Beitragsbefreiung"],["dyn","Dynamik"],["staatzahlt","Der Staat zahlt mit"],["toepfe","Zwei Töpfe"],["zahl","Dein Betrag am Tag"],["warum","Wofür machst du das?"]];
+    function drawSkip(){ var el=$("rlSkip"); if(!el) return; var sk=v.skip||{}; el.innerHTML=SKL.map(function(q){ return '<button type="button" data-sk="'+q[0]+'" class="'+(sk[q[0]]?'':'on')+'">'+q[1]+'</button>'; }).join(""); }
+    (function(){ var el=$("rlSkip"); if(!el) return; el.addEventListener("click",function(e){ var b=e.target.closest("[data-sk]"); if(!b) return; v.skip=v.skip||{}; v.skip[b.dataset.sk]=!v.skip[b.dataset.sk]; save(); drawSkip(); }); setTimeout(drawSkip,0); })();
     function drawXt(){ $("rlEnOn").classList.toggle("on",v.enOn===true); $("rlDwOn").classList.toggle("on",v.dwOn!==false); $("rlRgOn").classList.toggle("on",v.rgOn!==false); $("rlBbOn").classList.toggle("on",v.bbOn!==false); $("rlDyOn").classList.toggle("on",v.dyOn!==false); }
     $("rlEnOn").addEventListener("click",function(){ v.enOn=!(v.enOn===true); save(); drawXt(); }); $("rlDwOn").addEventListener("click",function(){ v.dwOn=(v.dwOn===false); save(); drawXt(); }); $("rlRgOn").addEventListener("click",function(){ v.rgOn=(v.rgOn===false); save(); drawXt(); }); $("rlBbOn").addEventListener("click",function(){ v.bbOn=(v.bbOn===false); save(); drawXt(); }); $("rlDyOn").addEventListener("click",function(){ v.dyOn=(v.dyOn===false); save(); drawXt(); }); drawXt();
     $("avdEx").addEventListener("click",function(){ v.pAvd=50; fill(); calc(); });
@@ -7527,7 +7531,7 @@ module.exports = QRCode;
   sw.addEventListener("change",function(){ st.on=sw.checked; save(); depot(); }); depot();
 })();
 </script>
-<script>(function(){ var d=document.getElementById("rlSet"); if(!d) return; function upd(){ var a=d.querySelectorAll("[data-s].on").length, b=d.querySelectorAll(".rl-xt.on").length; document.getElementById("rlSetSum").textContent="· "+a+" Schichten, "+b+" Bausteine aktiv"; } d.addEventListener("click",function(){ setTimeout(upd,30); }); setTimeout(upd,300); })();</script>
+<script>(function(){ var d=document.getElementById("rlSet"); if(!d) return; function upd(){ var a=d.querySelectorAll("[data-s].on").length, b=d.querySelectorAll(".rl-xt.on").length; var c=d.querySelectorAll("#rlSkip [data-sk]:not(.on)").length; document.getElementById("rlSetSum").textContent="· "+a+" Schichten, "+b+" Bausteine aktiv"+(c?" · "+c+" Folien ausgeblendet":""); } d.addEventListener("click",function(){ setTimeout(upd,30); }); setTimeout(upd,300); })();</script>
 <script>(function(){ var d=document.getElementById("rlPrep"); if(!d) return; function st(){ return; var n=document.getElementById("rlNetto"), e=document.getElementById("rlPrepSt"); var ok=n&&String(n.value).replace(/[^0-9]/g,"")!==""&&String(n.value).replace(/[^0-9]/g,"")!=="0"; e.className=ok?"ok":"todo"; e.textContent=ok?"✓ vorbereitet":"noch ausfüllen"; } d.addEventListener("input",st); d.addEventListener("toggle",st); setTimeout(st,400); window.addEventListener("beforeprint",function(){ d.open=true; }); })();</script>
 <script>(function(){ var P=document.querySelectorAll(".rl-pick [data-pk]"); function sync(){ [].forEach.call(P,function(b){ var o=document.querySelector('.rl-selbar [data-s="'+b.dataset.pk+'"]'); b.classList.toggle("on",!!(o&&o.classList.contains("on"))); }); }
   [].forEach.call(P,function(b){ b.addEventListener("click",function(){ var o=document.querySelector('.rl-selbar [data-s="'+b.dataset.pk+'"]'); if(o) o.click(); setTimeout(function(){ sync(); var d=document.getElementById("rlSet"); if(d) d.dispatchEvent(new Event("click")); },40); }); });
