@@ -753,7 +753,26 @@ body.pg-kidz .deck-sec,body.pg-kidz .input-card,body.pg-kidz main,body.pg-kidz .
 .kz-wish{grid-template-columns:1fr 1fr}.kz-story3{grid-template-columns:repeat(3,1fr)}.kz-ms{grid-template-columns:repeat(4,1fr)}
 .kz-wish>div,.kz-story3>div,.kz-ms>div{border:1.5px solid var(--line);border-radius:20px;padding:22px 16px;background:#fff;opacity:0;animation:gsIn .6s forwards}
 .kz-wish b,.kz-story3 b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:24px}.kz-story3 small,.kz-ms small{display:block;font-size:14px;color:var(--ink-soft);margin-top:2px}
-.kz-ms b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:34px;color:var(--accent-deep)}.kz-ms .sh{border:2px solid #C9776A;background:#FBF1EE}.kz-ms .sh .kz-ib{background:#F6E5E1;color:#8E3B2F}.kz-ms .sh b{color:#8E3B2F}
+.kz-ms b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:34px;color:var(--accent-deep)}.kz-ms .sh{border:2px solid #C9776A;background:#FBF1EE}
+.kh-q{background:#F6E5E1!important;border-color:#C9776A!important;color:#8E3B2F!important}
+.kh-st{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:1040px;margin:20px auto 0}
+.kh-st>div{border:2px solid #C9776A;background:#FBF1EE;border-radius:20px;padding:18px 14px;text-align:center}
+.kh-st b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(32px,3.8vw,48px);line-height:1.05;color:#8E3B2F}
+.kh-st span{display:block;font-size:14.5px;line-height:1.4;color:var(--ink);margin-top:8px}
+.kh-st small{display:block;font-size:11px;color:var(--ink-faint);margin-top:8px}
+.kh-cit{max-width:760px;margin:22px auto 0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(19px,2.2vw,26px);color:var(--ink)}
+.kh-cit span{display:block;font-family:Inter,Arial,sans-serif;font-style:normal;font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+.kh-two{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:center;width:100%;max-width:1040px;margin:22px auto 0;text-align:left}
+.kh-card{position:relative;aspect-ratio:1.586;border-radius:18px;padding:20px 22px;color:#fff;background:linear-gradient(135deg,#C9A35E 0%,#8E6C38 55%,#6E5229 100%);box-shadow:0 18px 40px rgba(110,82,41,.35);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.kh-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 40%)}
+.kh-chip{position:absolute;left:22px;top:22px;width:44px;height:34px;border-radius:7px;background:linear-gradient(135deg,#FFF0C8,#D9B873);box-shadow:inset 0 0 0 1px rgba(110,82,41,.4)}
+.kh-card small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.kh-card b{font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1}
+.kh-card span{font-size:15px;font-weight:700;margin-top:4px}.kh-card em{position:absolute;right:20px;top:24px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9}
+.kh-map{display:grid;gap:10px}
+.kh-map>div{display:grid;grid-template-columns:170px 26px 1fr;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.kh-map .p{font-weight:800;color:#8E3B2F;font-size:15.5px}.kh-map i{font-style:normal;color:var(--accent);font-size:20px;font-weight:700}.kh-map .a{font-size:15px;line-height:1.4}
+@media (max-width:900px){.kh-st{grid-template-columns:1fr 1fr}.kh-two{grid-template-columns:1fr}.kh-card{max-width:320px;margin:0 auto}.kh-map>div{grid-template-columns:1fr}.kh-map i{display:none}}.kz-ms .sh .kz-ib{background:#F6E5E1;color:#8E3B2F}.kz-ms .sh b{color:#8E3B2F}
 #kzCard.notes .kz-snote{display:block}#kzCard .kz-snote{display:none}#kzCard.notes .kz-snote[style*="none"]{display:none!important}
 .kz-rate{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:13px;color:var(--ink-soft);font-weight:600}
 .kz-rate button{font:inherit;font-size:12.5px;font-weight:700;border:1.5px solid var(--line-strong);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--ink)}.kz-rate button.on{background:var(--primary);border-color:var(--primary);color:#fff}
@@ -5936,10 +5955,12 @@ module.exports = QRCode;
       [].forEach.call(document.querySelectorAll("#kzPrep [data-po]"),function(c){ c.addEventListener("change",function(){ cfg.opt=+c.dataset.po; saveC(); story(); }); });
       $("kzDepEnd").addEventListener("change",function(){ cfg.depEnd=+this.value; saveC(); story(); });
       // ---- Story
-      var sstep=0, SM=5;
+      var sstep=0, SM=7;
       var SN=["Deckblatt zeigen. „Heute geht es nur um euer Kind.“",
         "„Bei Kindern gehören zwei Dinge zusammen: Gesundheit und Vermögensaufbau – Hand in Hand.“",
         "„Fangen wir mit der Gesundheit an.“ Die gezeigten Punkte nacheinander ansprechen – z. B. „Wer bleibt im Krankenhaus bei ihm?“ oder „Wusstet ihr, dass rund jedes zweite Kind eine Zahnspange braucht?“",
+        "Ernst werden – ohne Panik zu machen: „Wisst ihr, wie es gerade in den Kinderkliniken aussieht?“ Zahlen nacheinander aufdecken (Klick). Dann: „Das liegt nicht an den Ärzten – die sind selbst am Limit. Es gibt einfach zu wenig Betten und zu wenig Personal.“ Für Partner: DIVI-Umfrage 24.11.2022 (110 Kinderkliniken), gleiche Umfrage: 367 von 607 Kinder-Intensivbetten betreibbar, Destatis Nov. 2026 (Betten Pädiatrie 2018 → 2025).",
+        "„Ein Kärtchen schafft keine neuen Betten – aber es gibt euch mehr Möglichkeiten, wenn es eng wird.“ Jeden Punkt mit dem Problem davor verbinden. Abschlussfrage: „Wenn euer Kind ins Krankenhaus muss – was wollt ihr dann haben?“ Ehrlich bleiben: keine Garantie auf ein Bett.",
         "„Und der Start ins Leben: Führerschein, Ausbildung oder Studium, die erste Wohnung …“ Frage: „Was soll euer Kind dann haben?“",
         "„Heute ist euer Kind gesund. Genau das sichern wir fest – damit es später eine Berufsunfähigkeitsversicherung bekommt, egal was bis dahin passiert.“",
         "„Genau dafür habe ich die passenden Bausteine – lasst mich zeigen, wie das aussieht.“"];
@@ -5953,26 +5974,33 @@ module.exports = QRCode;
           shield:'<svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 23l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}; return I[k]; }
       function kidSvg(){ var g=''; [[120,0.55],[300,0.8],[500,1.05],[720,1.3]].forEach(function(p,i){ var x=p[0], sc=p[1], by=210; g+='<g style="animation-delay:'+(i*0.25)+'s" class="kz-fig" transform="translate('+x+','+by+') scale('+sc+')"><circle cx="0" cy="-118" r="22" fill="#B8955A"/><path d="M-30 0 L-30 -60 Q-30 -88 0 -88 Q30 -88 30 -60 L30 0 Z" fill="#8E6C38"/></g>'; });
         return '<svg viewBox="0 0 860 230" class="kz-kids">'+g+'<path d="M40 212 Q430 196 830 212" stroke="#D9C39A" stroke-width="3" fill="none"/></svg>'; }
-      function story(){ var nm=($("kzName").value||"").trim().replace(/</g,"&lt;"), N=nm||"euer Kind", h="", ks=selK();
+      function kzSkip(i){ return (i===3||i===4)&&!cfg.sel.sta; } function kzMove(d){ var n=sstep+d; while(n>0&&n<SM&&kzSkip(n)) n+=d; if(n>=0&&n<=SM){ sstep=n; story(); } }
+      function story(){ if(kzSkip(sstep)) sstep=sstep>4?sstep:5; var nm=($("kzName").value||"").trim().replace(/</g,"&lt;"), N=nm||"euer Kind", h="", ks=selK();
         $("kzH").textContent = nm ? "Für "+($("kzName").value||"").trim() : "Für euer Kind";
         if(sstep===0) h='<div class="kz-cover"><div class="eyebrow">Das KIDZ-Konzept</div><div class="kz-ct">Für '+N+'</div><p>Gesund groß werden. Gut ins Leben starten.</p>'+kidSvg()+'</div>';
         if(sstep===1) h='<div class="gs-h">Gesundheit &amp; Vermögensaufbau</div><p class="gs-p" style="margin-top:4px">gehören bei Kindern zusammen – Hand in Hand.</p><div class="kz-hih"><div class="l" style="animation-delay:.2s"><span class="kz-ib">'+ico("shield")+'</span><b>Gesundheit</b></div><div class="kz-link" style="animation-delay:.7s"><svg viewBox="0 0 120 60"><circle cx="42" cy="30" r="24" fill="none" stroke="#B8955A" stroke-width="6"/><circle cx="78" cy="30" r="24" fill="none" stroke="#8E6C38" stroke-width="6"/></svg></div><div class="r" style="animation-delay:.45s"><span class="kz-ib">'+ico("home")+'</span><b>Vermögensaufbau</b></div></div>';
         if(sstep===2){ var t=[]; if(cfg.sel.sta) t.push('<div><span class="kz-ib">'+ico("hosp")+'</span><b>Krankenhaus</b><small>Wer bleibt bei '+N+'?</small></div>'); if(cfg.sel.jun){ t.push('<div><span class="kz-ib">'+ico("tooth")+'</span><b>Zahnspange</b><small>jedes 2. Kind</small></div>'); t.push('<div><span class="kz-ib">'+ico("eye")+'</span><b>Brille</b><small>Sehhilfe · Zähne · Ausland</small></div>'); } if(cfg.sel.amb) t.push('<div><span class="kz-ib">'+ico("leaf")+'</span><b>Heilpraktiker</b><small>Osteopathie · Vorsorge</small></div>');
           h='<div class="gs-h">Gesund groß werden</div><div class="kz-story3" style="grid-template-columns:repeat('+Math.max(1,t.length)+',1fr)">'+t.map(function(x,i){ return x.replace('<div>','<div style="animation-delay:'+(0.1+i*0.45)+'s">'); }).join("")+'</div>'; }
-        if(sstep===3) h='<div class="gs-h">Gut ins Leben starten</div><div class="kz-ms" style="grid-template-columns:repeat(3,1fr)"><div style="animation-delay:.1s"><span class="kz-ib">'+ico("car")+'</span><b>18</b><small>Führerschein</small></div><div style="animation-delay:.45s"><span class="kz-ib">'+ico("cap")+'</span><b>19</b><small>Ausbildung · Studium</small></div><div style="animation-delay:.8s"><span class="kz-ib">'+ico("home")+'</span><b>22</b><small>erste Wohnung</small></div></div>';
-        if(sstep===4) h='<div class="gs-h">Heute gesund – das halten wir fest.</div><div class="kz-two"><div class="bad" style="animation-delay:.2s"><small>Ohne BU-Option</small><div class="kz-path"><span class="ok">heute gesund</span><i>→</i><span class="ev">⚡ Allergie, Asthma, Psyche …</span><i>→</i><span class="no">BU-Antrag mit 20: Ausschluss oder Ablehnung möglich</span></div></div><div class="good" style="animation-delay:.9s"><small>Mit BU-Option</small><div class="kz-path"><span class="ok">heute gesund</span><i>→</i><span class="ev">⚡ egal was passiert</span><i>→</i><span class="yes">BU ohne neue Gesundheitsprüfung ✓</span></div></div></div>';
+        if(sstep===5) h='<div class="gs-h">Gut ins Leben starten</div><div class="kz-ms" style="grid-template-columns:repeat(3,1fr)"><div style="animation-delay:.1s"><span class="kz-ib">'+ico("car")+'</span><b>18</b><small>Führerschein</small></div><div style="animation-delay:.45s"><span class="kz-ib">'+ico("cap")+'</span><b>19</b><small>Ausbildung · Studium</small></div><div style="animation-delay:.8s"><span class="kz-ib">'+ico("home")+'</span><b>22</b><small>erste Wohnung</small></div></div>';
+        if(sstep===6) h='<div class="gs-h">Heute gesund – das halten wir fest.</div><div class="kz-two"><div class="bad" style="animation-delay:.2s"><small>Ohne BU-Option</small><div class="kz-path"><span class="ok">heute gesund</span><i>→</i><span class="ev">⚡ Allergie, Asthma, Psyche …</span><i>→</i><span class="no">BU-Antrag mit 20: Ausschluss oder Ablehnung möglich</span></div></div><div class="good" style="animation-delay:.9s"><small>Mit BU-Option</small><div class="kz-path"><span class="ok">heute gesund</span><i>→</i><span class="ev">⚡ egal was passiert</span><i>→</i><span class="yes">BU ohne neue Gesundheitsprüfung ✓</span></div></div></div>';
+        if(sstep===3) h='<div class="ak-q kh-q">Die Realität · Kinderkliniken in Deutschland</div><div class="gs-h">Wenn '+N+' heute ins Krankenhaus muss …</div><div class="kh-st">'+
+          [["43 von 110","Kinderkliniken hatten kein einziges freies Bett – nicht mal auf der Normalstation.","DIVI-Umfrage · Stichtag 24.11.2022"],["nur 83","freie Intensivbetten für Kinder – in ganz Deutschland. Weniger als eins pro Klinik.","DIVI-Umfrage · 2022"],["40 %","der Intensivbetten für Kinder konnten nicht betrieben werden – es fehlt das Personal.","DIVI-Umfrage · 2022"],["− 1.200","Betten in der Kinderheilkunde seit 2018 – und es werden weniger.","Statistisches Bundesamt · 2025"]].map(function(x,i){ return '<div class="bs-pop" style="animation-delay:'+(0.25+i*0.45)+'s"><b>'+x[0]+'</b><span>'+x[1]+'</span><small>'+x[2]+'</small></div>'; }).join("")+
+          '</div><div class="kh-cit bs-up" style="animation-delay:2.3s">„Inzwischen ist das System das gesamte Jahr durchgängig am Limit.“<span>DIVI-Präsident, Kinder-Intensivmediziner</span></div>';
+        if(sstep===4) h='<div class="ak-q">PlanStationär · das Kärtchen</div><div class="gs-h">Wenn es eng wird, habt ihr mehr Möglichkeiten.</div><div class="kh-two"><div class="kh-card bs-pop"><div class="kh-chip"></div><small>Krankenhaus</small><b>Privatpatient</b><span>'+N+'</span><em>PlanStationär</em></div><div class="kh-map">'+
+          [["Kein Bett frei?","Freie Krankenhauswahl – auch weiter weg, Verlegung innerhalb Deutschlands inkl. Transport"],["Ärzte am Limit?","Spezialist bzw. Chefarzt eurer Wahl – inkl. vor- und nachstationär"],["Wer bleibt bei "+N+"?","Rooming-in: Mama oder Papa bleibt mit im Zimmer – Unterkunft und Verpflegung bezahlt (Kinder bis 17)"],["Volle Station?","Ein- oder Zweibettzimmer – Ruhe zum Gesundwerden"]].map(function(x,i){ return '<div class="bs-up" style="animation-delay:'+(0.4+i*0.35)+'s"><span class="p">'+x[0]+'</span><i>→</i><span class="a">'+x[1]+'</span></div>'; }).join("")+
+          '</div></div><p class="gs-fine">Ein Kärtchen schafft keine neuen Betten – aber Wahlfreiheit. Leistungen nach Tarifbedingungen PlanStationär.</p>';
         $("kzStory").innerHTML=h; $("kzStory").hidden = sstep===SM; $("kzSol").hidden = sstep!==SM; document.querySelector("#kzCard .kz-fn").style.display = sstep===SM ? "" : "none";
         $("kzSNote").innerHTML='<b>Sprechzettel</b>'+SN[sstep]; $("kzSNote").style.display = sstep===SM ? "none" : "";
-        $("kzDots").innerHTML=SN.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===sstep?'on':(i<sstep?'done':''))+'" aria-label="Schritt '+(i+1)+'"></button>'; }).join("");
+        $("kzDots").innerHTML=SN.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===sstep?'on':(i<sstep?'done':''))+'" aria-label="Schritt '+(i+1)+'"'+(kzSkip(i)?' style="display:none"':'')+'></button>'; }).join("");
         document.querySelector("#kzNav .ak-prev").style.visibility=sstep>0?"visible":"hidden"; document.querySelector("#kzNav .ak-next").style.visibility=sstep<SM?"visible":"hidden";
         [].forEach.call($("kzDots").querySelectorAll("[data-i]"),function(b){ b.addEventListener("click",function(){ sstep=+b.dataset.i; story(); }); });
         if(sstep===SM){ drawG(); drawV(); } }
-      document.querySelector("#kzNav .ak-next").addEventListener("click",function(){ if(sstep<SM){ sstep++; story(); } });
-      document.querySelector("#kzNav .ak-prev").addEventListener("click",function(){ if(sstep>0){ sstep--; story(); } });
-      $("kzStory").addEventListener("click",function(){ if(sstep<SM){ sstep++; story(); } });
+      document.querySelector("#kzNav .ak-next").addEventListener("click",function(){ if(sstep<SM) kzMove(1); });
+      document.querySelector("#kzNav .ak-prev").addEventListener("click",function(){ if(sstep>0) kzMove(-1); });
+      $("kzStory").addEventListener("click",function(){ if(sstep<SM) kzMove(1); });
       $("kzName").addEventListener("input",function(){ if(sstep<SM) story(); else { $("kzH").textContent = $("kzName").value.trim() ? "Für "+$("kzName").value.trim() : "Für euer Kind"; drawV(); } });
       document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-kidz")) return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT") return;
-        if(e.key==="ArrowRight"){ e.preventDefault(); if(sstep<SM){ sstep++; story(); } } else if(e.key==="ArrowLeft"){ e.preventDefault(); if(sstep>0){ sstep--; story(); } } });
+        if(e.key==="ArrowRight"){ e.preventDefault(); if(sstep<SM) kzMove(1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); if(sstep>0) kzMove(-1); } });
       fillPrep(); story();
     })();
     // ===== Seitenauswahl =====
