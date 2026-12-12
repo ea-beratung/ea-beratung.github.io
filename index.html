@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="13.12. 00:45";</script>
+<script>window.TEA_VER="13.12. 00:55";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1324,8 +1324,8 @@ svg .ai-h{transform:none}
 .rl-prep2>#rlCard{margin:0;border:0;border-radius:0;box-shadow:none}
 @media screen{#rlCard .rl-rv,#rlCard .rl-bar,#rlCard #rlLeg,#rlCard .vr-kpis,#rlAha,#rlReal,#rlCard .rl-life,#rlCard .rl-leib,#rlCard .rl-avx,#rlCard .rl-prog,#rlCard .rl-act,#rlTaxEmpty,#rlTaxBody,#rlWow,#rlCard .rl-tchart,#rlBavBox,#rlAvdBox,#rlPrivBox,#rlInfOut{display:none!important}}
 /* ===== Finanzinterview ===== */
-body.tm-an .pgtabs button[data-pg]:not([data-pg=start]):not([data-pg=an]){display:none!important}
-body:not(.tm-an) .pgtabs button[data-pg=an]{display:none!important}
+body.tm-an .pgtabs button[data-pg]:not([data-pg=start]){display:none!important}
+.pgtabs button[data-pg=an]{display:none!important}
 body:not(.pg-an) .an-sec{display:none!important}
 body.pg-an .deck-sec,body.pg-an .input-card,body.pg-an main,body.pg-an .rl-sec,body.pg-an .rg-sec,body.pg-an .ak-sec{display:none!important}
 .an-scr{text-align:center}
@@ -6401,7 +6401,7 @@ module.exports = QRCode;
     // ===== Titelbild =====
     (function(){ function nm(){ var v=(($("forName")&&$("forName").value)||"").trim(); $("tabHomeN").textContent=v; } window.startName=nm;
       $("forName").addEventListener("input",nm); nm();
-      $("startGo").addEventListener("click",function(){ if(window.tmGet&&window.tmGet()==="an"){ go("an"); return; } var b=[].filter.call(document.querySelectorAll(".pgtabs button[data-pg]:not([data-pg=start])"),function(x){ return !x.classList.contains("tab-off"); })[0]; if(b) go(b.dataset.pg); });
+      $("startGo").addEventListener("click",function(){ if(window.tmGet&&window.tmGet()==="an"){ go("an"); return; } var b=[].filter.call(document.querySelectorAll(".pgtabs button[data-pg]:not([data-pg=start]):not([data-pg=an])"),function(x){ return !x.classList.contains("tab-off"); })[0]; if(b) go(b.dataset.pg); });
     })();
     // ===== Export / Drucken (Fahrplan, Protokoll) =====
     (function(){
@@ -6976,7 +6976,7 @@ module.exports = QRCode;
     })();
     // ===== Seitenauswahl =====
     (function(){ var K="tea-tabs-v1", KO="tea-tabs-order", off={}, ord=[]; try{ off=JSON.parse(localStorage.getItem(K))||{}; }catch(e){} try{ ord=JSON.parse(localStorage.getItem(KO))||[]; }catch(e){}
-      var all=[].slice.call(document.querySelectorAll(".pgtabs button[data-pg]:not([data-pg=start])")), tabs=all.slice();
+      var all=[].slice.call(document.querySelectorAll(".pgtabs button[data-pg]:not([data-pg=start]):not([data-pg=an])")), tabs=all.slice();
       function sortTabs(){ var pos={}; ord.forEach(function(k,i){ pos[k]=i; }); tabs=all.slice().sort(function(a,b){ var pa=a.dataset.pg in pos?pos[a.dataset.pg]:1000+all.indexOf(a), pb=b.dataset.pg in pos?pos[b.dataset.pg]:1000+all.indexOf(b); return pa-pb; }); var anchor=$("tselBtn"); tabs.forEach(function(b){ anchor.parentNode.insertBefore(b,anchor); }); }
       function save(){ try{ localStorage.setItem(K,JSON.stringify(off)); localStorage.setItem(KO,JSON.stringify(ord)); }catch(e){} }
       function apply(){ tabs.forEach(function(b){ b.classList.toggle("tab-off",!!off[b.dataset.pg]); });
