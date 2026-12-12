@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="12.12. 13:50";</script>
+<script>window.TEA_VER="12.12. 19:45";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1146,6 +1146,28 @@ body.pg-ak .deck-sec,body.pg-ak .input-card,body.pg-ak main,body.pg-ak .rl-sec,b
 .ak-qres{display:inline-block;margin-top:14px;border-radius:999px;padding:9px 20px;font-weight:700;font-size:15px}
 .ak-qres.bad{background:#F6E5E1;border:1.5px solid #C9776A;color:#8E3B2F}.ak-qres.ok{background:#EEF3EF;border:1.5px solid #4F6B5A;color:#2F4A3B}
 @media (max-width:800px){.ak-qk{grid-template-columns:1fr}.ak-q3>div{grid-template-columns:32px 1fr}.ak-q3 .yn{grid-column:1/-1;align-items:flex-start}}
+/* ===== Entnahmeplan ===== */
+.en-card .en-off{display:flex;align-items:center;gap:14px;color:var(--ink-soft);font-size:15px}.en-card .en-off b{color:var(--ink)}
+.en-in{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.en-in label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);text-align:left}
+.en-in .bx{display:flex;align-items:center;gap:6px;border:2px solid var(--primary);border-radius:12px;background:#fff;padding:6px 12px}
+.en-in input{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:600;width:120px;border:0;outline:0;text-align:right;background:none;color:var(--ink)}
+.en-in input.sm{width:56px}.en-in em{font-style:normal;color:var(--ink-soft);font-size:14px;text-transform:none;letter-spacing:0}
+.en-in .ch{display:flex;gap:6px}.en-in .ch button{font:inherit;font-weight:700;font-size:16px;border:2px solid var(--line-strong);background:#fff;border-radius:10px;padding:8px 13px;cursor:pointer}.en-in .ch button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.en-viz{display:grid;grid-template-columns:1fr 170px 1fr;align-items:end;gap:8px;max-width:900px;margin:12px auto 0}
+.en-pot{text-align:center}.en-pot svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.en-pot small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+.en-pot b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,2.8vw,34px)}
+.en-mid{text-align:center;padding-bottom:70px}.en-mid .ar{font-size:34px;color:var(--accent);line-height:1}.en-mid b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,2.6vw,30px);color:var(--accent-deep)}.en-mid span{font-size:12.5px;color:var(--ink-soft)}
+.en-tl{display:flex;align-items:center;gap:12px;max-width:760px;margin:14px auto 0}
+.en-tl button{width:46px;height:46px;border-radius:50%;border:0;background:var(--primary);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.en-tl input{flex:1;accent-color:var(--primary)}.en-tl span{min-width:110px;font-weight:700;font-size:15px;text-align:right}
+.en-res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:900px;margin:16px auto 0}
+.en-res>div{border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:12px 14px;text-align:center}
+.en-res small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.en-res b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,2.8vw,32px);line-height:1.2}.en-res span{font-size:12.5px;color:var(--ink-soft)}
+.en-res .g{background:var(--primary);border-color:var(--primary);color:#fff}.en-res .g small,.en-res .g span{color:rgba(255,255,255,.85)}
+@media (max-width:800px){.en-viz{grid-template-columns:1fr}.en-mid{padding:0}.en-res{grid-template-columns:1fr}}
 /* ===== Gesprächsmodus ===== */
 .gs-launch{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--accent);border-radius:18px;padding:22px 26px;margin-bottom:22px}
 .gs-launch h2{margin:2px 0 4px;font-size:24px}.gs-launch p{margin:0;color:var(--ink-soft);font-size:14px}
@@ -3027,7 +3049,7 @@ setTopic(topic);
     </div>
     <div class="rl-prin"><div class="n">Unser Prinzip</div><div><b>Erst lebenslanges Einkommen – dann Vermögen.</b> Die laufenden Kosten im Ruhestand decken wir mit lebenslangem Einkommen – das fließt, egal wie alt du wirst. Alles darüber ist Vermögen: Depot, Immobilien, Edelmetalle.</div></div></div></div>
 <section class="wrap rl-sec">
-  <div class="rl-selbar no-print"><span>Heute im Gespräch:</span><button type="button" data-s="basis"><small>Schicht 1</small>Basisrente</button><button type="button" data-s="bav"><small>Schicht 2</small>Betriebsrente (bAV)</button><button type="button" data-s="avd"><small>Schicht 2</small>Altersvorsorgedepot</button><button type="button" data-s="priv"><small>Schicht 3</small>Private Vorsorge</button><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan.</em><button type="button" id="rlDwOn" class="rl-xt"><small>Baustein</small>Früher &amp; heute</button><button type="button" id="rlRgOn" class="rl-xt"><small>Baustein</small>Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt"><small>Baustein</small>Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt"><small>Baustein</small>Dynamik</button></div>
+  <div class="rl-selbar no-print"><span>Heute im Gespräch:</span><button type="button" data-s="basis"><small>Schicht 1</small>Basisrente</button><button type="button" data-s="bav"><small>Schicht 2</small>Betriebsrente (bAV)</button><button type="button" data-s="avd"><small>Schicht 2</small>Altersvorsorgedepot</button><button type="button" data-s="priv"><small>Schicht 3</small>Private Vorsorge</button><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan.</em><button type="button" id="rlDwOn" class="rl-xt"><small>Baustein</small>Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt"><small>Baustein</small>Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt"><small>Baustein</small>Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt"><small>Baustein</small>Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt"><small>Baustein</small>Dynamik</button></div>
   <div class="gs-launch no-print">
     <div class="grow"><div class="eyebrow">Gespräch mit dem Mandanten</div><h2>Dein Ruhestandsplan – Schritt für Schritt</h2><p>Zahlen unten vorbereiten – dann im Vollbild gemeinsam durchgehen. Pfeiltasten zum Blättern, „N“ für den Sprechzettel.</p></div>
     <button class="btn" type="button" id="gsStart">▶ Gespräch starten</button>
@@ -3403,6 +3425,10 @@ setTopic(topic);
     </div>
 
     <p class="fi-note" style="margin-top:14px">Modellrechnung mit gleichbleibender Rendite, monatlicher Verzinsung und Sparrate zum Monatsende – ohne Kosten und Steuern. Tatsächliche Wertentwicklungen schwanken und sind nicht garantiert.</p>
+  </section>
+  <section class="card ak-card en-card" id="enCard">
+    <div class="ak-set no-print"><label title="Baustein Entnahmeplan ein-/ausblenden"><input type="checkbox" id="enOn"><i></i>⚙ Baustein Entnahmeplan</label></div>
+    <div id="enBody"></div>
   </section>
 
   <details class="settings no-print" id="settings">
@@ -4417,6 +4443,7 @@ setTopic(topic);
        html:function(){ var has=v.pPriv>0&&st.n>0, D=has?pvData():null; return '<div class="gs-c gs-pv"><div class="gs-eb">Schicht 3 · Private Vorsorge</div><div class="gs-h">Deine Freiheits-Schicht.</div>'+document.querySelector(".pv-adv").outerHTML+
          '<div class="pv-tax"><div class="gs-eb" style="margin:22px 0 8px">Von 1.000 € Einkommen im Ruhestand wird versteuert</div>'+pvTaxHTML(true)+'</div>'+
          (has?'<p class="gs-p">Mit '+E(v.pPriv)+' im Monat: <b>'+E(D.cap)+'</b> mit '+v.ret+' – frei verfügbar oder <b>'+E(st.plan.prente)+'</b> im Monat lebenslang.</p>':'')+'</div>'; }},
+      {k:"entn", show:function(){ return v.enOn===true; }, note:window.EN_NOTE||"", html:function(){ return '<div class="gs-c">'+window.enW.html(true)+'</div>'; }, after:function(m){ window.enW.bind(m,true); }},
       {k:"loesung", note:"Bausteine kurz erklären, nicht verkaufen. „Was davon fühlt sich für dich richtig an?“",
        html:function(){ var s=st, pi=planInfo(), W=Math.max(s.wish,1);
          var segs='<div class="seg grey" data-w="'+Math.min(100,s.have.ges/W*100)+'%"></div>'; var oth=s.haveSum-s.have.ges; if(oth>0.5) segs+='<div class="seg gold" data-w="'+Math.min(100,oth/W*100)+'%"></div>';
@@ -4634,8 +4661,8 @@ setTopic(topic);
       if(v.sel[k]){ v.stash[k]={}; PK[k].forEach(function(f){ v.stash[k][f]=v[f]; v[f]=0; }); v.sel[k]=0; }
       else { v.sel[k]=1; var st0=v.stash[k]||{}; PK[k].forEach(function(f){ if(st0[f]) v[f]=st0[f]; }); }
       fill(); calc(); }); });
-    function drawXt(){ $("rlDwOn").classList.toggle("on",v.dwOn!==false); $("rlRgOn").classList.toggle("on",v.rgOn!==false); $("rlBbOn").classList.toggle("on",v.bbOn!==false); $("rlDyOn").classList.toggle("on",v.dyOn!==false); }
-    $("rlDwOn").addEventListener("click",function(){ v.dwOn=(v.dwOn===false); save(); drawXt(); }); $("rlRgOn").addEventListener("click",function(){ v.rgOn=(v.rgOn===false); save(); drawXt(); }); $("rlBbOn").addEventListener("click",function(){ v.bbOn=(v.bbOn===false); save(); drawXt(); }); $("rlDyOn").addEventListener("click",function(){ v.dyOn=(v.dyOn===false); save(); drawXt(); }); drawXt();
+    function drawXt(){ $("rlEnOn").classList.toggle("on",v.enOn===true); $("rlDwOn").classList.toggle("on",v.dwOn!==false); $("rlRgOn").classList.toggle("on",v.rgOn!==false); $("rlBbOn").classList.toggle("on",v.bbOn!==false); $("rlDyOn").classList.toggle("on",v.dyOn!==false); }
+    $("rlEnOn").addEventListener("click",function(){ v.enOn=!(v.enOn===true); save(); drawXt(); }); $("rlDwOn").addEventListener("click",function(){ v.dwOn=(v.dwOn===false); save(); drawXt(); }); $("rlRgOn").addEventListener("click",function(){ v.rgOn=(v.rgOn===false); save(); drawXt(); }); $("rlBbOn").addEventListener("click",function(){ v.bbOn=(v.bbOn===false); save(); drawXt(); }); $("rlDyOn").addEventListener("click",function(){ v.dyOn=(v.dyOn===false); save(); drawXt(); }); drawXt();
     $("avdEx").addEventListener("click",function(){ v.pAvd=50; fill(); calc(); });
     $("bavEx").addEventListener("click",function(){ v.pBav=100; fill(); calc(); });
     $("pvEx").addEventListener("click",function(){ v.pPriv=100; fill(); calc(); });
@@ -6694,7 +6721,7 @@ module.exports = QRCode;
       $("fpTodo").addEventListener("input",function(){ d.todo=this.value; save(); });
       $("fpPrint").addEventListener("click",function(){ render(); window.teaExport(".fp-sec","pg-fp","Fahrplan"); });
       $("fpReset").addEventListener("click",function(){ if(!confirm("Neuer Mandant: Alle Eingaben (Wünsche & Ziele, Arbeitskraft, Vorsorgelücke, Sachversicherung, Depot, Fahrplan) werden geleert. Fortfahren?")) return;
-        ["tea-wz-v1","tea-ak-v1","tea-fp-v1","tea-rl-v1","tea-sach-v1","tea-depotaufteilung-v2","tea-vr-v2","tea-km-v1","tea-em-v1","tea-vep-v1","tea-gmbh-v1","tea-vis-v1","tea-pr-v1"].forEach(function(x){ try{ localStorage.removeItem(x); }catch(e){} });
+        ["tea-wz-v1","tea-ak-v1","tea-fp-v1","tea-rl-v1","tea-sach-v1","tea-depotaufteilung-v2","tea-vr-v2","tea-km-v1","tea-em-v1","tea-vep-v1","tea-gmbh-v1","tea-vis-v1","tea-pr-v1","tea-en-v1"].forEach(function(x){ try{ localStorage.removeItem(x); }catch(e){} });
         try{ location.hash="#start"; }catch(e){} location.reload(); });
       window.fpRender=render;
     })();
@@ -7209,6 +7236,44 @@ module.exports = QRCode;
     $("fsBtn").onclick=function(){ if(document.fullscreenElement){document.exitFullscreen();} else if(stage.requestFullscreen){stage.requestFullscreen();} else if(stage.webkitRequestFullscreen){stage.webkitRequestFullscreen();} };
     show();
   })();
+})();
+</script>
+<script>
+/* ===== Entnahmeplan (Geldmarktfonds → Rente) ===== */
+(function(){
+  var KEY="tea-en-v1", st={K:60000,J:5,z:2,m:0,on:false};
+  try{ var o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o) for(var k in o) st[k]=o[k]; }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  var E0=function(n){ return Math.round(n).toLocaleString("de-DE")+" €"; }, E2=function(n){ return n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"; };
+  var P=function(x){ x=String(x).replace(/\./g,"").replace(",","."); var n=parseFloat(x); return isFinite(n)?n:0; };
+  function calc(){ var n=Math.max(1,st.J*12), i=Math.max(0,st.z)/1200, r=i?st.K*i/(1-Math.pow(1+i,-n)):st.K/n; return {n:n,i:i,r:r,zins:r*n-st.K}; }
+  function bal(c,m){ return c.i?st.K*Math.pow(1+c.i,m)-c.r*(Math.pow(1+c.i,m)-1)/c.i:st.K-c.r*m; }
+  function pot(val,max,col,lab){ var H=190,top=30,bot=200,h=Math.max(0,Math.min(1,val/max))*(bot-top), y=bot-h;
+    return '<svg viewBox="0 0 200 215"><defs><clipPath id="encp'+lab+'"><path d="M30 '+top+' V'+bot+' a70 12 0 0 0 140 0 V'+top+'z"/></clipPath></defs>'+
+      '<path d="M30 '+top+' V'+bot+' a70 12 0 0 0 140 0 V'+top+'" fill="#F4EEE3" stroke="#D9CDB8" stroke-width="2"/>'+
+      '<g clip-path="url(#encp'+lab+')"><rect class="en-fill" x="20" y="'+y+'" width="160" height="'+(h+20)+'" fill="'+col+'"/>'+(h>2?'<ellipse cx="100" cy="'+y+'" rx="70" ry="12" fill="'+col+'" opacity=".55" stroke="#fff" stroke-opacity=".6"/>':'')+'</g>'+
+      '<ellipse cx="100" cy="'+top+'" rx="70" ry="12" fill="none" stroke="#D9CDB8" stroke-width="2"/></svg>'; }
+  function html(gs){ var c=calc(), m=Math.min(st.m,c.n), b=Math.max(0,bal(c,m)), paid=c.r*m, yrs=m/12, done=m>=c.n;
+    return (gs?'<div class="gs-eb">Baustein · Entnahmeplan</div><div class="gs-h">Dein Kapital fließt <span class="gold">Monat für Monat</span> in deine Rente.</div>':'<div class="eyebrow">Baustein · Entnahmeplan</div><h2>Kapital parken – Monat für Monat in die Rente</h2><p class="sub">Das Kapital liegt im Geldmarktfonds und arbeitet weiter. Ein Entnahmeplan zahlt jeden Monat in die Rente ein – bis der Topf leer ist.</p>')+
+      '<div class="en-in"><label>Kapital<div class="bx"><input data-en="K" inputmode="decimal" value="'+st.K.toLocaleString("de-DE")+'"><em>€</em></div></label><label>Über<div class="ch">'+[3,4,5,6,7].map(function(j){ return '<button type="button" data-enj="'+j+'" class="'+(st.J===j?'on':'')+'">'+j+' J.</button>'; }).join("")+'</div></label><label>Zins Geldmarkt<div class="bx"><input class="sm" data-en="z" inputmode="decimal" value="'+String(st.z).replace(".",",")+'"><em>% p. a.</em></div></label></div>'+
+      '<div class="en-viz"><div class="en-pot">'+pot(b,st.K,"#A39C92",gs?"ga":"da")+'<small>Geldmarktfonds</small><b>'+E0(b)+'</b></div>'+
+      '<div class="en-mid"><div class="ar">→</div><b>'+E2(c.r)+'</b><span>jeden Monat<br>in deine Rente</span></div>'+
+      '<div class="en-pot">'+pot(paid,c.r*c.n,"#B8955A",gs?"gb":"db")+'<small>Rentenvertrag · eingezahlt</small><b>'+E0(paid)+'</b></div></div>'+
+      '<div class="en-tl"><button type="button" data-enplay title="Abspielen">▶</button><input type="range" min="0" max="'+c.n+'" value="'+m+'" data-enm><span>'+(m===0?'Start':(done?'Topf leer ✓':'nach '+(yrs>=1?fmt1(yrs)+' J.':m+' Mon.')))+'</span></div>'+
+      '<div class="en-res"><div><small>Monatlich in die Rente</small><b>'+E2(c.r)+'</b><span>'+c.n+' Monate lang</span></div><div><small>Zinsen unterwegs</small><b>+ '+E0(c.zins)+'</b><span>verdient der Topf, während er wartet</span></div><div class="g"><small>Nach '+st.J+' Jahren</small><b>'+E0(c.r*c.n)+'</b><span>komplett in deiner Rente</span></div></div>'+
+      '<p class="gs-fine">Beispielrechnung mit gleichbleibendem Zins, vor Kosten und Steuern; Erträge im Geldmarktfonds sind steuerpflichtig. Vor Kündigung eines bestehenden Vertrags Garantien, Rückkaufswert und Steuer prüfen.</p>'; }
+  function fmt1(x){ return (Math.round(x*10)/10).toLocaleString("de-DE"); }
+  var timer=null;
+  function bind(root,gs){ var rer=function(){ var y=root.scrollTop; root.innerHTML=gs?'<div class="gs-scr" style="animation:none">'+'<div class="gs-c">'+html(true)+'</div></div>':html(false); bind(root,gs); root.scrollTop=y; };
+    [].forEach.call(root.querySelectorAll("[data-en]"),function(inp){ inp.addEventListener("change",function(){ var k=inp.dataset.en, x=P(inp.value); if(k==="K") st.K=Math.max(0,x); else st.z=Math.max(0,Math.min(15,x)); st.m=0; save(); rer(); }); inp.addEventListener("keydown",function(e){ if(e.key==="Enter") inp.blur(); e.stopPropagation(); }); });
+    [].forEach.call(root.querySelectorAll("[data-enj]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); st.J=+b.dataset.enj; st.m=0; save(); rer(); }); });
+    var rg=root.querySelector("[data-enm]"); if(rg){ rg.addEventListener("input",function(){ st.m=+rg.value; if(timer){ clearInterval(timer); timer=null; } rer(); }); rg.addEventListener("keydown",function(e){ e.stopPropagation(); }); }
+    var pl=root.querySelector("[data-enplay]"); if(pl) pl.addEventListener("click",function(e){ e.stopPropagation(); if(timer){ clearInterval(timer); timer=null; return; } var c=calc(); if(st.m>=c.n) st.m=0; var stp=Math.max(1,Math.round(c.n/60)); timer=setInterval(function(){ st.m=Math.min(c.n,st.m+stp); rer(); if(st.m>=c.n){ clearInterval(timer); timer=null; save(); } },60); }); }
+  window.EN_NOTE="Einsatz, wenn Kapital frei wird – z. B. aus einem gekündigten Vertrag – und wieder in eine Rente soll. „Wir legen das Geld nicht auf einmal rein, sondern parken es im Geldmarktfonds. Dort arbeitet es weiter, und jeden Monat fließt ein fester Betrag in deine Rente – bis der Topf leer ist.“ Mit dem ▶ die Jahre durchlaufen lassen: links leert sich der Topf, rechts füllt sich die Rente. Für Partner: Rate als Annuität über die Laufzeit, Geldmarktzins nur Annahme.";
+  window.enW={html:html,bind:bind};
+  var card=document.getElementById("enBody"), sw=document.getElementById("enOn");
+  function depot(){ sw.checked=!!st.on; card.innerHTML=st.on?html(false):'<div class="en-off"><b>Entnahmeplan</b> – Kapital im Geldmarktfonds parken und monatlich in die Rente umschichten. Oben rechts einschalten.</div>'; if(st.on) bind(card,false); }
+  sw.addEventListener("change",function(){ st.on=sw.checked; save(); depot(); }); depot();
 })();
 </script>
 </body>
