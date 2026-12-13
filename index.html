@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="13.12. 14:05";</script>
+<script>window.TEA_VER="13.12. 14:10";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1344,7 +1344,7 @@ body.tm-an.pg-start #heroQ{display:none}
 .an-scr .hero-ic .hi{animation:none;opacity:1!important;transform:none!important;width:clamp(92px,9.5vw,128px);height:clamp(92px,9.5vw,128px)}
 .an-scr .hero-ic .hi:not(.vis) .ring{display:none}
 .an-scr .hero-ic .hi.vis .ring{animation:hiIn .6s cubic-bezier(.3,1.4,.5,1) both}
-.an-mand{display:flex;flex-direction:column;gap:6px;max-width:460px}.an-mand span{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8E6C38}
+.an-mand{display:flex;flex-direction:column;gap:6px;max-width:460px}.an-mand span{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:20px;color:#8E6C38}
 .an-mand input{border:1.5px solid var(--line-strong);border-radius:10px;padding:12px 14px;font:inherit;font-size:17px;background:#fff}
 
 body.tm-an .pgtabs button[data-pg]:not([data-pg=start]),body.tm-fs .pgtabs button[data-pg]:not([data-pg=start]){display:none!important}
@@ -7697,7 +7697,7 @@ module.exports = QRCode;
   var S=[
     {t:"Start", n:"Begrüßung. „Heute geht es nicht um ein Produkt, sondern um deine Formel zur finanziellen Freiheit.“ Dann Icon für Icon aufdecken und kurz erklären: Liquidität – Haus & Investment – Absicherung – Einkommen/Vermögen.", steps:4,
      h:function(){ var m=mand(), src=document.querySelector("header .hero-chess.hc-erst"), df=document.querySelector("header .hero-stage>svg"), ch=src?((df?df.outerHTML:'')+src.outerHTML.replace('class="hero-chess hc-erst"','class="an-chess"')).replace(/hc_/g,"anc_"):'';
-       return '<div class="an-cov2"><div class="an-cvt"><div class="eyebrow">#TeamErfolgsakademie</div><h1>Die Formel zur<br>finanziellen Freiheit.</h1>'+(function(){ var k=0; return ((document.querySelector("#heroIc .hero-ic")||{}).outerHTML||"").replace(/hiG/g,"hiG2").replace(/<div class="hi" style="--d:[^"]*"/g,function(){ return '<div class="hi" data-s="'+(++k)+'" style="--d:0s"'; }); })()+'<label class="an-mand no-print"><span>Mandant</span><input id="anMand" value="'+esc(m)+'" placeholder="Vor- und Nachname eintragen" autocomplete="off"></label></div><div class="an-cvc">'+ch+'</div></div>'; }},
+       return '<div class="an-cov2"><div class="an-cvt"><div class="eyebrow">#TeamErfolgsakademie</div><h1>Die Formel zur<br>finanziellen Freiheit.</h1>'+(function(){ var k=0; return ((document.querySelector("#heroIc .hero-ic")||{}).outerHTML||"").replace(/hiG/g,"hiG2").replace(/<div class="hi" style="--d:[^"]*"/g,function(){ return '<div class="hi" data-s="'+(++k)+'" style="--d:0s"'; }); })()+'<label class="an-mand no-print"><span>für:</span><input id="anMand" value="'+esc(m)+'" placeholder="Vor- und Nachname eintragen" autocomplete="off"></label></div><div class="an-cvc">'+ch+'</div></div>'; }},
     {t:"Wer dir gegenübersitzt", n:"Kurz und persönlich – nicht länger als eine Minute. Die Texte stellst du unter ⚙ Berater-Profil (unten) ein.", steps:0, skip:function(){ return !C.name; },
      h:function(){ var L=[C.l1,C.l2,C.l3,C.l4].filter(function(x){ return x&&x.trim(); });
        return '<div class="ak-q">Wer dir gegenübersitzt</div><div class="gs-h">'+esc(C.name)+'</div><ul class="an-who">'+L.map(function(l,i){ return '<li class="bs-up" style="animation-delay:'+(0.2+i*0.15)+'s">'+esc(l)+'</li>'; }).join("")+'</ul>'+(C.q?'<div class="an-q bs-up" style="animation-delay:1s">„'+esc(C.q)+'“</div>':''); }},
