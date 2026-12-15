@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="15.12. 21:40";</script>
+<script>window.TEA_VER="15.12. 21:35";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -844,7 +844,7 @@ body.pg-fp .deck-sec,body.pg-fp .input-card,body.pg-fp main,body.pg-fp .rl-sec,b
 @media screen and (min-width:801px){.pgtabs .wrap{flex-wrap:wrap;row-gap:6px}}
 .tsel{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1;cursor:pointer;background:#fff;color:var(--ink-soft);user-select:none}
 .tsel.on{background:var(--primary);border-color:var(--primary);color:#fff}.tsel+.tselp+.ntgl{margin-left:8px}
-.tselp{position:fixed;right:16px;top:64px;z-index:40;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 12px 34px rgba(27,25,21,.15);padding:14px 16px;width:280px}
+.tselp{position:fixed;right:16px;top:64px;z-index:40;max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 12px 34px rgba(27,25,21,.15);padding:14px 16px;width:280px}
 .tselh{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
 #tselL label{display:flex;gap:10px;align-items:center;padding:6px 2px;font-size:14.5px;cursor:pointer;border-bottom:1px solid var(--line)}#tselL input{accent-color:var(--primary);width:17px;height:17px}
 .tself{display:flex;gap:8px;margin-top:10px}.tself span{flex:1;text-align:center;border:1.5px solid var(--line-strong);border-radius:999px;padding:6px 0;font-size:13px;font-weight:700;cursor:pointer}.tself .ok{background:var(--primary);border-color:var(--primary);color:#fff}
@@ -1675,7 +1675,7 @@ body.gs-on{overflow:hidden}body.gs-on #gs{display:flex}
 .ct-why small{display:block;font-family:Inter,Arial,sans-serif;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .ct-ass{font-size:10.5px;color:var(--ink-soft);text-align:center;margin-top:14px}
 /* ===== Rentenlücke ===== */
-.pgtabs{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.pgtabs{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.98);border-bottom:1px solid var(--line)}
 .pgtabs .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
 @media (max-width:800px){.pgtabs .wrap{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pgtabs .wrap::-webkit-scrollbar{display:none}.pgtabs button{flex:none;padding:8px 14px;font-size:13px}}
 .pgtabs button{border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:14px;padding:8px 20px;border-radius:999px;cursor:pointer}
