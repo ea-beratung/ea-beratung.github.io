@@ -5,7 +5,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="16.12. 14:00";</script>
+<script>window.TEA_VER="16.12. 20:30";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -2266,6 +2266,7 @@ body>#tselP .tmode span[data-m]{min-height:44px}
 .hp-a button{border:0;cursor:pointer;background:#8E6C38;color:#fff;font:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:10px}
 .hp-a:not(.top) button{background:#F3EBDC;color:#5E4318}
 .hp-none{background:#fff;border-radius:14px;padding:12px 14px}.hp-none p{margin:4px 0 0;font-size:14px;color:var(--ink-soft)}
+.an-sz{margin:6px 0 8px;padding-left:20px}.an-sz li{margin:5px 0}.an-szl{background:rgba(201,168,106,.14);border-radius:10px;padding:8px 12px}.an-szl p{margin:4px 0}
 </style>
 </head>
 <body>
@@ -8068,7 +8069,7 @@ module.exports = QRCode;
       out+='<g class="an-seg"'+(noS?'':' data-s="'+(i+1)+'"')+'><path d="M'+(cx+dx)+','+(cy+dy)+' L'+x0+','+y0+' A'+r+','+r+' 0 0 1 '+x1+','+y1+' Z" fill="'+sg[0]+'" stroke="#FBF8F2" stroke-width="6"/><text x="'+(cx+dx+Math.cos(mid)*r*0.55)+'" y="'+(cy+dy+Math.sin(mid)*r*0.55+8)+'" text-anchor="middle" font-size="'+(r/6.5)+'" font-weight="800" fill="'+(i===1?'#1B1915':'#fff')+'">'+sg[1]+'</text></g>'; });
     return out; }
   var S=[
-    {t:"Start", n:"Begrüßung. „Heute geht es nicht um ein Produkt, sondern um deine Formel zur finanziellen Freiheit.“ Dann Icon für Icon aufdecken und kurz erklären: Liquidität – Haus & Investment – Absicherung – Einkommen/Vermögen.", steps:4,
+    {t:"Start", n:'<ol class="an-sz"><li><b>Storytelling zuerst.</b> Erzähl deine Geschichte: Wie bist du hierher gekommen, warum bist du Vermögensberater geworden – was hat dich dazu bewegt?</li><li><b>Frage:</b> „Hattest du schon mal Berührungspunkte im Bereich Finanzen – zum Beispiel mit einem Bankberater oder einem Versicherungsvertreter?“</li><li><b>Überleitung:</b> „Wir arbeiten anhand der Formel zur finanziellen Freiheit. Dazu gibt es verschiedene Unterpunkte.“</li><li><b>Icons aufdecken (Klick 1–4):</b> „Beim ersten Icon siehst du Geldscheine und Münzen. Beim zweiten eine Immobilie bzw. ein Investment, das steigt. Als drittes ein Schutzschild. Und als viertes eine Hand, die Geld überreicht.“</li><li><b>Frage:</b> „Und jetzt die spannende Frage: Für was glaubst du stehen die einzelnen Punkte?“ – Mandant raten lassen, dann auflösen.</li></ol><div class="an-szl"><p><b>① Geldscheine &amp; Münzen</b> = Einnahmen-Ausgaben-Liste – das Herzstück.</p><p><b>② Immobilie / Investment</b> = Immobilie, Kapitalanlage, eigene vier Wände.</p><p><b>③ Schutzschild</b> = Absicherung – das Fundament des Vermögensaufbaus. „Wenn man sich nur auf die ersten beiden konzentriert und es passiert etwas Unerwartetes, ist es wie ein Kartenhaus – alles fällt zusammen. Deshalb ist es essenziell, dass wir einmal gründlich über Absicherung sprechen.“</p><p><b>④ Hand mit Geld</b> = staatliche Förderung und Steuervorteile.</p></div>', steps:4,
      h:function(){ var m=mand(), src=document.querySelector("header .hero-chess.hc-erst"), df=document.querySelector("header .hero-stage>svg"), ch=src?((df?df.outerHTML:'')+src.outerHTML.replace('class="hero-chess hc-erst"','class="an-chess"')).replace(/hc_/g,"anc_"):'';
        return '<div class="an-cov2"><div class="an-cvt"><div class="eyebrow">#TeamErfolgsakademie</div><h1>Die Formel zur<br>finanziellen Freiheit.</h1><div class="an-subl">Dein persönliches Finanzinterview</div>'+(function(){ var k=0; return ((document.querySelector("#heroIc .hero-ic")||{}).outerHTML||"").replace(/hiG/g,"hiG2").replace(/<div class="hi" style="--d:[^"]*"/g,function(){ return '<div class="hi" data-s="'+(++k)+'" style="--d:0s"'; }); })()+'<div class="an-mrow"><label class="an-mand no-print"><span>für:</span><input id="anMand" value="'+esc(m)+'" placeholder="Vor- und Nachname eintragen" autocomplete="off"></label><label class="an-mand an-dt"><span>am:</span><input value="'+new Date().toLocaleDateString("de-DE")+'" autocomplete="off" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"></label></div></div><div class="an-cvc">'+ch+'</div></div>'; }},
     {t:"Wer dir gegenübersitzt", n:"Kurz und persönlich – nicht länger als eine Minute. Die Texte stellst du unter ⚙ Berater-Profil (unten) ein.", steps:0, skip:function(){ return !C.name; },
