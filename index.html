@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="17.12. 22:15";</script>
+window.TEA_VER="17.12. 22:15b";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -2487,7 +2487,7 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
     <div class="ak-hbtn no-print"><button class="btn" type="button" id="bsFull">▶ Vollbild</button></div></div>
   <details class="ak-prep no-print" id="bsPrep"><summary>⚙ Vorbereitung</summary><div class="kz-prepg bs-prep">
 <div><b>Folien zeigen</b><label><input type="checkbox" data-bp="how"> So funktioniert's (Haus)</label><label><input type="checkbox" data-bp="foe"> Geld vom Staat</label><label><input type="checkbox" data-bp="air"> Airbag Mieter (ImmoFit)</label><label><input type="checkbox" data-bp="own"> Airbag Eigentümer 83.000 (ImmoStart)</label><label><input type="checkbox" data-bp="vg"> Bankkredit oder Bausparer?</label><label><input type="checkbox" data-bp="ans"> Anschlussfinanzierung</label><label><input type="checkbox" data-bp="sim"> Wann ist der Bausparer bereit?</label><label><input type="checkbox" data-bp="pro"> Profi-Simulation (Tarifvarianten)</label></div>
-<div><b>Airbag-Beispiele</b><label><input type="checkbox" data-bp="u_air"> ⚡ Falls etwas passiert</label><label><input type="checkbox" data-bp="u_inv"> 📈 Chance an der Börse</label><label><input type="checkbox" data-bp="u_car"> 🚗 Neues Auto</label><label><input type="checkbox" data-bp="u_home"> 🔨 Renovieren · Küche · Heizung</label></div>
+<div><b>Airbag-Beispiele</b><label><input type="checkbox" data-bp="u_air"> ⚡ Falls etwas passiert</label><label><input type="checkbox" data-bp="u_inv"> 📈 Chance an der Börse</label><label><input type="checkbox" data-bp="u_home"> 🔨 Renovieren · Küche · Heizung</label></div>
 <div><b>Mandant</b><label class="bs-pf">Familienstand <select data-bm="fam"><option value="led">ledig</option><option value="ver">verheiratet</option></select></label><label class="bs-pf">Bausparsumme <span><input id="bpBss" data-bm="bss" inputmode="decimal"> €</span></label><label class="bs-pf">Eigener Beitrag <span><input data-bm="own" inputmode="decimal"> € / Monat</span></label><label class="bs-pf">VL vom Arbeitgeber <span><input data-bm="vl" inputmode="decimal"> € / Monat</span></label><label><input type="checkbox" data-bm="asz"> Arbeitnehmersparzulage (zvE unter 40.000 / 80.000 €)</label><label><input type="checkbox" data-bm="wop"> Wohnungsbauprämie (zvE unter 35.000 / 70.000 €)</label><span style="font-size:12px;color:var(--ink-soft)">Mandantenwerte werden nicht gespeichert.</span></div>
 </div><div class="bsf-h">🔒 Für Berater: ClassicFinanz vs. Niedriger Zins</div><div class="bsf">
       <table class="bsf-t"><tr><th></th><th>ClassicFinanz</th><th>Niedrige Rate</th><th>Niedriger Zins</th></tr>
@@ -7287,14 +7287,11 @@ module.exports = QRCode;
             return '<div class="bs-pan bs-up"><div class="bs-pt">S&amp;P 500 im Corona-Jahr 2020: Alle haben Angst – du hast Geld bereit.</div>'+spxSVG(g)+
               '<div class="bs-res"><div><small>Du kaufst Ende März</small><b>'+Eu(g)+'</b><span>mit deinem Bauspar-Guthaben</span></div><div class="g"><small>Wert am 31.12.2020</small><b>'+Eu(w)+'</b><span>S&amp;P 500 +45 % seit Ende März</span></div><div><small>Plus in 9 Monaten</small><b>+'+Eu(w-g)+'</b><span>Rückblick, keine Prognose</span></div></div>'+
               '<p class="gs-fine">S&amp;P 500, Schlusskurse 2020 (ohne Dividenden, in US-Dollar): Rekord 3.386 Punkte am 19.02., Tief 2.237 am 23.03. (−34 %), 2.585 am 31.03., 3.756 am 31.12. Rückblick – ob und wann sich Märkte erholen, weiß niemand. Für Anlagen nutzt du dein eigenes Guthaben, nicht das Darlehen.</p></div>'; }
-          if(u==="car"){ var zk=intr(kr,g,5);
-            return '<div class="bs-pan bs-up"><div class="bs-pt">🚗 Du brauchst ein Auto für '+Eu(g)+'.</div>'+
-              vsBox(["Ohne Airbag: Autokredit",'<span class="neg">'+Eu(zk)+'</span>',"Zinsen in 5 Jahren bei "+fmtNum.format(kr)+" %"],["Mit Airbag: dein Guthaben",'<span class="pos">0 €</span>',"Zinsen – es ist dein eigenes Geld"],["Bleibt bei dir",Eu(zk),""])+krIn+'</div>'; }
           var ck=intr(kr,dl,10), cb=intr(sz,dl,10);
           return '<div class="bs-pan bs-up"><div class="bs-pt">🔨 Küche, Bad, Heizung: Guthaben '+Eu(g)+' + Darlehen '+Eu(dl)+' = <b>'+Eu(B)+'</b> für dein Zuhause.</div>'+
             vsBox(["Ohne Airbag: Modernisierungskredit",'<span class="neg">'+Eu(ck)+'</span>',"Zinsen für "+Eu(dl)+" in 10 Jahren bei "+fmtNum.format(kr)+" %"],["Mit Airbag: Bauspardarlehen",'<span class="pos">'+Eu(cb)+'</span>',"Zinsen in 10 Jahren bei "+fmtNum.format(sz)+" % fest"],["Du sparst",Eu(ck-cb),"an Zinsen"])+krIn+'</div>'; }
         function usesHTML(kind,B){ var sz=szOf(kind,B);
-          var it=[["air","⚡","Falls etwas passiert","Dein Depot bleibt unangetastet."],["inv","📈","Chance an der Börse","Geld bereit, wenn alle verkaufen."],["car","🚗","Neues Auto","Mit eigenem Geld statt Kredit."],["home","🔨","Renovieren · Küche · Heizung","Guthaben + Darlehen zu "+fmtNum.format(sz)+" % fest."]].filter(function(x){ return cfg["u_"+x[0]]; });
+          var it=[["air","⚡","Falls etwas passiert","Dein Depot bleibt unangetastet."],["inv","📈","Chance an der Börse","Geld bereit, wenn alle verkaufen."],["home","🔨","Renovieren · Küche · Heizung","Guthaben + Darlehen zu "+fmtNum.format(sz)+" % fest."]].filter(function(x){ return cfg["u_"+x[0]]; });
           if(!it.length) return '';
           var open=st.u[kind]||{}, sel=st.sel[kind];
           return '<div class="bs-uses n'+Math.min(4,it.length)+'">'+it.map(function(x){ var o=!!open[x[0]]; return '<button type="button" class="bs-use'+(o?' on':'')+(sel===x[0]?' sel':'')+'" data-use="'+kind+':'+x[0]+'"><span class="ic">'+x[1]+'</span><b>'+x[2]+'</b>'+(o?'<span class="tx">'+x[3]+'</span>':'<span class="tx q">antippen</span>')+'</button>'; }).join("")+'</div>'+(sel&&cfg["u_"+sel]?panelHTML(kind,B,sel):''); }
