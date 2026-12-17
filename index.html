@@ -5,7 +5,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="robots" content="noindex,nofollow">
-<script>window.TEA_VER="17.12. 16:20";</script>
+<script>window.TEA_VER="17.12. 16:35";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -2290,6 +2290,7 @@ body>#tselP .tmode span[data-m]{min-height:44px}
 .fm-cap{text-align:center;font-size:12.5px;color:var(--ink-soft);margin:6px 0 12px}
 .fm-wa{width:100%;border:0;cursor:pointer;background:#1FA855;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:14px;border-radius:14px}
 .fm-att{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px dashed #D9C7A3;border-radius:12px;padding:10px 12px;margin:12px 0}.fm-att i{flex:none;font-style:normal;width:40px;height:40px;border-radius:10px;background:#FBEDEA;color:#A0463B;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center}.fm-att b{display:block;font-size:14px}.fm-att small{color:var(--ink-soft);font-size:12.5px}
+.fm-msg{background:#E7F6EC;border-radius:14px;padding:10px;margin-bottom:12px}.fm-msg .fm-prev{background:#fff}.fm-msg .fm-att{margin:8px 0 0;border-style:solid;border-color:#CDE9D6}
 </style>
 </head>
 <body>
@@ -11103,9 +11104,9 @@ var qrcode = function() {
   function sepaSheet(i){ var s=SEPA[i];
     return '<div class="fm-top"><div><small>SEPA-Mandat</small><h3>'+esc(s.t)+'</h3></div><button type="button" class="tc-x" data-back="1" aria-label="Zurück">←</button></div>'+
       '<label class="fm-l">Nachricht an den Mandanten<textarea id="fmM" rows="3">Hallo, anbei das SEPA-Lastschriftmandat. Bitte ausfüllen, unterschreiben und an mich zurückschicken – ein Foto reicht. Vielen Dank!</textarea></label>'+
-      '<div class="fm-att"><i class="pdf">PDF</i><div><b>'+esc(s.f)+'</b><small>wird als Datei angehängt – kein Link</small></div></div>'+
-      '<button type="button" class="fm-wa" id="fmW">PDF senden (WhatsApp &amp; Co.)</button><div class="fm-b"><button type="button" id="fmD">PDF speichern</button><button type="button" id="fmC">Nachricht kopieren</button></div>'+
-      '<p class="fm-cap" id="fmH">Am Handy öffnet sich das Teilen-Menü: WhatsApp wählen – PDF und Nachricht gehen zusammen raus. Am Laptop wird die PDF gespeichert und die Nachricht kopiert; die PDF dann im Chat anhängen.</p>'; }
+      '<p class="fm-note">So kommt es an:</p><div class="fm-msg"><pre class="fm-prev" id="fmP"></pre><div class="fm-att"><i class="pdf">PDF</i><div><b>'+esc(s.f)+'</b><small>📎 als Anhang</small></div></div></div>'+
+      '<button type="button" class="fm-wa" id="fmW">Per WhatsApp senden – Text + PDF</button><div class="fm-b"><button type="button" id="fmD">PDF speichern</button><button type="button" id="fmC">Nachricht kopieren</button></div>'+
+      '<p class="fm-cap" id="fmH">Tippen → WhatsApp und Kontakt wählen → die PDF ist angehängt. Dein Text ist automatisch kopiert: falls WhatsApp ihn nicht mitnimmt, einfach ins Feld einfügen und senden.</p>'; }
   function show(html,bind){ var box=el.querySelector(".fm-box"); box.innerHTML=html; box.scrollTop=0; if(bind) bind(box); }
   function openIban(i){ var b=BANK[i]; show(ibanSheet(i),function(box){ var A=box.querySelector("#fmA"), Z=box.querySelector("#fmZ"), P=box.querySelector("#fmP"), Q=box.querySelector("#fmQ"), cv=null;
       var up=function(){ var a=amt(A.value), z=Z.value.trim(); P.textContent=ibanText(b,a,z); Q.innerHTML=""; try{ cv=qrCanvas(epc(b,a,z),220); Q.appendChild(cv); }catch(e){} };
@@ -11113,10 +11114,10 @@ var qrcode = function() {
       box.querySelector("#fmW").addEventListener("click",function(){ wa(P.textContent); });
       box.querySelector("#fmC").addEventListener("click",function(){ copy(P.textContent,this); });
       box.querySelector("#fmS").addEventListener("click",function(){ if(!cv) return; var big=qrCanvas(epc(b,amt(A.value),Z.value.trim()),600); big.toBlob(function(bl){ if(bl) shareBlob(bl,"Ueberweisung-QR.png",P.textContent); },"image/png"); }); }); }
-  function openSepa(i){ var s=SEPA[i]; show(sepaSheet(i),function(box){ var M=box.querySelector("#fmM");
-      box.querySelector("#fmW").addEventListener("click",function(){ var bl=pdfBlob(s.f), msg=M.value.trim(), f=null; try{ f=new File([bl],s.f,{type:"application/pdf"}); }catch(e){}
+  function openSepa(i){ var s=SEPA[i]; show(sepaSheet(i),function(box){ var M=box.querySelector("#fmM"), P=box.querySelector("#fmP"); var up=function(){ P.textContent=M.value.trim(); }; M.addEventListener("input",up); up();
+      box.querySelector("#fmW").addEventListener("click",function(){ var bl=pdfBlob(s.f), msg=M.value.trim(), f=null; copy(msg,null); try{ f=new File([bl],s.f,{type:"application/pdf"}); }catch(e){}
         if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],text:msg}).catch(function(){}); return; }
-        dl(bl,s.f); copy(msg,null); var h=box.querySelector("#fmH"); h.innerHTML="<b>PDF gespeichert, Nachricht kopiert.</b> Jetzt im Chat die PDF anhängen und die Nachricht einfügen."; });
+        dl(bl,s.f); var h=box.querySelector("#fmH"); h.innerHTML="<b>PDF gespeichert, Nachricht kopiert.</b> Jetzt im Chat die PDF anhängen und die Nachricht einfügen."; });
       box.querySelector("#fmD").addEventListener("click",function(){ dl(pdfBlob(s.f),s.f); });
       box.querySelector("#fmC").addEventListener("click",function(){ copy(M.value.trim(),this); }); }); }
   function dl(bl,name){ var u=URL.createObjectURL(bl), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); }
