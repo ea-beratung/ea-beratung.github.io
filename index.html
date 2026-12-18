@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="18.12. 17:35";</script>
+window.TEA_VER="18.12. 17:45";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1450,6 +1450,7 @@ body.tm-um #heroQ{font-style:normal}
 .tta{display:none}body.area-ta .tta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.tta [data-tl]{cursor:pointer;text-align:center;font-size:14px;font-weight:700;padding:10px 6px;border-radius:10px;border:1.5px solid var(--line-strong);background:#fff}.tta [data-tl].on{background:#1B1915;border-color:#1B1915;color:#fff}
 #tMode [data-m="wb"]{display:none!important}#tMode [data-m="serv"]{grid-column:1/-1!important}
 body.area-ta #tMode,body.area-ta #tselL,body.area-ta #tselP .tselh,body.area-ta #tselP [data-all],body.area-ta #tselP [data-reset],body.tm-wb #tMode{display:none!important}
+#areaSw{display:none!important}
 .area-sw{display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:#EFE5D0;border:1.5px solid #D9C69E;margin-right:6px;flex:0 0 auto}
 .area-sw button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;color:var(--accent-deep);white-space:nowrap}
 .area-sw button.on{background:#8E6C38;color:#fff;box-shadow:0 2px 8px rgba(142,108,56,.35)}
@@ -11638,7 +11639,7 @@ var qrcode = function() {
   var sx=null, sy=null, st0=0;
   function tStart(e){ var t=e.touches[0]; sx=t.clientX; sy=t.clientY; st0=Date.now(); }
   function tEnd(e){ if(sx==null) return; var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; sx=null; if(Date.now()-st0>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6) return; var ta=document.body.classList.contains("area-ta"); if(dx<0&&!ta) setArea("ta"); else if(dx>0&&ta) setArea("b"); }
-  [document.getElementById("areaSw"),document.querySelector("header"),document.getElementById("taSec")].forEach(function(el){ if(!el) return; el.addEventListener("touchstart",tStart,{passive:true}); el.addEventListener("touchend",function(e){ if(el.id==="taSec"&&e.target.closest("input,textarea,select,.ta-tw,.ta-chips,svg")) { sx=null; return; } tEnd(e); },{passive:true}); });
+  [].forEach(function(el){ if(!el) return; el.addEventListener("touchstart",tStart,{passive:true}); el.addEventListener("touchend",function(e){ if(el.id==="taSec"&&e.target.closest("input,textarea,select,.ta-tw,.ta-chips,svg")) { sx=null; return; } tEnd(e); },{passive:true}); });
   var a0="b"; try{ a0=localStorage.getItem("tea-area")||"b"; }catch(e){} setArea(a0,true);
 })();
 
