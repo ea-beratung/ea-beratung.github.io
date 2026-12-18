@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="18.12. 15:00";</script>
+window.TEA_VER="18.12. 15:20";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -270,6 +270,7 @@ footer .inner{max-width:1180px;margin:0 auto;padding:20px 24px;display:flex;just
 .fi li{position:relative;padding-left:20px;margin:5px 0}
 .fi li::before{content:"◆";position:absolute;left:0;top:1px;color:var(--accent);font-size:10px}
 .fi .warn{background:var(--accent-soft);border-radius:10px;padding:10px 14px}
+.fi-fw{display:inline-flex;align-items:center;gap:6px;margin:12px 0 2px;font-size:14px;font-weight:700;color:var(--accent-deep);border:1.5px solid var(--line-strong);border-radius:999px;padding:8px 16px;background:#fff;text-decoration:none}.fi-fw:hover{background:#F7F0E2}
 .fi-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .fi-facts>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .fi-facts .k{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
@@ -4480,7 +4481,7 @@ setTopic(topic);
     $("fiBody").innerHTML = '<h4>Worin wird investiert?</h4><p>'+esc(f.what)+'</p>'+
       '<h4>Warum im Depot?</h4><ul>'+f.why.map(function(w){return '<li>'+esc(w)+'</li>';}).join("")+'</ul>'+
       '<h4>Worauf achten?</h4><p class="warn">'+esc(f.watch)+'</p>'+(f.partner?'<h4>Über den Anbieter: '+esc(f.partner.name)+'</h4><ul>'+f.partner.bullets.map(function(w){return '<li>'+esc(w)+'</li>';}).join("")+'</ul>':'')+
-      '<h4>Eckdaten</h4><div class="fi-facts">'+f.facts.map(function(x){return '<div><div class="k">'+esc(x[0])+'</div><div class="v">'+esc(x[1])+'</div></div>';}).join("")+'</div>'+
+      '<h4>Eckdaten</h4><div class="fi-facts">'+f.facts.map(function(x){return '<div><div class="k">'+esc(x[0])+'</div><div class="v">'+esc(x[1])+'</div></div>';}).join("")+'</div>'+(function(){ var is=(f.facts.filter(function(x){ return x[0]==="ISIN"; })[0]||[])[1]; is=is?String(is).replace(/\s*\(.*$/,"").trim():""; return /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(is)?'<a class="fi-fw" href="https://www.fondsweb.com/de/'+is+'" target="_blank" rel="noopener">Kurs, Chart &amp; Kosten auf fondsweb ↗</a>':''; })()+
       '<div class="fi-note">Kurzinfo, Stand 12/2026 – keine Anlageempfehlung. '+(f.partner?'Konditionen, Lagergebühren und steuerliche Details nach aktuellem Stand des Anbieters. ':'Die genaue Anteilsklasse kann im Depot abweichen. Maßgeblich sind Basisinformationsblatt und Verkaufsprospekt. ')+'Frühere Wertentwicklungen sind kein Maßstab für die Zukunft.</div>';
     fim.classList.add("open"); fim.setAttribute("aria-hidden","false"); document.body.classList.add("modal-lock");
     fim.querySelector(".modal-close").focus();
