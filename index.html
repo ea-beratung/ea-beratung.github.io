@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="17.12. 22:15b";</script>
+window.TEA_VER="18.12. 14:50";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1442,6 +1442,12 @@ body.tm-um #heroQ{font-style:normal}
 .um-go{font-size:18px!important;padding:14px 30px!important}
 .um-heart{width:84px;height:84px;margin:0 auto;border-radius:50%;background:#3F7F55;color:#fff;font-size:44px;display:grid;place-items:center;animation:kvPop .6s both}
 .um-pbar{margin-top:10px}
+.um-sumlink{all:unset;cursor:pointer;display:inline-block;margin-top:18px;font-size:14px;font-weight:700;color:var(--accent-deep);border:1.5px dashed var(--line-strong);border-radius:999px;padding:8px 18px;background:#FFFDF9}
+.um-sum{text-align:left;max-width:980px;margin:0 auto;padding:6px 4px 10px}.um-sum h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(28px,3.4vw,40px);margin:6px 0 12px}
+.um-sbtn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.um-sbtn button:not(.btn){all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--accent-deep);border:1.5px solid var(--line-strong);border-radius:999px;padding:9px 16px;background:#fff}.um-sbtn button.sure{border-color:#B5443A;color:#B5443A;background:#FBF1EE}
+.um-gl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}.um-gl>div{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#FBF7EF}.um-gl small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}.um-gl b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:20px;margin-top:4px}.um-gl span{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px}
+.um-st{width:100%;min-width:0!important;border-collapse:collapse;font-size:14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}.um-st td{border-bottom:1px solid var(--line);padding:8px 12px;vertical-align:top;text-align:left}.um-st td.q{width:44%;color:var(--ink-soft)}.um-st tr.s td{background:#F6EEDD;font-weight:800;color:var(--accent-deep);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.um-st .ok{color:#3F7F55;font-weight:700}.um-st .no{color:#B5443A;font-weight:700}.um-st .t{margin-top:2px}
+@media (max-width:800px){.um-gl{grid-template-columns:1fr 1fr}.um-st{font-size:13px}.um-st td{padding:7px 8px}.um-st td.q{width:42%}}
 #umCard .ak-dots{visibility:hidden}
 @media (max-width:860px){.um-opts,.um-opts.many,.um-ct{grid-template-columns:1fr}}
 /* ===== Finanzinterview ===== */
@@ -8413,7 +8419,8 @@ module.exports = QRCode;
    {id:"wunsch",t:"text",sec:"Zum Schluss",q:"Was wünschst du dir von einem Finanzberater?",ph:"Ganz ehrlich …",n:""},
    {id:"fragen",t:"text",sec:"Zum Schluss",q:"Hast du noch Fragen an mich?",ph:"Alles ist erlaubt …",n:"Fragen nicht jetzt beantworten: „Gute Frage – darauf gehe ich gern in Ruhe ein, wenn ich mich mit der Auswertung melde.“"},
    {id:"kontakt",t:"contact",sec:"Zum Schluss",q:"Darf ich mich mit der Auswertung bei dir melden?",n:"Nur Vorname und Handy. Ein paar Tage später melden."},
-   {id:"ende",t:"end",sec:"Danke",n:"Bedanken, Termin für die Rückmeldung grob ankündigen („in den nächsten Tagen“)."}
+   {id:"ende",t:"end",sec:"Danke",n:"Bedanken, Termin für die Rückmeldung grob ankündigen („in den nächsten Tagen“)."},
+   {id:"sum",t:"sum",sec:"Zusammenfassung",n:"Nur für dich: Hier siehst du alle Antworten. Ausdrucken oder als PDF speichern (im Druckfenster „Als PDF sichern“). Vor der nächsten Umfrage „Neue Umfrage starten“ – sonst bleiben die alten Antworten stehen."}
   ];
   function pick(x){ var w=vr(); return (x&&typeof x==="object"&&!Array.isArray(x))?x[w]:x; }
   function list(){ var w=vr(); return Q.filter(function(q){ return !q.v||q.v.indexOf(w)>=0; }); }
@@ -8424,7 +8431,8 @@ module.exports = QRCode;
   function body(q){
     var a=ans(q.id), h='';
     if(q.t==="intro"){ var tt=TIT[vr()][1]; return '<div class="um-intro"><div class="eyebrow">Kurze Umfrage · ca. 7 Minuten</div><h2>'+esc(tt)+'</h2><p>Schön, dass du mitmachst! Es gibt kein Richtig oder Falsch – bei den Wissensfragen darfst du einfach schätzen.</p><div class="um-parts">'+["Über dich","Kurzes Quiz","Deine Situation","Wünsche & Ziele","Ansprechpartner"].map(function(s,i){ return '<span style="animation-delay:'+(0.2+i*0.12)+'s"><b>'+(i+1)+'</b>'+s+'</span>'; }).join("")+'</div><button type="button" class="btn um-go" data-next>Los geht’s →</button></div>'; }
-    if(q.t==="end"){ var nm=(ans("kontakt")||{}).n; return '<div class="um-intro um-end"><div class="um-heart">✓</div><h2>Danke'+(nm?', '+esc(nm):'')+'!</h2><p>Deine Antworten helfen uns sehr. Ich gehe alles in Ruhe durch und melde mich in den nächsten Tagen mit der Auswertung bei dir.</p></div>'; }
+    if(q.t==="end"){ var nm=(ans("kontakt")||{}).n; return '<div class="um-intro um-end"><div class="um-heart">✓</div><h2>Danke'+(nm?', '+esc(nm):'')+'!</h2><p>Deine Antworten helfen uns sehr. Ich gehe alles in Ruhe durch und melde mich in den nächsten Tagen mit der Auswertung bei dir.</p><button type="button" class="um-sumlink no-print" data-next>Zusammenfassung ansehen →</button></div>'; }
+    if(q.t==="sum") return sumHTML();
     h+='<div class="um-q">'+pick(q.q)+'</div>';
     var o=pick(q.o)||[];
     if(q.t==="single"||q.t==="quiz"){
@@ -8449,7 +8457,7 @@ module.exports = QRCode;
   }
   function render(){ var L=list(); if(step>L.length-1) step=L.length-1; var q=L[step], st=$("umStage");
     var secs=["Über dich","Kurzes Quiz","Deine Situation","Wünsche & Ziele","Ansprechpartner","Zum Schluss"], si=secs.indexOf(q.sec);
-    st.innerHTML='<div class="ak-scr um-scr">'+(q.t!=="intro"&&q.t!=="end"?'<div class="um-top"><span>'+esc(q.sec)+'</span><div class="um-bar"><i style="width:'+Math.round(step/(L.length-1)*100)+'%"></i></div><em>'+step+' / '+(L.length-2)+'</em></div>':'')+'<div class="um-body">'+body(q)+'</div></div>';
+    st.innerHTML='<div class="ak-scr um-scr">'+(q.t!=="intro"&&q.t!=="end"&&q.t!=="sum"?'<div class="um-top"><span>'+esc(q.sec)+'</span><div class="um-bar"><i style="width:'+Math.round(step/(L.length-1)*100)+'%"></i></div><em>'+step+' / '+(L.length-3)+'</em></div>':'')+'<div class="um-body">'+body(q)+'</div></div>';
     $("umNote").innerHTML='<b>Sprechzettel</b>'+(q.n||"—");
     document.querySelector("#umCard .ak-prev").style.visibility=step>0?"visible":"hidden"; document.querySelector("#umCard .ak-next").style.visibility=step<L.length-1?"visible":"hidden";
     var stop=function(e){ e.stopPropagation(); };
@@ -8458,7 +8466,12 @@ module.exports = QRCode;
     [].forEach.call(st.querySelectorAll("[data-s]"),function(b){ b.addEventListener("click",function(){ setA(q.id,+b.dataset.s); render(); adv(); }); });
     [].forEach.call(st.querySelectorAll("[data-x]"),function(t){ t.addEventListener("click",stop); t.addEventListener("keydown",stop); t.addEventListener("input",function(){ V.a[t.dataset.x]=t.value; save(); }); });
     [].forEach.call(st.querySelectorAll("[data-c]"),function(t){ t.addEventListener("click",stop); t.addEventListener("keydown",stop); t.addEventListener(t.type==="checkbox"?"change":"input",function(){ var c=V.a.kontakt||{}; c[t.dataset.c]=t.type==="checkbox"?t.checked:t.value; V.a.kontakt=c; save(); }); });
-    [].forEach.call(st.querySelectorAll("[data-next]"),function(b){ b.addEventListener("click",function(){ nav(1); }); });
+    [].forEach.call(st.querySelectorAll("[data-next]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); nav(1); }); });
+    [].forEach.call(st.querySelectorAll("[data-umpr]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); umPrint(); }); });
+    [].forEach.call(st.querySelectorAll("[data-umcp]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); var t=umText(), ok=function(){ b.textContent="✓ Kopiert"; setTimeout(function(){ b.textContent="📋 Als Text kopieren"; },1800); };
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,function(){ fb(); }); else fb();
+      function fb(){ var ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(err){} ta.remove(); } }); });
+    [].forEach.call(st.querySelectorAll("[data-umnew]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); if(!b.classList.contains("sure")){ b.classList.add("sure"); b.textContent="Sicher? Alle Antworten löschen – nochmal tippen"; setTimeout(function(){ if(b.isConnected){ b.classList.remove("sure"); b.textContent="↺ Neue Umfrage starten"; } },4000); return; } V={a:{}}; save(); step=0; render(); }); });
     if(window.teaNotesApply) window.teaNotesApply(); }
   function nav(d){ var L=list(); if(step+d<0||step+d>L.length-1) return; step+=d; render(); }
   document.querySelector("#umCard .ak-next").addEventListener("click",function(){ nav(1); });
@@ -8474,11 +8487,25 @@ module.exports = QRCode;
     if(q.t==="text") return a?'<div class="t">'+esc(a).replace(/\n/g,"<br>")+'</div>':'–';
     if(q.t==="contact"){ var c=a||{}; return esc(c.n||"–")+' · '+esc(c.t||"–")+(c.ok?' · Einwilligung ✓':' · <span class="no">keine Einwilligung</span>'); }
     return ""; }
-  function umPrint(){ var L=list().filter(function(q){ return q.t!=="intro"&&q.t!=="end"; }), d=new Date().toLocaleDateString("de-DE"), sec="", rows="";
+  function qs(){ return list().filter(function(q){ return q.t!=="intro"&&q.t!=="end"&&q.t!=="sum"; }); }
+  function glance(){ var L=qs(), qz=L.filter(function(q){ return q.t==="quiz"&&q.ok>=0; }), done=qz.filter(function(q){ return ans(q.id)!=null; }), ok=done.filter(function(q){ return ans(q.id)===q.ok; }).length,
+      w=ans("wichtig"), inf=ans("info"), ap=ans("ap_w"), hat=ans("ap_hat"), c=ans("kontakt")||{}, apo=(Q.filter(function(q){ return q.id==="ap_hat"; })[0]||{}).o||[];
+    var T=[["Finanzen wichtig",w?w+' / 5':'–',""],["Fühlt sich informiert",inf?inf+' / 5':'–',(w&&inf&&w-inf>=2)?'Lücke: '+(w-inf)+' Punkte':''],["Quiz",done.length?ok+' von '+done.length+' richtig':'–',""],["Fester Ansprechpartner",ap?ap+' / 5 wichtig':'–',hat!=null?esc(apo[hat]):''],["Kontakt",c.n?esc(c.n):'–',(c.t?esc(c.t)+' · ':'')+(c.ok?'Einwilligung ✓':'keine Einwilligung')]];
+    return '<div class="um-gl">'+T.map(function(t){ return '<div><small>'+t[0]+'</small><b>'+t[1]+'</b>'+(t[2]?'<span>'+t[2]+'</span>':'')+'</div>'; }).join("")+'</div>'; }
+  function rowsHTML(){ var sec="", rows=""; qs().forEach(function(q){ if(q.sec!==sec){ sec=q.sec; rows+='<tr class="s"><td colspan="2">'+esc(sec)+'</td></tr>'; } rows+='<tr><td class="q">'+pick(q.q)+'</td><td>'+txtA(q)+'</td></tr>'; }); return rows; }
+  function sumHTML(){ var nm=(ans("kontakt")||{}).n, d=new Date().toLocaleDateString("de-DE"), any=Object.keys(V.a).length>0;
+    return '<div class="um-sum"><div class="eyebrow">Nur für dich · '+esc(TIT[vr()][1])+' · '+d+'</div><h2>Zusammenfassung'+(nm?' – '+esc(nm):'')+'</h2>'+
+      '<div class="um-sbtn no-print"><button type="button" class="btn" data-umpr>🖨 Drucken / als PDF speichern</button><button type="button" data-umcp>📋 Als Text kopieren</button><button type="button" data-umnew>↺ Neue Umfrage starten</button></div>'+
+      (any?glance()+'<table class="um-st">'+rowsHTML()+'</table>':'<p class="um-hint" style="margin-top:20px">Noch keine Antworten.</p>')+'</div>'; }
+  function umText(){ var el=document.createElement("div"), nm=(ans("kontakt")||{}).n, out=["Umfrage – "+TIT[vr()][1]+(nm?" – "+nm:"")+" ("+new Date().toLocaleDateString("de-DE")+")"], sec="";
+    qs().forEach(function(q){ if(q.sec!==sec){ sec=q.sec; out.push("","— "+sec.toUpperCase()+" —"); } el.innerHTML=pick(q.q); var qq=el.textContent; el.innerHTML=txtA(q).replace(/<div class="t">/g," – "); out.push("• "+qq,"  → "+el.textContent.trim()); });
+    return out.join("\n"); }
+  function umPrint(){ var L=qs(), d=new Date().toLocaleDateString("de-DE"), sec="", rows="";
     L.forEach(function(q){ if(q.sec!==sec){ sec=q.sec; rows+='<tr class="s"><td colspan="2">'+esc(sec)+'</td></tr>'; } rows+='<tr><td class="q">'+pick(q.q)+'</td><td>'+txtA(q)+'</td></tr>'; });
     var nm=(ans("kontakt")||{}).n;
-    var html='<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Umfrage'+(nm?' – '+esc(nm):'')+'</title><style>body{font-family:Inter,Arial,sans-serif;color:#1B1915;margin:30px 40px}small{letter-spacing:.18em;font-size:10px;font-weight:700;color:#8E6C38;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:28px;margin:6px 0 2px}.m{color:#6B6358;margin-bottom:16px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #E6DCC8;padding:7px 8px;vertical-align:top;font-size:13px}td.q{width:44%;color:#6B6358}tr.s td{background:#F6EEDD;font-weight:800;color:#8E6C38;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.ok{color:#3F7F55;font-weight:700}.no{color:#B5443A;font-weight:700}.t{white-space:normal;margin-top:2px}@page{margin:12mm}</style></head><body><small>#TeamErfolgsakademie · Umfrage · '+esc(TIT[vr()][1])+'</small><h1>Auswertung'+(nm?' – '+esc(nm):'')+'</h1><div class="m">'+d+'</div><table>'+rows+'</table><script>setTimeout(function(){print()},300)<\/script></body></html>';
-    var w=null; try{ w=window.open("","_blank"); }catch(e){} if(w){ w.document.open(); w.document.write(html); w.document.close(); } }
+    var html='<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Umfrage'+(nm?' – '+esc(nm):'')+'</title><style>body{font-family:Inter,Arial,sans-serif;color:#1B1915;margin:30px 40px}small{letter-spacing:.18em;font-size:10px;font-weight:700;color:#8E6C38;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:28px;margin:6px 0 2px}.m{color:#6B6358;margin-bottom:16px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #E6DCC8;padding:7px 8px;vertical-align:top;font-size:13px}td.q{width:44%;color:#6B6358}tr.s td{background:#F6EEDD;font-weight:800;color:#8E6C38;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.ok{color:#3F7F55;font-weight:700}.no{color:#B5443A;font-weight:700}.t{white-space:normal;margin-top:2px}.um-gl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 16px}.um-gl div{border:1px solid #E6DCC8;border-radius:10px;padding:8px 10px;background:#FBF7EF}.um-gl small{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#8E6C38;font-weight:700;margin:0}.um-gl b{display:block;font-family:Georgia,serif;font-size:17px;margin-top:3px}.um-gl span{display:block;font-size:11px;color:#6B6358;margin-top:2px}tr{break-inside:avoid}@page{margin:12mm}</style></head><body><small>#TeamErfolgsakademie · Umfrage · '+esc(TIT[vr()][1])+'</small><h1>Zusammenfassung'+(nm?' – '+esc(nm):'')+'</h1><div class="m">'+d+'</div>'+glance()+'<table>'+rows+'</table><script>setTimeout(function(){print()},300)<\/script></body></html>';
+    var w=null; try{ w=window.open("","_blank"); }catch(e){} if(w){ w.document.open(); w.document.write(html); w.document.close(); return; }
+    var f=document.createElement("iframe"); f.style.cssText="position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0"; document.body.appendChild(f); var dd=f.contentWindow.document; dd.open(); dd.write(html.replace(/<script>[\s\S]*?<\/script>/,"")); dd.close(); setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){} setTimeout(function(){ f.remove(); },60000); },400); }
   $("umPrint").addEventListener("click",umPrint);
   window.umRender=function(){ V=null; try{ V=JSON.parse(localStorage.getItem("tea-um-v1")); }catch(e){} if(!V||!V.a) V={a:{}}; render(); };
   window.umSetVar=function(x){ try{ localStorage.setItem("tea-um-var",x); }catch(e){} step=0; [].forEach.call(document.querySelectorAll("#umVar [data-v]"),function(b){ b.classList.toggle("on",b.dataset.v===x); }); window.umHero(); render(); };
