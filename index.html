@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 17:10";</script>
+window.TEA_VER="19.12. 17:30";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -2810,6 +2810,39 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 @media(max-width:700px){.rl-incg{grid-template-columns:1fr}}
 
 .rl-bvx{display:grid;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong)}.rl-bvx small{font-size:11.5px;color:var(--ink-soft)}.rl-bvl{display:grid;gap:2px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+
+.wz{border:2px solid #B8955A;border-radius:16px;background:#FFFDF8;padding:12px 14px;margin:10px 0 14px}
+.wz-hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.wz-hd b{font-family:"Source Serif 4",Georgia,serif;font-size:20px}
+.wz-hd span{font-size:13px;font-weight:700;color:#8E3B2F}.wz-hd span.ok{color:#2F5D45}
+.wz-s{border:1.5px solid var(--line);border-radius:12px;margin-top:8px;background:#fff;overflow:hidden}
+.wz-s.ok{border-color:#9DB4A4}
+.wz-s.cur{border-color:#B8955A;box-shadow:0 4px 14px rgba(142,108,56,.12)}
+.wz-h{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;font:inherit;cursor:pointer;text-align:left}
+.wz-h i{flex:none;width:28px;height:28px;border-radius:50%;background:#F1E8D8;color:#8E6C38;font-style:normal;font-weight:800;display:grid;place-items:center}
+.wz-s.ok .wz-h i{background:#2F5D45;color:#fff}.wz .wz-h i{font-size:14px!important;line-height:28px!important;text-align:center;display:block!important;overflow:hidden;position:static!important;transform:none!important;margin:0!important;padding:0!important}
+.wz-h span{font-weight:700;font-size:15.5px;flex:1}
+.wz-h em{font-style:normal;font-size:12px;color:var(--ink-soft)}
+.wz-s.ok .wz-h em{color:#2F5D45;font-weight:700}
+.wz-b{padding:0 14px 12px 52px}
+.wz-b>p{margin:0 0 10px;font-size:13.5px;color:var(--ink-soft)}
+.wz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}
+.wz-f label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.wz-f label i{font-style:normal;font-weight:600;font-size:11px;color:var(--ink-soft);background:#F1EEE8;border-radius:999px;padding:1px 7px;margin-left:4px}
+.wz-f small{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:3px;line-height:1.35}
+.wz-in{position:relative}
+.wz-in input{width:100%;font:inherit;font-size:17px;font-weight:700;border:2px solid #D9C9A8;border-radius:10px;padding:8px 80px 8px 10px;background:#fff}
+.wz-f.opt .wz-in input{border-style:dashed;font-weight:600}
+.wz-in input:focus{outline:none;border-color:#8E6C38}
+.wz-in span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ink-soft)}
+.wz-ch{display:flex;gap:6px;flex-wrap:wrap}
+.wz-ch button{border:2px solid #D9C9A8;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.wz-ch button.on{background:#8E6C38;border-color:#8E6C38;color:#fff}
+.wz-grp{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-strong)}
+.wz-grp>b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:17px;margin-bottom:6px}
+.wz-nx{margin-top:12px;text-align:right}
+.wz-nx button{border:0;background:#8E6C38;color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:700px){.wz-b{padding-left:14px}}
 </style>
 </head>
 <body>
@@ -4292,7 +4325,7 @@ setTopic(topic);
     <div class="rl-prin"><div class="n">Unser Prinzip</div><div><b>Erst lebenslanges Einkommen – dann Vermögen.</b> Die laufenden Kosten im Ruhestand decken wir mit lebenslangem Einkommen – das fließt, egal wie alt du wirst. Alles darüber ist Vermögen: Depot, Immobilien, Edelmetalle.</div></div></div></div>
 <section class="wrap rl-sec">
   <details class="rl-set no-print" id="rlSet"><summary><span class="ic">⚙</span> Einstellungen <em id="rlSetSum"></em></summary>
-  <div class="rl-inc" id="rlInc"><div class="rl-inch"><b>📌 Einkommen – vor dem Termin eintragen</b><span id="rlIncSt"></span></div><div class="rl-incg"><div class="vr-f"><label>Beruflich</label><div class="vr-chips" id="rlIncStat"><button type="button" data-v="ang">Angestellt</button><button type="button" data-v="selb">Selbstständig</button></div></div><div class="vr-f"><label for="rlIncB">Brutto / Monat</label><div class="pin2"><input id="rlIncB" inputmode="decimal" placeholder="Pflichtfeld"><span>€</span></div></div><div class="vr-f"><label for="rlIncZ">zvE laut Steuerbescheid <small>(Selbstständige: Pflicht)</small></label><div class="pin2"><input id="rlIncZ" inputmode="decimal" placeholder="optional"><span>€ / Jahr</span></div></div></div><p class="rl-incp">Daraus rechnet das Tool automatisch: Steuerrückerstattung der Basisrente, Förderung der bAV und die Zulagen und den Steuervorteil des Altersvorsorgedepots.</p></div><div class="rl-selbar"><div class="row"><span>Schichten</span><button type="button" data-s="basis">Basisrente</button><button type="button" data-s="bav">Betriebsrente (bAV)</button><button type="button" data-s="avd">Altersvorsorgedepot</button><button type="button" data-s="priv">Private Vorsorge</button></div><div class="row"><span>Bausteine</span><button type="button" id="rlDwOn" class="rl-xt">Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt">Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt">Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt">Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt">Dynamik</button></div><div class="row rl-skr"><span>Folien</span><div id="rlSkip"></div></div><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan. Abgewählte Folien werden im Gespräch übersprungen.</em></div><details class="rl-prep2" id="rlPrep"><summary><span class="ic">📝</span><span class="tx"><b>Vorbereitung – vor dem Termin ausfüllen</b><small>Zahlen aus der Analyse · Renteninfo · Beiträge &amp; Werte laut Empfehlung</small></span><i class="ch">▾</i></summary>
+  <div class="wz" id="rlWiz"></div><div class="rl-selbar"><div class="row"><span>Schichten</span><button type="button" data-s="basis">Basisrente</button><button type="button" data-s="bav">Betriebsrente (bAV)</button><button type="button" data-s="avd">Altersvorsorgedepot</button><button type="button" data-s="priv">Private Vorsorge</button></div><div class="row"><span>Bausteine</span><button type="button" id="rlDwOn" class="rl-xt">Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt">Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt">Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt">Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt">Dynamik</button></div><div class="row rl-skr"><span>Folien</span><div id="rlSkip"></div></div><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan. Abgewählte Folien werden im Gespräch übersprungen.</em></div><details class="rl-prep2" id="rlPrep"><summary><span class="ic">📝</span><span class="tx"><b>Alle Details (für Profis)</b><small>Zahlen aus der Analyse · Renteninfo · Beiträge &amp; Werte laut Empfehlung</small></span><i class="ch">▾</i></summary>
 <section class="card" id="rlCard">
     <div class="eyebrow">Reicht dein Einkommen im Ruhestand?</div>
     <h2>Deine Vorsorgelücke</h2>
@@ -12328,23 +12361,45 @@ var qrcode = function() {
 
 </script>
 <script>
-(function(){ var $=function(i){ return document.getElementById(i); }; if(!$("rlInc")) return;
+(function(){ var $=function(i){ return document.getElementById(i); }, W=$("rlWiz"); if(!W) return;
   function num(x){ return +String(x||"").replace(/\./g,"").replace(",",".")||0; }
-  function stat(){ var b=document.querySelector('[data-for="rlStat"] button.on'); return b?b.dataset.v:"ang"; }
-  function sync(){ var ob=$("rlBrutto"), oz=$("rlZve"); if(document.activeElement!==$("rlIncB")) $("rlIncB").value=ob?ob.value:""; if(document.activeElement!==$("rlIncZ")) $("rlIncZ").value=oz?oz.value:"";
-    var st=stat(); [].forEach.call($("rlIncStat").children,function(b){ b.classList.toggle("on",b.dataset.v===st); });
-    var ok= st==="selb" ? num($("rlIncZ").value)>0 : num($("rlIncB").value)>0;
-    $("rlInc").classList.toggle("ok",ok); $("rlIncSt").innerHTML= ok?'✓ eingetragen – Steuer und Förderung werden automatisch berechnet':(st==="selb"?'⚠ zvE fehlt':'⚠ Brutto fehlt');
-    var g=$("gsStart"); if(g){ g.classList.toggle("rl-miss",!ok); g.title=ok?"":"Einkommen fehlt – ohne Einkommen keine Steuer- und Förderberechnung"; }
-    var sm=$("rlSetSum"); if(sm){ var w=sm.querySelector(".rl-incw"); if(!ok&&!w){ w=document.createElement("b"); w.className="rl-incw"; w.textContent=" · ⚠ Einkommen fehlt"; sm.appendChild(w); } if(ok&&w) w.remove(); } }
-  function push(src,id){ var o=$(id); if(!o) return; o.value=src.value; o.dispatchEvent(new Event("input",{bubbles:true})); o.dispatchEvent(new Event("change",{bubbles:true})); sync(); }
-  $("rlIncB").addEventListener("input",function(){ push(this,"rlBrutto"); }); $("rlIncZ").addEventListener("input",function(){ push(this,"rlZve"); });
-  [$("rlIncB"),$("rlIncZ")].forEach(function(i){ i.addEventListener("change",function(){ var o=$(i.id==="rlIncB"?"rlBrutto":"rlZve"); if(o) o.dispatchEvent(new Event("change",{bubbles:true})); setTimeout(sync,50); }); });
-  [].forEach.call($("rlIncStat").children,function(b){ b.addEventListener("click",function(){ var o=document.querySelector('[data-for="rlStat"] button[data-v="'+b.dataset.v+'"]'); if(o) o.click(); setTimeout(sync,50); }); });
-  ["rlBrutto","rlZve"].forEach(function(id){ var o=$(id); if(o){ o.addEventListener("input",function(){ setTimeout(sync,0); }); o.addEventListener("change",function(){ setTimeout(sync,0); }); } });
-  document.addEventListener("click",function(e){ if(e.target.closest('[data-for="rlStat"]')) setTimeout(sync,50); });
-  var set=$("rlSet"); if(set) set.addEventListener("toggle",sync);
-  setTimeout(sync,300); setInterval(function(){ if(document.body.classList.contains("pg-rente")) sync(); },2000);
+  function val(id){ var o=$(id); return o?num(o.value):0; }
+  function chipOn(f){ var b=document.querySelector('.vr-chips[data-for="'+f+'"] button.on'); return b?b.dataset.v:""; }
+  function sel(k){ var b=document.querySelector('.rl-selbar [data-s="'+k+'"]'); return b&&b.classList.contains("on"); }
+  var F=function(id,label,unit,hint,opt){ return {t:"in",id:id,l:label,u:unit,h:hint,opt:opt}; }, C=function(f,label,opts,hint){ return {t:"ch",f:f,l:label,o:opts,h:hint}; };
+  function steps(){ var selb=chipOn("rlStat")==="selb";
+    var st=[
+      {n:"Der Mandant",d:"Aus dem Finanzinterview.",f:[F("rlAge","Alter heute","Jahre"),C("rlRet","Ruhestand mit",[["63","63"],["65","65"],["67","67"]]),C("rlStat","Beruflich",[["ang","Angestellt"],["selb","Selbstständig"]]),
+        selb?F("rlZve","Zu versteuerndes Einkommen","€ / Jahr","steht im letzten Steuerbescheid"):F("rlBrutto","Brutto im Monat","€","steht auf der Gehaltsabrechnung"),F("rlNetto","Netto im Monat","€","was auf dem Konto ankommt")],
+       ok:function(){ return val("rlAge")>0 && (selb?val("rlZve")>0:val("rlBrutto")>0) && val("rlNetto")>0; }},
+      {n:"Gesetzliche Rente",d:"Renteninformation der Deutschen Rentenversicherung bzw. Versorgungswerk.",f:[F("rlInfo","Rente laut Renteninfo","€ / Monat","Zeile „Höhe Ihrer künftigen Regelaltersrente“ – leer lassen = das Tool schätzt",true)],ok:function(){ return true; }},
+      {n:"Sein Wunsch",d:"Wie viel möchte er im Ruhestand im Monat haben?",f:[F("rlWishE","Wunscheinkommen","€ / Monat","in heutigem Geld"),C("rlWish","oder in % vom Netto",[["70","70 %"],["80","80 %"],["90","90 %"]])],ok:function(){ return val("rlWishE")>0||!!chipOn("rlWish"); }}];
+    var e=[];
+    if(sel("basis")) e.push({g:"Basisrente",f:[F("rpBasis","Beitrag","€ / Monat"),F("raBasis","Rente lt. Empfehlung","€ / Monat","aus der Berechnung – leer = das Tool rechnet",true)],k:"rpBasis"});
+    if(sel("bav")) e.push({g:"Betriebsrente (bAV)",f:[F("rpBav","Entgeltumwandlung brutto","€ / Monat"),F("rpBavE","Eigenbeitrag","€ / Monat","",true),F("rpBavA","Arbeitgeberzuschuss","€ / Monat","",true),F("rpBavF","Förderung & Steuervorteil","€ / Monat","",true),F("raBav","Rente lt. Empfehlung","€ / Monat","",true),F("rpBavK","Kapitalauszahlung lt. Empfehlung","€","",true),F("rpBavG","Rentengarantiezeit","Jahre","",true)],k:"rpBav"});
+    if(sel("avd")) e.push({g:"Altersvorsorgedepot",f:[F("rpAvd","Beitrag","€ / Monat"),F("raAvd","Rente lt. Empfehlung","€ / Monat","",true)],k:"rpAvd"});
+    if(sel("priv")) e.push({g:"Private Vorsorge",f:[F("rpPriv","Beitrag","€ / Monat"),F("raPriv","Rente lt. Empfehlung","€ / Monat","",true),F("rkPriv","Kapital lt. Empfehlung","€","",true)],k:"rpPriv"});
+    st.push({n:"Deine Empfehlung",d:e.length?"Pro Produkt den Beitrag eintragen. Werte aus der Berechnung (grau) sind freiwillig – leer lassen, dann rechnet das Tool.":"Oben unter „Schichten“ antippen, welche Produkte du empfiehlst.",grp:e,ok:function(){ return e.length>0 && e.every(function(x){ return val(x.k)>0; }); }});
+    return st; }
+  var open=0;
+  function fieldHTML(x){ if(x.t==="ch"){ var on=chipOn(x.f); return '<div class="wz-f"><label>'+x.l+'</label><div class="wz-ch">'+x.o.map(function(o){ return '<button type="button" data-wf="'+x.f+'" data-v="'+o[0]+'" class="'+(on===o[0]?'on':'')+'">'+o[1]+'</button>'; }).join("")+'</div>'+(x.h?'<small>'+x.h+'</small>':'')+'</div>'; }
+    var o=$(x.id); return '<div class="wz-f'+(x.opt?' opt':'')+'"><label for="wz_'+x.id+'">'+x.l+(x.opt?' <i>freiwillig</i>':'')+'</label><div class="wz-in"><input id="wz_'+x.id+'" data-wi="'+x.id+'" inputmode="decimal" value="'+(o&&num(o.value)>0?o.value:'')+'"><span>'+x.u+'</span></div>'+(x.h?'<small>'+x.h+'</small>':'')+'</div>'; }
+  function render(){ var S=steps(), done=S.map(function(x){ return x.ok(); }), all=done.every(Boolean); if(open>=S.length) open=0;
+    W.innerHTML='<div class="wz-hd"><b>Vorbereitung in 4 Schritten</b><span class="'+(all?'ok':'')+'">'+(all?'✓ Alles bereit – du kannst das Gespräch starten':done.filter(Boolean).length+' von 4 erledigt')+'</span></div>'+
+      S.map(function(x,i){ var body='';
+        if(i===open){ body='<div class="wz-b"><p>'+x.d+'</p>'+(x.f?'<div class="wz-g">'+x.f.map(fieldHTML).join("")+'</div>':'')+(x.grp?x.grp.map(function(g){ return '<div class="wz-grp"><b>'+g.g+'</b><div class="wz-g">'+g.f.map(fieldHTML).join("")+'</div></div>'; }).join(""):'')+
+          '<div class="wz-nx">'+(i<S.length-1?'<button type="button" data-wn="'+(i+1)+'">Weiter zu Schritt '+(i+2)+' →</button>':(all?'<button type="button" data-wgo="1">▶ Gespräch starten</button>':''))+'</div></div>'; }
+        return '<div class="wz-s'+(done[i]?' ok':'')+(i===open?' cur':'')+'"><button type="button" class="wz-h" data-wn="'+i+'"><i>'+(done[i]?'✓':(i+1))+'</i><span>'+x.n+'</span><em>'+(done[i]?'erledigt':(i===1?'optional':'offen'))+'</em></button>'+body+'</div>'; }).join("");
+    [].forEach.call(W.querySelectorAll("[data-wn]"),function(b){ b.addEventListener("click",function(){ open=+b.dataset.wn; render(); }); });
+    [].forEach.call(W.querySelectorAll("[data-wgo]"),function(b){ b.addEventListener("click",function(){ var g=$("gsStart"); if(g) g.click(); }); });
+    [].forEach.call(W.querySelectorAll("[data-wf]"),function(b){ b.addEventListener("click",function(){ var o=document.querySelector('.vr-chips[data-for="'+b.dataset.wf+'"] button[data-v="'+b.dataset.v+'"]'); if(o) o.click(); setTimeout(render,60); }); });
+    [].forEach.call(W.querySelectorAll("[data-wi]"),function(i){ i.addEventListener("input",function(){ var o=$(i.dataset.wi); if(!o) return; o.value=i.value; o.dispatchEvent(new Event("input",{bubbles:true})); upd(); });
+      i.addEventListener("change",function(){ var o=$(i.dataset.wi); if(o) o.dispatchEvent(new Event("change",{bubbles:true})); setTimeout(render,60); }); i.addEventListener("keydown",function(e){ if(e.key==="Enter") i.blur(); }); }); 
+    var g=$("gsStart"); if(g){ g.classList.toggle("rl-miss",!all); } }
+  function upd(){ var S=steps(); [].forEach.call(W.querySelectorAll(".wz-s"),function(el,i){ var ok=S[i]&&S[i].ok(); el.classList.toggle("ok",ok); var ic=el.querySelector(".wz-h i"), em=el.querySelector(".wz-h em"); if(ic) ic.textContent=ok?"✓":(i+1); if(em) em.textContent=ok?"erledigt":(i===1?"optional":"offen"); }); var all=S.every(function(x){ return x.ok(); }), hs=W.querySelector(".wz-hd span"); if(hs){ hs.className=all?"ok":""; hs.textContent=all?"✓ Alles bereit – du kannst das Gespräch starten":S.filter(function(x){ return x.ok(); }).length+" von 4 erledigt"; } var g=$("gsStart"); if(g) g.classList.toggle("rl-miss",!all); }
+  document.addEventListener("click",function(e){ if(e.target.closest(".rl-selbar [data-s]")||e.target.closest('.vr-chips[data-for="rlStat"]')) setTimeout(render,80); });
+  var set=$("rlSet"); if(set) set.addEventListener("toggle",function(){ if(set.open) render(); });
+  setTimeout(function(){ render(); var S=steps(); if(set && !S.every(function(x){ return x.ok(); })) set.open=true; },400);
 })();
 </script></body>
 </html>
