@@ -7,7 +7,22 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 11:35";</script>
+window.TEA_VER="19.12. 13:10";</script>
+<script>
+    // ===== Folien an/aus (für alle Themen) =====
+    window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
+      function save(){ try{ localStorage.setItem("tea-hide-v1",JSON.stringify(H)); }catch(e){} }
+      function title(o,i){ if(o.t) return o.t; if(o.vt) return o.vt; try{ var d=document.createElement("div"); d.innerHTML=o.h(); var e=d.querySelector(".ak-q")||d.querySelector(".gs-h")||d.querySelector(".bs-ct")||d.querySelector(".eyebrow"); var t=(e?e.textContent:"").replace(/\s+/g," ").trim(); o.vt=t?t.slice(0,60):"Folie "+(i+1); return o.vt; }catch(x){ return "Folie "+(i+1); } }
+      function filter(k,S){ var h=H[k]||{}; var F=S.filter(function(o,i){ return !h[title(o,i)]; }); return F.length?F:S.slice(0,1); }
+      function panel(k,card,getAll,onChange,extra,label){ card=typeof card==="string"?document.getElementById(card):card; if(!card) return; var id=card.id+"Vis"; if(document.getElementById(id)) return;
+        var d=document.createElement("details"); d.className="ak-prep no-print tv-prep"; d.id=id; d.innerHTML='<summary>'+(label||"⚙ Folien")+'</summary>'+(extra||"")+'<div class="tv-h">Folien zeigen</div><div class="tv-list"></div>';
+        var head=card.querySelector(".ak-head"); if(head&&head.nextSibling) card.insertBefore(d,head.nextSibling); else card.insertBefore(d,card.firstChild);
+        function list(){ var S=getAll(), h=H[k]||{}, L=d.querySelector(".tv-list"); L.innerHTML=S.map(function(o,i){ var t=title(o,i); return '<label><input type="checkbox" data-tv="'+t.replace(/"/g,"&quot;")+'"'+(h[t]?'':' checked')+'> '+(i+1)+' · '+t+'</label>'; }).join("")+'<span class="tv-all"><button type="button" data-tva="1">Alle</button></span>';
+          [].forEach.call(L.querySelectorAll("[data-tv]"),function(c){ c.addEventListener("change",function(){ H[k]=H[k]||{}; if(c.checked) delete H[k][c.dataset.tv]; else H[k][c.dataset.tv]=1; save(); onChange(); }); });
+          var a=L.querySelector("[data-tva]"); if(a) a.addEventListener("click",function(){ H[k]={}; save(); list(); onChange(); }); }
+        d.addEventListener("toggle",function(){ if(d.open) list(); }); d._list=list; return d; }
+      return {filter:filter,panel:panel,title:title}; })();
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -2447,6 +2462,25 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 #anVar{display:none;gap:6px;flex-wrap:wrap;margin:-2px 0 8px;padding:0 4px}body.tm-an #anVar{display:flex}
 #anVar span{cursor:pointer;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line-strong);color:var(--ink-soft);background:#fff}#anVar span.on{background:#8E6C38;border-color:#8E6C38;color:#fff}
 #tMode #anVar{grid-column:1/-1;order:9;border-top:1px solid var(--line);padding-top:6px!important;margin:2px 4px 0;justify-content:center}#tMode #anVar span{font-size:11px;padding:4px 8px}
+
+.tv-prep .tv-h{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin:12px 0 6px}
+.tv-prep .tv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 16px;font-size:14px}
+.tv-prep .tv-list label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.tv-prep .tv-list input{accent-color:var(--primary);width:17px;height:17px;flex:none}
+.tv-prep .tv-all button,.tv-prep .tv-clr{font:inherit;font-size:12px;border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer}
+.tv-prep .tv-pr{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px}
+.tv-prep .tv-pr label{display:flex;gap:6px;align-items:center;font-weight:600}
+.tv-prep .tv-pr input{width:76px;font:inherit;border:1.5px solid var(--line-strong);border-radius:8px;padding:3px 6px;text-align:right}
+.tv-prep .tv-fine{font-size:12px;color:var(--ink-soft);margin:6px 0 0}
+.kv-rv{cursor:pointer}
+.kv-rv>div.off{background:#fff!important;border-style:dashed!important;border-color:var(--line-strong)!important}
+.kv-rv>div.off b{color:#D9C39A!important}
+.kv-rvs{display:block;font-size:13px;font-weight:600;margin-top:2px;color:var(--ink-soft)}
+.kv-rv .v .kv-rvs{color:#4F6B5A}
+.kv-tap{text-align:center;font-size:12.5px;color:var(--ink-soft);margin:8px 0 0}
+.kv-prl{display:block;margin-top:4px;font-weight:700;color:#4F6B5A!important}
+.kv-prr{background:#EEF3EF;font-weight:700}
+.kv-prr b{color:#4F6B5A}
 </style>
 </head>
 <body>
@@ -5756,7 +5790,7 @@ setTopic(topic);
            return '<div class="gs-h">Gleiches Einkommen. Anderes Ergebnis.</div><div class="km-final"><div class="a"><small>So wie bisher – in 5 Jahren</small><b>'+Eu(act*60)+'</b></div><div class="arr">→</div><div class="b"><small>Mit zwei Konten – in 5 Jahren</small><b class="km-count" data-to="'+Math.round(p*60)+'">0 €</b></div></div>'+
              '<div class="km-chk"><span>✓ Notgroschen nach '+mN+' Monaten</span><span>✓ danach jeden Monat '+Eu(p)+' für deinen Vermögensaufbau</span><span>✓ ohne mehr zu verdienen</span></div>'; }}
       ];
-      function render(){ var st=$("kmStage"); st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
+      var SA=S; function render(){ S=teaVis.filter("km",SA); if(step>=S.length) step=S.length-1; var st=$("kmStage"); st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
         $("kmDots").innerHTML=S.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===step?'on':(i<step?'done':''))+'" aria-label="Schritt '+(i+1)+'"></button>'; }).join("");
         $("kmNote").innerHTML='<b>Sprechzettel</b>'+S[step].n;
         document.querySelector("#kmCard .ak-prev").style.visibility=step>0?"visible":"hidden"; document.querySelector("#kmCard .ak-next").style.visibility=step<S.length-1?"visible":"hidden";
@@ -5766,6 +5800,7 @@ setTopic(topic);
       function prep(){ var hv=$("kmIn"); hv.innerHTML='<div class="km-in"><div class="g1">'+inp("ein","Einnahmen netto","€")+'</div><div class="g2"><small>Fixkosten fix</small>'+inp("fk","Konsum","€")+inp("fs","Sparen","€")+inp("fh","Haus","€")+inp("fa","Absicherung","€")+'</div><div class="g3"><small>Fixkosten variabel</small>'+inp("var","Konsum variabel","€")+'</div><div class="g4">'+inp("act","Tatsächlich gespart","€")+'</div></div>';
         [].forEach.call(hv.querySelectorAll("input[data-k]"),function(el){ el.addEventListener("keydown",function(e){ if(e.key==="Enter") el.blur(); }); el.addEventListener("change",function(){ var v=el.value.trim(); V[el.dataset.k]= v===""? "" : Math.max(0,parseDe(v)||0); if(v!=="") el.value=fmtNum.format(V[el.dataset.k]); try{ localStorage.setItem("tea-km-v1",JSON.stringify(V)); }catch(e){} render(); }); }); }
       prep(); if(!ready()) $("kmPrep").open=true;
+      teaVis.panel("km","kmCard",function(){ return SA; },function(){ render(); });
       window.kmRender=render;
       function countUp(){ var el=$("kmStage").querySelector(".km-count"); if(!el) return; var to=+el.dataset.to, t0=null; function f(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/1800), e=1-Math.pow(1-k,3); el.textContent=Eu(to*e); if(k<1) requestAnimationFrame(f); } setTimeout(function(){ requestAnimationFrame(f); },500); }
       document.querySelector("#kmCard .ak-next").addEventListener("click",function(){ if(step<S.length-1){ step++; render(); } });
@@ -7213,8 +7248,8 @@ module.exports = QRCode;
          h:function(){ var c=function(t,d,dl){ return '<div class="bs-pop" style="animation-delay:'+dl+'s"><i>✓</i><b>'+t+'</b><span>'+d+'</span></div>'; };
            return '<div class="ak-q">Deine Vorteile</div><div class="gs-h">Mehr für dich. Weniger fürs Finanzamt.</div><div class="ak-hl">'+c("Volle Beiträge arbeiten","keine Steuer auf dem Weg in die Vorsorge",0.1)+c("Gewinn sinkt","Beiträge sind Betriebsausgaben der GmbH",0.25)+c("Steuer erst später","meist mit niedrigerem Steuersatz im Ruhestand",0.4)+c("Kein Bilanzrisiko","rückgedeckt – anders als eine Pensionszusage",0.55)+c("Familie mit abgesichert","Hinterbliebenenschutz kombinierbar",0.7)+c("Unabhängig von der GmbH","dein Anspruch bleibt – auch bei Verkauf",0.85)+'</div>'; }}
       ];
-      S.splice(S.length-1,0,KS[0],KS[1],KS[2],KS[3],KS[4]);
-      function render(){ var st=$("gmStage"); st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
+      S.splice(S.length-1,0,KS[0],KS[1],KS[2],KS[3],KS[4]); var SA=S;
+      function render(){ S=teaVis.filter("gm",SA); if(step>=S.length) step=S.length-1; var st=$("gmStage"); st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
         $("gmDots").innerHTML=S.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===step?'on':(i<step?'done':''))+'" aria-label="Schritt '+(i+1)+'"></button>'; }).join("");
         $("gmNote").innerHTML='<b>Sprechzettel</b>'+S[step].n;
         document.querySelector("#gmCard .ak-prev").style.visibility=step>0?"visible":"hidden"; document.querySelector("#gmCard .ak-next").style.visibility=step<S.length-1?"visible":"hidden";
@@ -7226,6 +7261,7 @@ module.exports = QRCode;
         [].forEach.call(st.querySelectorAll("[data-kfin] button"),function(b){ b.addEventListener("click",function(){ V.k.fin=b.dataset.v; save(); render(); }); });
         var kd=st.querySelector(".gm-kform"); if(kd) kd.addEventListener("toggle",function(){ V.k.open=kd.open; save(); });
         setTimeout(function(){ [].forEach.call(st.querySelectorAll(".gm-bar i"),function(i){ i.classList.add("in"); }); },60); }
+      teaVis.panel("gm","gmCard",function(){ return SA; },function(){ render(); });
       document.querySelector("#gmCard .ak-next").addEventListener("click",function(){ if(step<S.length-1){ step++; render(); } });
       document.querySelector("#gmCard .ak-prev").addEventListener("click",function(){ if(step>0){ step--; render(); } });
       $("gmFull").addEventListener("click",function(){ var on=$("gmCard").classList.toggle("full"); this.textContent=on?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=on?"hidden":""; });
@@ -7315,7 +7351,7 @@ module.exports = QRCode;
          h:function(){ var a=A(), r=V.r/100, y=15, fv=a*Math.pow(1+r,y), real=a*Math.pow(1+V.kz/100,y)/Math.pow(1+V.inf/100,y);
            return '<div class="bs-cover"><div class="eyebrow">Gleiches Geld</div><div class="bs-ct">Dein Geld bleibt deins.<br><span>Es arbeitet nur endlich für dich.</span></div></div>'+(a?'<div class="bs-res" style="max-width:760px;grid-template-columns:1fr 1fr"><div class="r"><small>Auf dem Konto · in '+y+' Jahren</small><b>'+Eu(real)+'</b><span>Kaufkraft bei '+fmtNum.format(V.inf)+' % Inflation</span></div><div class="g"><small>Im Plan · in '+y+' Jahren</small><b>'+Eu(fv)+'</b><span>bei angenommen '+V.r+' % p. a., keine Garantie</span></div></div>':''); }}
       ];
-      function render(){ var st=$("vpStage"); st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
+      var SA=S; function render(){ S=teaVis.filter("vp",SA); if(step>=S.length) step=S.length-1; var st=$("vpStage"); st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
         $("vpDots").innerHTML=S.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===step?'on':(i<step?'done':''))+'" aria-label="Schritt '+(i+1)+'"></button>'; }).join("");
         $("vpNote").innerHTML='<b>Sprechzettel</b>'+S[step].n;
         document.querySelector("#vpCard .ak-prev").style.visibility=step>0?"visible":"hidden"; document.querySelector("#vpCard .ak-next").style.visibility=step<S.length-1?"visible":"hidden";
@@ -7330,6 +7366,7 @@ module.exports = QRCode;
         var lf=st.querySelector(".vp-life"); if(lf) lf.addEventListener("click",function(){ if(V.ev<story().length){ V.ev++; save(); render(); } });
         var rs=$("vpRs"); if(rs) rs.addEventListener("click",function(){ V.ev=0; save(); render(); }); }
       window.vpRender=render;
+      teaVis.panel("vp","vpCard",function(){ return SA; },function(){ render(); });
       document.querySelector("#vpCard .ak-next").addEventListener("click",function(){ if(step<S.length-1){ step++; render(); } });
       document.querySelector("#vpCard .ak-prev").addEventListener("click",function(){ if(step>0){ step--; render(); } });
       $("vpFull").addEventListener("click",function(){ var on=$("vpCard").classList.toggle("full"); this.textContent=on?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=on?"hidden":""; });
@@ -8019,7 +8056,10 @@ module.exports = QRCode;
     (function(){
       var Eu=function(n){ return fmtEUR.format(Math.round(n)); };
       var BEH=[{k:"imp",t:"Implantat mit Krone",g:4850,rv:1105},{k:"kr",t:"Vollkeramik-Krone",g:1000,rv:400},{k:"br",t:"Keramik-Brücke (3 Zähne)",g:2900,rv:1900},{k:"in",t:"Keramik-Inlay",g:850,fix:60}];
-      var z={b:"imp",g:4850,rv:1105,bonus:0,y:2027,pct:90,j:6,e:30,mit:25,ohne:15};
+      var z={b:"imp",g:4850,rv:1105,bonus:0,y:2027,pct:90,j:6,e:30,mit:25,ohne:15,arv:"c",end:85}, iph=0, PR; try{ PR=JSON.parse(localStorage.getItem("tea-kv-pr"))||{}; }catch(e){ PR={}; }
+      function pr(k){ return PR[k]>0?PR[k]:0; } function prE(k){ var v=pr(k); return new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}).format(v); } function prTxt(a,b){ var t=[]; if(pr(a)) t.push(PN[a]+" "+prE(a)); if(pr(b)) t.push(PN[b]+" "+prE(b)); return t.join(" · "); }
+      function f2(v){ return new Intl.NumberFormat("de-DE",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}).format(v); }
+      var PN={p1:"Plan1",p2:"Plan2",z1:"PlanZ1",z2:"PlanZ2"};
       var RATE={2026:[60,70,75],2027:[50,60,65]};
       function kasse(){ var b=BEH.filter(function(x){return x.k===z.b;})[0]; if(b&&b.fix&&z.b==="in") return Math.min(z.g,b.fix); return Math.min(z.g, z.rv*RATE[z.y][z.bonus]/100); }
       function cap(){ return z.j==="u"||z.j>=6 ? Infinity : z.j*1000; }
@@ -8040,30 +8080,30 @@ module.exports = QRCode;
              '<div class="kv-quiz">'+opts.map(function(o){ var cls=q===undefined?'':(o[0]===8.6?'right':(q===o[0]?'wrong':'dim')); return '<button type="button" data-q="'+o[0]+'" class="'+cls+'">'+o[1]+'</button>'; }).join("")+'</div>'+
              (q===undefined?'<p class="gs-p sm">Tipp abgeben – dann lösen wir auf.</p>':
              '<div class="kv-quizres"><svg viewBox="0 0 900 240" class="kv-teeth">'+teeth+'</svg><p class="gs-p"><b>8,6 von 28 Zähnen</b> fehlen im Schnitt – fast jeder dritte Zahn.</p><div class="kv-quizbig"><span>Würde jeder davon ein Implantat – dein Eigenanteil ohne Zusatzversicherung:</span><b>ca. '+Eu(Math.round(imp.du0*8.6/100)*100)+'</b></div></div><p class="gs-fine">Quelle: Sechste Deutsche Mundgesundheitsstudie (DMS 6, 2025), jüngere Senioren 65–74 Jahre. Rechnung: 8,6 × Eigenanteil je Implantat ('+Eu(imp.du0)+', Richtwert).</p>'); }},
-        {t:"Das Implantat", note:"„Weißt du, was die Kasse bei einem Implantat zahlt? Nur den Festzuschuss – so als würdest du eine einfache Brücke bekommen.“ Auf die Zahl zeigen. Dann: „Und mit Plan1?“",
+        {t:"Das Implantat", ph:3, note:"„Weißt du, was die Kasse bei einem Implantat zahlt? Nur den Festzuschuss – so als würdest du eine einfache Brücke bekommen.“ Dreimal tippen: 1) Was die Kasse ab 2027 zahlt. 2) Was du ohne Zusatz selbst zahlst – kurz wirken lassen. 3) Was mit Plan1/PlanZ1 bleibt – und für welchen Monatsbeitrag.",
          h:function(){ var imp=impCalc();
            return '<div class="ak-q">Das Implantat</div><div class="gs-h">Der Zahnersatz, den jeder will – und die Kasse kaum zahlt.</div><div class="kv-imp"><div class="kv-impsvg">'+IMPSVG+'</div><div class="kv-impc">'+
              '<div class="kv-parts"><div><span>Implantat (Schraube) &amp; OP</span><b>ca. 2.000 €</b></div><div><span>Aufbau (Abutment)</span><b>ca. 600 €</b></div><div><span>Krone (Keramik)</span><b>ca. 1.250 €</b></div><div><span>ggf. Knochenaufbau</span><b>ca. 1.000 €</b></div><div class="sum"><span>Gesamt</span><b>ca. '+Eu(4850)+'</b></div></div>'+
-             '<div class="kv-impvs"><div class="k"><small>Kasse '+(z.y===2027?'ab 2027':'2026')+'</small><b>'+Eu(imp.K)+'</b></div><div class="d"><small>Ohne Zusatz zahlst du</small><b>'+Eu(imp.du0)+'</b></div><div class="v"><small>Mit Plan1 / PlanZ1</small><b>'+Eu(imp.du1)+'</b></div></div></div></div><p class="gs-fine">Richtwerte, je nach Praxis und Befund. Kasse: Festzuschuss auf die Regelversorgung (Brücke), nicht auf das Implantat. Plan1-Wert ab dem 6. Kalenderjahr bzw. nach Unfall; vorher gilt die Zahnstaffel.</p>'; }},
+             '<div class="kv-impvs kv-rv" data-kvrv="1">'+[['k','Kasse '+(z.y===2027?'ab 2027':'2026')+' zahlt',Eu(imp.K),'Festzuschuss'],['d','Ohne Zusatz zahlst du',Eu(imp.du0),'selbst'],['v','Mit Plan1 / PlanZ1 nur',Eu(imp.du1),prTxt('p1','z1')?('für '+prTxt('p1','z1')+' im Monat'):'']].map(function(b,i){ var on=iph>i; return '<div class="'+b[0]+(on?' on':' off')+(iph===i+1?' bs-pop':'')+'"><small>'+b[1]+'</small><b>'+(on?b[2]:'?')+'</b>'+(on&&b[3]?'<span class="kv-rvs">'+b[3]+'</span>':'')+'</div>'; }).join("")+'</div>'+(iph<3?'<p class="kv-tap no-print">Tippen oder ›, um aufzudecken</p>':'')+'</div></div><p class="gs-fine">Richtwerte, je nach Praxis und Befund. Kasse: Festzuschuss auf die Regelversorgung (Brücke), nicht auf das Implantat. Plan1-Wert ab dem 6. Kalenderjahr bzw. nach Unfall; vorher gilt die Zahnstaffel.</p>'; }},
         {t:"Was kostet dich ein Zahn?", note:"Behandlung antippen lassen: „Was glaubst du, was zahlt die Kasse bei einem Implantat?“ Dann Ohne / Mit Zusatzversicherung zeigen. Auf „ab 2027“ umschalten – dann wird es mehr.",
          h:function(){ var r=calcZ(), sc=100/z.g;
            return '<div class="ak-q">Rechne mit</div><div class="gs-h">Was kostet dich ein neuer Zahn?</div>'+chips("b",BEH.map(function(b){return [b.k,b.t];}),z.b)+
            '<div class="kv-row">'+chips("y",[[2026,"2026"],[2027,"ab 2027"]],z.y)+'</div>'+
            '<div class="kv-in no-print"><label>Gesamtkosten lt. Heil- und Kostenplan <input id="kvG" inputmode="decimal" value="'+fmtNum.format(z.g)+'"> €</label>'+(z.b==="in"?'':'<label>Regelversorgung (Kassenlösung) <input id="kvRv" inputmode="decimal" value="'+fmtNum.format(z.rv)+'"> €</label>')+'</div>'+
            '<div class="kv-vs"><div><small>Ohne Zusatzversicherung</small><div class="kv-bar"><i class="k" style="width:'+r.K*sc+'%"></i><i class="d" style="width:'+r.du0*sc+'%"></i></div><b class="neg">Du zahlst '+Eu(r.du0)+'</b><span>Kasse '+Eu(r.K)+' von '+Eu(z.g)+'</span></div>'+
-           '<div class="ok"><small>Mit Zusatzversicherung '+pctE()+' %'+(z.bkk&&z.dn?' · DentBonus+':'')+'</small><div class="kv-bar"><i class="k" style="width:'+r.K*sc+'%"></i><i class="v" style="width:'+r.ins*sc+'%"></i><i class="d" style="width:'+r.du1*sc+'%"></i></div><b>Du zahlst '+Eu(r.du1)+'</b><span>Versicherung zahlt '+Eu(r.ins)+(r.capped?' · gedeckelt durch Zahnstaffel':'')+'</span></div></div>'+
+           '<div class="ok"><small>Mit Zusatzversicherung '+pctE()+' %'+(z.bkk&&z.dn?' · DentBonus+':'')+'</small><div class="kv-bar"><i class="k" style="width:'+r.K*sc+'%"></i><i class="v" style="width:'+r.ins*sc+'%"></i><i class="d" style="width:'+r.du1*sc+'%"></i></div><b>Du zahlst '+Eu(r.du1)+'</b><span>Versicherung zahlt '+Eu(r.ins)+(r.capped?' · gedeckelt durch Zahnstaffel':'')+'</span>'+(function(){ var t=z.pct===90?prTxt('p1','z1'):prTxt('p2','z2'); return t?'<span class="kv-prl">Beitrag: '+t+' im Monat</span>':''; })()+'</div></div>'+
            '<div class="kv-row">'+chips("pct",[[90,"Plan1 / PlanZ1 · 90 %"],[80,"Plan2 / PlanZ2 · 80 %"]],z.pct)+(z.bkk?chips("dn",[[0,"Anderer Zahnarzt"],[1,"🤝 DentNet-Zahnarzt +10 %"]],z.dn||0):"")+chips("j",[[1,"1. Jahr"],[2,"2."],[3,"3."],[4,"4."],[5,"5."],[6,"ab 6. Jahr"],["u","Unfall"]],z.j)+'</div>'; }},
         {t:"Zahnstaffel", note:"„In den ersten fünf Jahren ist die Leistung gedeckelt – jedes Jahr kommen 1.000 € dazu. Ab Jahr 6 ohne Grenze. Und bei einem Unfall gilt die Grenze gar nicht.“ Pointe: Je früher du startest, desto früher bist du durch.",
          h:function(){ var st=[1000,2000,3000,4000,5000];
            return '<div class="ak-q">Zahnstaffel</div><div class="gs-h">Jedes Jahr ein bisschen mehr – ab Jahr 6 ohne Grenze.</div><div class="kv-stairs">'+st.map(function(v,i){ return '<div style="height:'+(34+i*12)+'%"><b>'+Eu(v)+'</b><span>'+(i+1)+'. Kalenderjahr</span></div>'; }).join("")+'<div class="free" style="height:100%"><b>∞</b><span>ab 6. Jahr</span></div></div><div class="kv-tiles"><div><b>Unfall?</b><span>Die Begrenzung entfällt – sofort volle Leistung.</span></div><div><b>Früh starten</b><span>Die Staffel läuft in Kalenderjahren. Wer früher startet, ist früher durch.</span></div></div>'; }},
         {t:"Wartezeit & Timing", note:"„Was der Zahnarzt dir schon angeraten hat, kann keine Versicherung mehr übernehmen. Deshalb sichert man Zähne ab, solange alles gut ist – nicht wenn es weh tut.“",
          h:function(){ return '<div class="ak-q">Timing ist alles</div><div class="gs-h">Versichern geht nur, <span class="gold">bevor</span> der Zahnarzt etwas findet.</div><div class="kv-tl"><div class="g"><i>1</i><b>Heute</b><span>Alles gesund · Gesundheitsfragen problemlos</span></div><div class="g"><i>2</i><b>Wartezeit</b><span>Bestimmte Leistungen erst nach Ablauf der Wartezeit – bei Unfall sofort</span></div><div class="r"><i>!</i><b>Zahnarzt rät zur Behandlung</b><span>Ab jetzt: nicht mehr versicherbar</span></div></div><p class="gs-p sm">Laufende oder angeratene Behandlungen sind ausgeschlossen. Genau deshalb heute – nicht nach dem nächsten Kontrolltermin.</p>'; }},
-        {t:"Altersrückstellung", note:"„Viele Tarife starten billig – und werden mit jedem Lebensjahrzehnt mehr. Unser Tarif legt am Anfang etwas zurück – dafür bleibt dein Beitrag nach deinem Eintrittsalter kalkuliert.“ Auf den Kreuzungspunkt zeigen: „Ab hier zahlst du jeden Monat weniger.“ Dann auf „Und insgesamt?“ tippen. Ehrlich ergänzen: Anpassungen wegen steigender Behandlungskosten sind bei beiden möglich.",
-         h:function(){ var BAND=[[20,15],[30,22],[40,32],[50,45],[60,58],[70,70]];
+        {t:"Altersrückstellung", note:"„Viele Tarife starten billig – und werden mit jedem Lebensjahrzehnt mehr. Unser Tarif legt am Anfang etwas zurück – dafür bleibt dein Beitrag nach deinem Eintrittsalter kalkuliert.“ Auf den Kreuzungspunkt zeigen: „Ab hier zahlst du jeden Monat weniger.“ Startet bei „Insgesamt bezahlt“: auf die grüne Fläche zeigen – das ist der Unterschied über die Jahre. Danach auf „Monatlicher Beitrag“ umschalten. Ehrlich ergänzen: Anpassungen wegen steigender Behandlungskosten sind bei beiden möglich.",
+         h:function(){ var BAND=[[20,15],[30,22],[40,33],[50,48],[60,64],[70,80]];
            function band(a){ var v=BAND[0][1]; BAND.forEach(function(b){ if(a>=b[0]) v=b[1]; }); return v; }
-           var e=z.e, end=80, f=z.ohne/band(e), ohne=function(a){ return band(a)*f; }, mit=z.mit, cum=z.arv==="c";
+           var e=z.e, end=z.end||85, f=z.ohne/band(e), ohne=function(a){ return band(a)*f; }, mit=z.mit, cum=z.arv==="c";
            var sO=0,sM=0,cross=null,crossSum=null,co=[],cm=[]; for(var a=e;a<end;a++){ if(cross===null && ohne(a)>mit) cross=a; sO+=ohne(a)*12; sM+=mit*12; co.push([a+1,sO]); cm.push([a+1,sM]); if(crossSum===null && sO>sM) crossSum=a+1; }
-           var W=960,H=360,L=70,R=900,T=40,B=290, X=function(a){ return L+(a-e)/(end-e)*(R-L); }, g=[], F="font-family=\"'Source Serif 4',Georgia,serif\"";
+           var W=960,H=420,L=70,R=900,T=40,B=350, X=function(a){ return L+(a-e)/(end-e)*(R-L); }, g=[], F="font-family=\"'Source Serif 4',Georgia,serif\"";
            g.push('<defs><linearGradient id="arRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9776A" stop-opacity=".55"/><stop offset="1" stop-color="#C9776A" stop-opacity=".12"/></linearGradient><linearGradient id="arGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F6B5A" stop-opacity=".5"/><stop offset="1" stop-color="#4F6B5A" stop-opacity=".1"/></linearGradient></defs>');
            if(!cum){
              var mx=ohne(end-1)*1.15, Y=function(v){ return B-v/mx*(B-T); };
@@ -8081,7 +8121,7 @@ module.exports = QRCode;
              g.push('<line x1="'+L+'" x2="'+R+'" y1="'+B+'" y2="'+B+'" stroke="#1B1915"/><text x="'+L+'" y="'+(T-16)+'" font-size="12" fill="#6B6358">Beitrag im Monat</text>');
              var head='<div class="ar-big"><div><small>Mit '+(end-1)+' zahlst du ohne Rückstellung</small><b class="neg">'+Eu(o79)+'</b></div><div class="vs">vs.</div><div><small>mit Rückstellung weiterhin</small><b>'+Eu(mit)+'</b></div><div class="x"><b>'+fmtNum.format(Math.round(ratio*10)/10)+'×</b><small>so viel</small></div></div>';
            } else {
-             var mx2=Math.max(sO,sM)*1.08, Y2=function(v){ return B-v/mx2*(B-T); };
+             var mx2=Math.max(sO,sM)*1.03, Y2=function(v){ return B-v/mx2*(B-T); };
              var lo="M"+X(e)+","+B+co.map(function(p){ return " L"+X(p[0])+","+Y2(p[1]); }).join(""), lm="M"+X(e)+","+B+cm.map(function(p){ return " L"+X(p[0])+","+Y2(p[1]); }).join("");
              if(crossSum){ var gap="M"+X(crossSum)+","+Y2(cm[crossSum-e-1][1]); co.slice(crossSum-e-1).forEach(function(p){ gap+=" L"+X(p[0])+","+Y2(p[1]); }); cm.slice(crossSum-e-1).reverse().forEach(function(p){ gap+=" L"+X(p[0])+","+Y2(p[1]); }); g.push('<path class="ar-fill" d="'+gap+' Z" fill="url(#arGrn)"/>'); }
              g.push('<path class="ar-l" d="'+lo+'" fill="none" stroke="#C9776A" stroke-width="4"/><path class="ar-l" d="'+lm+'" fill="none" stroke="#8E6C38" stroke-width="5"/>');
@@ -8093,14 +8133,14 @@ module.exports = QRCode;
              var head='<div class="ar-big"><div><small>Bis '+end+' ohne Rückstellung</small><b class="neg">'+Eu(sO)+'</b></div><div class="vs">vs.</div><div><small>mit Rückstellung</small><b>'+Eu(sM)+'</b></div><div class="x g"><b>'+(sO>sM?Eu(sO-sM):'–')+'</b><small>gespart</small></div></div>';
            }
            return '<div class="ak-q">Altersrückstellung</div><div class="gs-h">Am Anfang etwas mehr – dafür ein Leben lang stabil.</div>'+
-             '<div class="kv-row">'+chips("e",[[25,"Einstieg mit 25"],[30,"30"],[35,"35"],[45,"45"]],z.e)+chips("arv",[["m","Monatlicher Beitrag"],["c","Und insgesamt?"]],z.arv||"m")+'</div>'+
+             '<div class="kv-row">'+chips("arv",[["c","Insgesamt bezahlt"],["m","Monatlicher Beitrag"]],z.arv||"c")+chips("e",[[25,"Einstieg mit 25"],[30,"30"],[35,"35"],[45,"45"]],z.e)+chips("end",[[80,"bis 80"],[85,"bis 85"],[90,"bis 90"]],end)+'</div>'+
              '<div class="kv-in no-print"><label>Beitrag mit Rückstellung <input id="kvArM" inputmode="decimal" value="'+fmtNum.format(z.mit)+'"> €</label><label>Beitrag ohne Rückstellung (heute) <input id="kvArO" inputmode="decimal" value="'+fmtNum.format(z.ohne)+'"> €</label></div>'+
              head+'<svg class="ak-tl ar-svg" viewBox="0 0 '+(W+40)+' '+H+'">'+g.join("")+'</svg>'+
              '<p class="gs-fine">Beispielrechnung mit frei eintragbaren Beiträgen. Tarife ohne Rückstellung steigen typischerweise in Altersstufen (hier je Lebensjahrzehnt). Anpassungen wegen steigender Behandlungskosten sind bei beiden Tarifarten möglich.</p>'; }},
         {t:"Die Lösung", note:"„Willst du nur die Zähne – oder gleich Brille und Urlaub mit dabei?“ Plan1/Plan2 = Rundum-Paket, PlanZ1/PlanZ2 = nur Zähne. Empfehlung: Plan1.",
          h:function(){ var rows=[["Zahnersatz inkl. Implantate, Inlays, Kronen","90 %","80 %"],["Zahnbehandlung inkl. Füllungen, Wurzel- & Parodontosebehandlung","90 %","80 %"],["Professionelle Zahnreinigung","200 € / 2 Jahre","100 € / 2 Jahre"],["Brille, Kontaktlinsen, LASIK","300 € / 2 Jahre","200 € / 2 Jahre"],["Auslandsreise weltweit (erste 60 Tage)","✓","✓"],["Gesundheitsgarantie: erhöhen ohne neue Gesundheitsfragen","✓","✓"]];
-           return '<div class="ak-q">Deine Lösung</div><div class="gs-h">Nur Zähne – oder gleich das Rundum-Paket?</div><div class="kv-plans"><div class="rec"><b>Plan1 · Plan2</b><span>Zähne + Brille + Ausland</span><div class="kv-t"><div class="h"><span></span><b>Plan1</b><b>Plan2</b></div>'+rows.map(function(r){ return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b><b>'+r[2]+'</b></div>'; }).join("")+'</div></div>'+
-           '<div><b>PlanZ1 · PlanZ2</b><span>nur Zähne</span><div class="kv-t"><div class="h"><span></span><b>PlanZ1</b><b>PlanZ2</b></div>'+rows.slice(0,3).map(function(r){ return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b><b>'+r[2]+'</b></div>'; }).join("")+'</div><p class="kv-seal">PlanZ1: <b>„sehr gut“</b> bei Stiftung Warentest (Finanztest 07/2025)</p></div></div><p class="gs-fine">Prozent jeweils inkl. Kassenleistung; ohne Kassenvorleistung die Hälfte. Zahnstaffel 1.000–5.000 € in den Kalenderjahren 1–5, bei Unfall ohne Begrenzung. Keine Kieferorthopädie (für Kinder: PlanJunior).</p>'; }}
+           return '<div class="ak-q">Deine Lösung</div><div class="gs-h">Nur Zähne – oder gleich das Rundum-Paket?</div><div class="kv-plans"><div class="rec"><b>Plan1 · Plan2</b><span>Zähne + Brille + Ausland</span><div class="kv-t"><div class="h"><span></span><b>Plan1</b><b>Plan2</b></div>'+rows.map(function(r){ return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b><b>'+r[2]+'</b></div>'; }).join("")+prRow('p1','p2')+'</div></div>'+
+           '<div><b>PlanZ1 · PlanZ2</b><span>nur Zähne</span><div class="kv-t"><div class="h"><span></span><b>PlanZ1</b><b>PlanZ2</b></div>'+rows.slice(0,3).map(function(r){ return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b><b>'+r[2]+'</b></div>'; }).join("")+prRow('z1','z2')+'</div><p class="kv-seal">PlanZ1: <b>„sehr gut“</b> bei Stiftung Warentest (Finanztest 07/2025)</p></div></div><p class="gs-fine">Prozent jeweils inkl. Kassenleistung; ohne Kassenvorleistung die Hälfte. Zahnstaffel 1.000–5.000 € in den Kalenderjahren 1–5, bei Unfall ohne Begrenzung. Keine Kieferorthopädie (für Kinder: PlanJunior).</p>'; }}
       ];
       var BK=[
         {t:"Die Kooperation", note:"Nur zeigen, wenn BKK Linde Thema ist. „Weißt du, was das Besondere ist? Die BKK Linde arbeitet direkt mit der Generali und mit uns zusammen. Heißt für dich: bessere Konditionen – und ein Ansprechpartner für alles.“ Für Partner: Voraussetzung ist, dass der Mandant bei der BKK Linde versichert ist. Preisvorteile gelten nicht für Auslandsreise- und geförderte Pflegezusatzversicherungen.",
@@ -8124,14 +8164,17 @@ module.exports = QRCode;
       var step=0, area="zahn";
       function render(){ var st=$("kvStage"); if(!st) return;
         if(area!=="zahn"){ st.innerHTML='<div class="ak-scr">'+(area==="amb"?AMB:STA)+'</div>'; $("kvNav").style.display="none"; $("kvNote").innerHTML='<b>Sprechzettel</b>'+(area==="amb"?NAMB:NSTA); return; }
-        S=z.bkk?S0.concat(BK):S0; if(step>=S.length) step=S.length-1; $("kvNav").style.display=""; st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
+        S=window.teaVis?teaVis.filter("kv",z.bkk?S0.concat(BK):S0):(z.bkk?S0.concat(BK):S0); if(step>=S.length) step=S.length-1; if(step!==render.ls){ iph=0; render.ls=step; } $("kvNav").style.display=""; st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
         $("kvDots").innerHTML=S.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===step?'on':(i<step?'done':''))+'" aria-label="Schritt '+(i+1)+'"></button>'; }).join("");
         $("kvNote").innerHTML='<b>Sprechzettel</b>'+S[step].note;
         document.querySelector("#kvCard .ak-prev").style.visibility=step>0?"visible":"hidden"; document.querySelector("#kvCard .ak-next").style.visibility=step<S.length-1?"visible":"hidden";
+        [].forEach.call(st.querySelectorAll("[data-kvrv]"),function(b){ b.addEventListener("click",function(){ if(iph<3){ iph++; render(); } }); });
+        document.querySelector("#kvCard .ak-next").style.visibility=(step<S.length-1||(S[step].ph&&iph<S[step].ph))?"visible":"hidden";
         [].forEach.call(st.querySelectorAll(".kv-quiz [data-q]"),function(b){ b.addEventListener("click",function(){ z.q=+b.dataset.q; render(); }); });
         [].forEach.call(st.querySelectorAll(".kv-chips[data-z] button"),function(b){ b.addEventListener("click",function(){ var k=b.parentNode.dataset.z, v=b.dataset.v; z[k]=(k==="b"||k==="arv"||v==="u")?v:+v; if(k==="e"){ var D={25:[22,12],30:[25,15],35:[28,15],45:[36,22]}[v]; z.mit=D[0]; z.ohne=D[1]; } if(k==="b"){ var o=BEH.filter(function(x){return x.k===v;})[0]; z.g=o.g; z.rv=o.rv||0; } render(); }); });
         ["kvG","kvRv","kvArM","kvArO"].forEach(function(id){ var el=$(id); if(el) el.addEventListener("change",function(){ var n=parseDe(el.value)||0; if(id==="kvG") z.g=Math.max(1,n); else if(id==="kvRv") z.rv=n; else if(id==="kvArM") z.mit=Math.max(1,n); else z.ohne=Math.max(1,n); render(); }); });
         [].forEach.call($("kvDots").querySelectorAll("[data-i]"),function(b){ b.addEventListener("click",function(){ step=+b.dataset.i; render(); }); }); }
+      function prRow(a,b){ if(!pr(a)&&!pr(b)) return ""; return '<div class="kv-prr"><span>Dein Beitrag im Monat</span><b>'+(pr(a)?prE(a):"–")+'</b><b>'+(pr(b)?prE(b):"–")+'</b></div>'; }
       function card(t,d){ return '<div><i>✓</i><b>'+t+'</b><span>'+d+'</span></div>'; }
       var AMB='<div class="ak-q">Ambulant · PlanAmbulant</div><div class="gs-h">Mehr als die Kasse – beim Arzt, Heilpraktiker und in der Vorsorge.</div><div class="kv-hook"><b>Ab 2027:</b> Homöopathie ist keine Kassenleistung mehr.</div><div class="kv-grid">'+
         card("Naturheilverfahren","Heilpraktiker und Ärzte für Naturheilkunde, inkl. verordneter Arzneimittel und Osteopathie")+card("Telemedizin 24/7","Telefon- oder Videosprechstunde, Ärzte aus 30 Fachrichtungen – auch aus dem Ausland")+card("Vorsorge ohne Altersgrenze","Gesetzliche Vorsorge ohne Alters- und Zeitgrenzen, dazu z. B. PSA-Test und Osteoporose-Check")+card("Alle STIKO-Impfungen","inkl. Reiseimpfungen")+card("Gesundheitskurse","Zuschuss zu Präventionskursen wie Rauchentwöhnung oder Ernährung")+card("Gesundheitsgarantie","Alle 2 Jahre erhöhen ohne neue Gesundheitsfragen (bis 49)")+
@@ -8142,15 +8185,22 @@ module.exports = QRCode;
         '</div><div class="kv-big"><b>sehr gut</b><span>Focus Money · PlanStationär · Gesundheitsgarantie inklusive</span></div>';
       var NSTA="„Wenn es ernst wird: Willst du, dass irgendein Arzt operiert – oder der Spezialist deiner Wahl?“ Pause. Dann Einbett-/Zweibettzimmer und freie Klinikwahl.";
       window.kvRender=render; window.kvInfo=function(){ return {area:area,bkk:!!z.bkk,dn:!!z.dn,pct:z.pct,b:z.b,g:z.g}; };
-      document.querySelector("#kvCard .ak-next").addEventListener("click",function(){ if(step<S.length-1){ step++; render(); } });
+      function fwd(){ if(area!=="zahn") return; var c=S[step]; if(c&&c.ph&&iph<c.ph){ iph++; render(); return; } if(step<S.length-1){ step++; render(); } }
+      document.querySelector("#kvCard .ak-next").addEventListener("click",fwd);
       document.querySelector("#kvCard .ak-prev").addEventListener("click",function(){ if(step>0){ step--; render(); } });
       [].forEach.call(document.querySelectorAll("#kvCard .kv-area button[data-a]"),function(b){ b.addEventListener("click",function(){ area=b.dataset.a; [].forEach.call(document.querySelectorAll("#kvCard .kv-area button[data-a]"),function(x){ x.classList.toggle("on",x===b); }); render(); }); });
       $("kvNotes").addEventListener("click",function(){ $("kvCard").classList.toggle("notes"); });
       $("kvBkk").addEventListener("click",function(){ z.bkk=!z.bkk; this.classList.toggle("on",z.bkk); if(z.bkk && area!=="zahn"){ var zb=document.querySelector('#kvCard .kv-area [data-a="zahn"]'); if(zb) zb.click(); return; } render(); });
       $("kvFull").addEventListener("click",function(){ var on=$("kvCard").classList.toggle("full"); this.textContent=on?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=on?"hidden":""; });
       document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-kv")||area!=="zahn") return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return;
-        if(e.key==="ArrowRight"){ e.preventDefault(); if(step<S.length-1){ step++; render(); } } else if(e.key==="ArrowLeft"){ e.preventDefault(); if(step>0){ step--; render(); } } else if(e.key==="Escape" && $("kvCard").classList.contains("full")) $("kvFull").click(); });
+        if(e.key==="ArrowRight"){ e.preventDefault(); fwd(); } else if(e.key==="ArrowLeft"){ e.preventDefault(); if(step>0){ step--; render(); } } else if(e.key==="Escape" && $("kvCard").classList.contains("full")) $("kvFull").click(); });
+      if(window.teaVis){ var kvP=teaVis.panel("kv","kvCard",function(){ return S0.concat(BK); },function(){ render(); },
+        '<div class="tv-h">Beitrag für den Mandanten (im Monat)</div><div class="tv-pr">'+["p1","p2","z1","z2"].map(function(k){ return '<label>'+PN[k]+' <input inputmode="decimal" data-kvpr="'+k+'" value="'+(pr(k)?f2(pr(k)):"")+'" placeholder="–"> €</label>'; }).join("")+'<button type="button" class="tv-clr" data-kvprc="1">leeren</button></div><p class="tv-fine">Erscheint auf „Das Implantat“, „Was kostet dich ein Zahn?“ und „Die Lösung“. PlanZ1 wird zusätzlich als Beitrag mit Rückstellung übernommen.</p>',"⚙ Einstellungen");
+        if(kvP){ [].forEach.call(kvP.querySelectorAll("[data-kvpr]"),function(el){ el.addEventListener("change",function(){ var n=parseDe(el.value)||0; if(n>0) PR[el.dataset.kvpr]=n; else delete PR[el.dataset.kvpr]; el.value=n>0?f2(n):""; if(el.dataset.kvpr==="z1"&&n>0) z.mit=n; try{ localStorage.setItem("tea-kv-pr",JSON.stringify(PR)); }catch(x){} render(); }); });
+          kvP.querySelector("[data-kvprc]").addEventListener("click",function(){ PR={}; try{ localStorage.removeItem("tea-kv-pr"); }catch(x){} [].forEach.call(kvP.querySelectorAll("[data-kvpr]"),function(el){ el.value=""; }); render(); }); } }
+      if(pr("z1")) z.mit=pr("z1");
       render();
+
     })();
     // ===== Arbeitskraft =====
     (function(){
@@ -8290,7 +8340,7 @@ module.exports = QRCode;
       function house(x){ var g=['<svg viewBox="0 0 300 260"><polygon points="150,10 290,90 10,90" fill="#8E6C38"/><rect x="30" y="90" width="240" height="160" fill="#F7F0E2" stroke="#8E6C38" stroke-width="3"/>'];
         for(var r=0;r<3;r++) for(var cI=0;cI<2;cI++){ var x0=55+cI*120, y0=105+r*48; g.push('<rect x="'+x0+'" y="'+y0+'" width="70" height="36" rx="4" fill="#fff" stroke="#B8955A" stroke-width="2"/><text x="'+(x0+35)+'" y="'+(y0+23)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#6E5229" font-family="Inter,Arial,sans-serif">'+(LV.rent?Eu(a.rent):'?')+'</text>'); }
         g.push('</svg>'); return g.join(""); }
-      function render(keep){ var x=c(), st0=$("akStage"); if(!st0) return; var pr=a.prod==="gf"?"gf":"bu"; S=S0.concat(a.qc?QC:[],pr==="gf"?SGF:SBU); $("akQc").checked=!!a.qc; if(step>=S.length) step=S.length-1;
+      function render(keep){ var x=c(), st0=$("akStage"); if(!st0) return; var pr=a.prod==="gf"?"gf":"bu"; S=teaVis.filter("ak",S0.concat(a.qc?QC:[],pr==="gf"?SGF:SBU)); $("akQc").checked=!!a.qc; if(step>=S.length) step=S.length-1;
         $("akEb").textContent="Arbeitskraftabsicherung · "+(pr==="gf"?"Grundfähigkeit":"Berufsunfähigkeit"); [].forEach.call(document.querySelectorAll("#akProd [data-akp]"),function(b){ b.classList.toggle("on",b.dataset.akp===pr); });
         st0.innerHTML='<div class="ak-scr">'+S[step].h(x)+'</div>';
         $("akDots").innerHTML=S.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===step?'on':(i<step?'done':''))+'" aria-label="Schritt '+(i+1)+'"></button>'; }).join("");
@@ -8311,6 +8361,7 @@ module.exports = QRCode;
       [].forEach.call(document.querySelectorAll("#akProd [data-akp]"),function(b){ b.addEventListener("click",function(){ a.prod=b.dataset.akp; saveA(); if(step>=S0.length) step=S0.length; render(); }); });
       window.akRender=render;
       $("akQc").addEventListener("change",function(){ a.qc=this.checked; saveA(); step=a.qc?S0.length:Math.min(step,S0.length-1); render(); });
+      teaVis.panel("ak","akCard",function(){ return S0.concat(a.qc?QC:[],a.prod==="gf"?SGF:SBU); },function(){ render(); });
       document.querySelector("#akCard .ak-next").addEventListener("click",function(){ if(step<S.length-1){ step++; render(); } });
       document.querySelector("#akCard .ak-prev").addEventListener("click",function(){ if(step>0){ step--; render(); } });
       $("akNotes").addEventListener("click",function(){ $("akCard").classList.toggle("notes"); });
