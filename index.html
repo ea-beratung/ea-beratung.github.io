@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="20.12. 00:05";</script>
+window.TEA_VER="20.12. 00:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3066,20 +3066,20 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 @keyframes wbhShine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
 @media(max-width:700px){body.tm-wb.pg-start .wbh-tiles{grid-template-columns:1fr}}
 
-.tah{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding:10px 6px}
+.tah{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:center;padding:10px 6px}
 .tah-ey{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8E6C38}
 .tah-h{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(40px,5.4vw,72px);line-height:1.02;margin:8px 0 14px;color:#1B1915;animation:kiUp .6s both}
 .tah-q{margin:0 0 18px;border-left:4px solid #D9B15C;padding:2px 0 2px 14px;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(17px,1.8vw,21px);color:#3F3A33}.tah-q cite{display:block;font-style:normal;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8E6C38;margin-top:4px}
 .tah-t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tah-t button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1.5px solid #E9D7B0;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;transition:transform .2s,box-shadow .2s;animation:kiUp .5s both}
 .tah-t button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(110,82,41,.18);border-color:#B8955A}.tah-t i{font-style:normal;font-size:26px}.tah-t b{font-family:"Source Serif 4",Georgia,serif;font-size:19px;color:#1B1915}.tah-t small{font-size:12.5px;color:#6B6358}
-.tn-svg{width:100%;max-width:520px;display:block;margin:0 auto;filter:drop-shadow(0 10px 20px rgba(110,82,41,.15))}
+.tn-svg{width:100%;max-width:780px;display:block;margin:0 auto;filter:drop-shadow(0 10px 20px rgba(110,82,41,.15))}
 .tn-l{stroke:#B8955A;stroke-width:3;stroke-dasharray:200;stroke-dashoffset:200;animation:tnDraw .7s forwards}.tn-l.s{stroke:#D9C39A;stroke-width:2}
 .tn-n{fill:#fff;stroke:#B8955A;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:vxPop .45s cubic-bezier(.3,1.6,.5,1) forwards}.tn-n.s{fill:#F7F0E2;stroke:#D9C39A;stroke-width:2}
 .tn-pulse{fill:none;stroke:#D9B15C;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:tnPulse 2.4s 1s infinite}
 @keyframes tnDraw{to{stroke-dashoffset:0}}@keyframes tnPulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
 #taTabs [data-ttab="home"]{min-width:44px}
-@media(max-width:800px){.tah{grid-template-columns:1fr}.tah-r{order:-1;max-width:340px;margin:0 auto}.tah-t{grid-template-columns:1fr}}
+@media(max-width:800px){.tah{grid-template-columns:1fr}.tah-r{order:-1;max-width:420px;width:100%;margin:0 auto}.tah-t{grid-template-columns:1fr}}
 
 .tah-sub{font-size:clamp(16px,1.6vw,19px);color:#6B6358;margin:0 0 18px;max-width:560px}
 .tr-road{stroke-dasharray:1200;stroke-dashoffset:1200;animation:trDraw 2.6s .3s ease-out forwards}.tr-m{opacity:0;animation:kiUp .5s forwards}
@@ -12669,11 +12669,12 @@ var qrcode = function() {
   function ckView(){ var all=0, dn=0; ["A","B"].forEach(function(L){ CK[L].forEach(function(g,gi){ g[1].forEach(function(t,ti){ all++; if(T.ck[L+gi+"-"+ti]) dn++; }); }); });
     return '<div class="ta-prog"><b>'+dn+' / '+all+'</b> erledigt<div class="ta-pb"><i style="width:'+(dn/all*100)+'%"></i></div></div><div class="ta-2">'+[["A","Start nebenberuflich"],["B","Wechsel in den Hauptberuf"]].map(function(x){ return '<div class="ta-ckl"><h3><span>'+x[0]+'</span>'+x[1]+'</h3>'+CK[x[0]].map(function(g,gi){ return '<h4>'+g[0]+'</h4>'+g[1].map(function(t,ti){ var k=x[0]+gi+"-"+ti; return '<label class="ta-ck"><input type="checkbox" data-tck="'+k+'"'+(T.ck[k]?' checked':'')+'><span>'+t+'</span></label>'; }).join(""); }).join("")+'</div>'; }).join("")+'</div><p class="ta-fine">Führungszeugnis, Insolvenz- und Schuldnerauskunft sowie die Unbedenklichkeitsbescheinigung belegen Zuverlässigkeit und geordnete Vermögensverhältnisse – verlangt für die Erlaubnisse nach § 34c, § 34d, § 34f und § 34i GewO. Früh beantragen spart Wochen. Was in deinem Fall nötig ist, klärst du mit deinem Coach; maßgeblich sind IHK und Gewerbeamt.</p>'; }
   function hoView(){ var TL=[["fp","🧭","Fahrplan","Dein Weg Schritt für Schritt"],["nw","🕸","Netzwerk","Wen kennst du? Potenzial & Fürsprecher"],["sk","💪","Stärken","Was du gut kannst – und gern machst"],["kg","🤝","Kontaktgespräch","So sprichst du Menschen an"],["kr","📈","Karriere","Stufen, Einheiten, Einkommen"],["ck","✅","Checkliste","Alles für deinen Start"]];
-    var M=[[70,350,"🚀","Start","Monat 1"],[200,250,"🤝","Erste Mandanten","die ersten Termine"],[330,300,"📈","Nebenberuf läuft","Routine aufbauen"],[450,150,"💼","Hauptberuf","dein Wechsel"],[360,55,"👑","Königsklasse","dein Ziel"]];
+    var M=[[70,350,"🚀","Start","Monat 1",110,346,"start"],[200,250,"🤝","Erste Mandanten","die ersten Termine",200,196,"middle"],[330,300,"📈","Nebenberuf läuft","Routine aufbauen",330,352,"middle"],[450,150,"💼","Hauptberuf","dein Wechsel",412,150,"end"],[360,55,"👑","Königsklasse","dein Ziel",318,51,"end"]];
     var path="M70 350 C 130 330, 150 260, 200 250 S 300 330, 330 300 S 430 200, 450 150 S 420 60, 360 55";
-    var svg='<svg viewBox="0 0 520 420" class="tn-svg"><defs><linearGradient id="tnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B15C"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs><path d="'+path+'" fill="none" stroke="#EADFCB" stroke-width="26" stroke-linecap="round"/><path class="tr-road" d="'+path+'" fill="none" stroke="url(#tnG)" stroke-width="8" stroke-linecap="round"/><path d="'+path+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 10" opacity=".8"/>'+
-      M.map(function(m,i){ var last=i===M.length-1; return '<g class="tr-m" style="animation-delay:'+(0.5+i*0.45)+'s"><circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+(last?30:24)+'" fill="'+(last?'url(#tnG)':'#fff')+'" stroke="#B8955A" stroke-width="3"/><text x="'+m[0]+'" y="'+(m[1]+8)+'" text-anchor="middle" font-size="'+(last?24:20)+'">'+m[2]+'</text><text x="'+(m[0]+(m[0]>400?-36:36))+'" y="'+(m[1]-4)+'" text-anchor="'+(m[0]>400?'end':'start')+'" font-size="15" font-weight="800" fill="#1B1915">'+m[3]+'</text><text x="'+(m[0]+(m[0]>400?-36:36))+'" y="'+(m[1]+14)+'" text-anchor="'+(m[0]>400?'end':'start')+'" font-size="12" font-weight="700" fill="#8E6C38">'+m[4]+'</text></g>'; }).join("")+
-      '<circle r="9" fill="#F2D27A" stroke="#8E6C38" stroke-width="2"><animateMotion dur="7s" repeatCount="indefinite" path="'+path+'"/></circle></svg>';
+    var lb=function(x,y,a,t,sz,fill,w){ return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="'+sz+'" font-weight="'+w+'" fill="'+fill+'" stroke="#F7F0E2" stroke-width="6" stroke-linejoin="round" paint-order="stroke">'+t+'</text>'; };
+    var svg='<svg viewBox="30 15 510 385" class="tn-svg"><defs><linearGradient id="tnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B15C"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs><path d="'+path+'" fill="none" stroke="#EADFCB" stroke-width="26" stroke-linecap="round"/><path class="tr-road" d="'+path+'" fill="none" stroke="url(#tnG)" stroke-width="8" stroke-linecap="round"/><path d="'+path+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 10" opacity=".8"/>'+
+      '<circle r="9" fill="#F2D27A" stroke="#8E6C38" stroke-width="2"><animateMotion dur="7s" repeatCount="indefinite" path="'+path+'"/></circle>'+
+      M.map(function(m,i){ var last=i===M.length-1; return '<g class="tr-m" style="animation-delay:'+(0.5+i*0.45)+'s"><circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+(last?30:24)+'" fill="'+(last?'url(#tnG)':'#fff')+'" stroke="#B8955A" stroke-width="3"/><text x="'+m[0]+'" y="'+(m[1]+8)+'" text-anchor="middle" font-size="'+(last?24:20)+'">'+m[2]+'</text>'+lb(m[5],m[6],m[7],m[3],18,"#1B1915",800)+lb(m[5],m[6]+19,m[7],m[4],14,"#8E6C38",700)+'</g>'; }).join("")+'</svg>';
     return '<div class="tah"><div class="tah-l"><div class="tah-ey">#TeamErfolgsakademie · Fahrplan für Starter</div><h1 class="tah-h">Arbeite für das,<br><span class="wbh-shine">was dir wirklich wichtig ist.</span></h1><p class="tah-sub">Dein Weg in die Königsklasse der Vermögensberatung – vom ersten Schritt bis in den Hauptberuf.</p>'+
       '<div class="tah-t">'+TL.map(function(t,i){ return '<button type="button" data-ttab="'+t[0]+'" style="animation-delay:'+(0.2+i*0.08)+'s"><i>'+t[1]+'</i><b>'+t[2]+'</b></button>'; }).join("")+'</div></div><div class="tah-r">'+svg+'</div></div>'; }
   function render(){ var sec=$("taStage"); if(!sec) return; document.body.classList.toggle("ta-home",T.tab==="home");
