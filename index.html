@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 14:40";</script>
+window.TEA_VER="19.12. 14:45";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -2621,6 +2621,9 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 .va-bd.on{background:#4F6B5A;color:#fff}
 .va-sum .va-bd{border:0}
 @media(max-width:760px){.va-cmpw{grid-template-columns:1fr}.va-cols{height:240px}}
+
+#akQcSlot .ak-set{position:static!important;margin:0!important;justify-content:flex-start}#akQcSlot .ak-set label{font-size:14px;color:var(--ink)}
+#akCardVis .ak-in{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -4059,7 +4062,7 @@ setTopic(topic);
 </html></script>
 
 <section class="wrap ak-sec"><section class="card ak-card" id="akCard">
-  <div class="ak-set no-print"><label title="Zwei Folien für einen bestehenden Vertrag ein-/ausblenden"><input type="checkbox" id="akQc"><i></i>⚙ Quick-Check Bestand</label></div>
+  <div class="ak-set no-print"><label title="Zwei Folien für einen bestehenden Vertrag ein-/ausblenden"><input type="checkbox" id="akQc"><i></i>Quick-Check Bestand: zwei Folien für einen bestehenden Vertrag zeigen</label></div>
   <div class="ak-head"><div><div class="eyebrow" id="akEb">Arbeitskraftabsicherung</div><h2>Dein wertvollstes Kapital: deine Arbeitskraft</h2></div>
     <div class="ak-hbtn no-print"><div class="ak-prod" id="akProd"><button type="button" data-akp="bu">Berufsunfähigkeit</button><button type="button" data-akp="gf">Grundfähigkeit</button></div><button class="btn ghost" type="button" id="akNotes">Sprechzettel</button><button class="btn" type="button" id="akFull">▶ Vollbild</button></div></div>
   <details class="ak-prep no-print"><summary>Vorbereitung · Zahlen des Mandanten</summary>
@@ -8559,7 +8562,8 @@ module.exports = QRCode;
       [].forEach.call(document.querySelectorAll("#akProd [data-akp]"),function(b){ b.addEventListener("click",function(){ a.prod=b.dataset.akp; saveA(); if(step>=S0.length) step=S0.length; render(); }); });
       window.akRender=render;
       $("akQc").addEventListener("change",function(){ a.qc=this.checked; saveA(); step=a.qc?S0.length:Math.min(step,S0.length-1); render(); });
-      teaVis.panel("ak","akCard",function(){ return S0.concat(a.qc?QC:[],a.prod==="gf"?SGF:SBU); },function(){ render(); });
+      var akP=teaVis.panel("ak","akCard",function(){ return S0.concat(a.qc?QC:[],a.prod==="gf"?SGF:SBU); },function(){ render(); },'<div class="tv-h">Zahlen des Mandanten</div><div id="akPrepSlot"></div><div class="tv-h">Bestand</div><div id="akQcSlot"></div>',"⚙ Einstellungen");
+      (function(){ var c=$("akCard"), old=c.querySelector("details.ak-prep:not(.tv-prep)"), inn=old&&old.querySelector(".ak-in"), qc=c.querySelector(".ak-set"); if(inn) $("akPrepSlot").appendChild(inn); if(old) old.parentNode.removeChild(old); if(qc){ $("akQcSlot").appendChild(qc); qc.classList.add("ak-set-in"); } })();
       document.querySelector("#akCard .ak-next").addEventListener("click",function(){ if(step<S.length-1){ step++; render(); } });
       document.querySelector("#akCard .ak-prev").addEventListener("click",function(){ if(step>0){ step--; render(); } });
       $("akNotes").addEventListener("click",function(){ $("akCard").classList.toggle("notes"); });
