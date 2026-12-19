@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 23:50";</script>
+window.TEA_VER="19.12. 23:55";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3072,7 +3072,7 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 .tah-q{margin:0 0 18px;border-left:4px solid #D9B15C;padding:2px 0 2px 14px;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(17px,1.8vw,21px);color:#3F3A33}.tah-q cite{display:block;font-style:normal;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8E6C38;margin-top:4px}
 .tah-t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tah-t button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1.5px solid #E9D7B0;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;transition:transform .2s,box-shadow .2s;animation:kiUp .5s both}
-.tah-t button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(110,82,41,.18);border-color:#B8955A}.tah-t i{font-style:normal;font-size:26px;grid-row:span 2}.tah-t b{font-family:"Source Serif 4",Georgia,serif;font-size:19px;color:#1B1915}.tah-t small{font-size:12.5px;color:#6B6358}
+.tah-t button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(110,82,41,.18);border-color:#B8955A}.tah-t i{font-style:normal;font-size:26px}.tah-t b{font-family:"Source Serif 4",Georgia,serif;font-size:19px;color:#1B1915}.tah-t small{font-size:12.5px;color:#6B6358}
 .tn-svg{width:100%;max-width:520px;display:block;margin:0 auto;filter:drop-shadow(0 10px 20px rgba(110,82,41,.15))}
 .tn-l{stroke:#B8955A;stroke-width:3;stroke-dasharray:200;stroke-dashoffset:200;animation:tnDraw .7s forwards}.tn-l.s{stroke:#D9C39A;stroke-width:2}
 .tn-n{fill:#fff;stroke:#B8955A;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:vxPop .45s cubic-bezier(.3,1.6,.5,1) forwards}.tn-n.s{fill:#F7F0E2;stroke:#D9C39A;stroke-width:2}
@@ -12666,7 +12666,7 @@ var qrcode = function() {
       M.map(function(m,i){ var last=i===M.length-1; return '<g class="tr-m" style="animation-delay:'+(0.5+i*0.45)+'s"><circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+(last?30:24)+'" fill="'+(last?'url(#tnG)':'#fff')+'" stroke="#B8955A" stroke-width="3"/><text x="'+m[0]+'" y="'+(m[1]+8)+'" text-anchor="middle" font-size="'+(last?24:20)+'">'+m[2]+'</text><text x="'+(m[0]+(m[0]>400?-36:36))+'" y="'+(m[1]-4)+'" text-anchor="'+(m[0]>400?'end':'start')+'" font-size="15" font-weight="800" fill="#1B1915">'+m[3]+'</text><text x="'+(m[0]+(m[0]>400?-36:36))+'" y="'+(m[1]+14)+'" text-anchor="'+(m[0]>400?'end':'start')+'" font-size="12" font-weight="700" fill="#8E6C38">'+m[4]+'</text></g>'; }).join("")+
       '<circle r="9" fill="#F2D27A" stroke="#8E6C38" stroke-width="2"><animateMotion dur="7s" repeatCount="indefinite" path="'+path+'"/></circle></svg>';
     return '<div class="tah"><div class="tah-l"><div class="tah-ey">#TeamErfolgsakademie · Fahrplan für Starter</div><h1 class="tah-h">Arbeite für das,<br><span class="wbh-shine">was dir wirklich wichtig ist.</span></h1><p class="tah-sub">Dein Weg in die Königsklasse der Vermögensberatung – vom ersten Schritt bis in den Hauptberuf.</p>'+
-      '<div class="tah-t">'+TL.map(function(t,i){ return '<button type="button" data-ttab="'+t[0]+'" style="animation-delay:'+(0.2+i*0.08)+'s"><i>'+t[1]+'</i><b>'+t[2]+'</b><small>'+t[3]+'</small></button>'; }).join("")+'</div></div><div class="tah-r">'+svg+'</div></div>'; }
+      '<div class="tah-t">'+TL.map(function(t,i){ return '<button type="button" data-ttab="'+t[0]+'" style="animation-delay:'+(0.2+i*0.08)+'s"><i>'+t[1]+'</i><b>'+t[2]+'</b></button>'; }).join("")+'</div></div><div class="tah-r">'+svg+'</div></div>'; }
   function render(){ var sec=$("taStage"); if(!sec) return;
     $("taTabs").innerHTML=TABS.map(function(x){ return '<button type="button" data-ttab="'+x[0]+'" class="'+(T.tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("");
     var v=T.tab==="home"?hoView():T.tab==="nw"?nwView():T.tab==="sk"?skView():T.tab==="kg"?kgView():T.tab==="kr"?krView():T.tab==="ck"?ckView():fpView();
