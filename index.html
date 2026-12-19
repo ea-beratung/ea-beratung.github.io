@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 23:30";</script>
+window.TEA_VER="19.12. 23:40";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3065,6 +3065,21 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 .wbh-shine{background:linear-gradient(100deg,#8E6C38 0%,#B8955A 30%,#F2D27A 45%,#FFF3C8 50%,#F2D27A 55%,#B8955A 70%,#8E6C38 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:wbhShine 3.5s 1s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(142,108,56,.25))}
 @keyframes wbhShine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
 @media(max-width:700px){body.tm-wb.pg-start .wbh-tiles{grid-template-columns:1fr}}
+
+.tah{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding:10px 6px}
+.tah-ey{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8E6C38}
+.tah-h{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(40px,5.4vw,72px);line-height:1.02;margin:8px 0 14px;color:#1B1915;animation:kiUp .6s both}
+.tah-q{margin:0 0 18px;border-left:4px solid #D9B15C;padding:2px 0 2px 14px;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(17px,1.8vw,21px);color:#3F3A33}.tah-q cite{display:block;font-style:normal;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8E6C38;margin-top:4px}
+.tah-t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tah-t button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1.5px solid #E9D7B0;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;transition:transform .2s,box-shadow .2s;animation:kiUp .5s both}
+.tah-t button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(110,82,41,.18);border-color:#B8955A}.tah-t i{font-style:normal;font-size:26px;grid-row:span 2}.tah-t b{font-family:"Source Serif 4",Georgia,serif;font-size:19px;color:#1B1915}.tah-t small{font-size:12.5px;color:#6B6358}
+.tn-svg{width:100%;max-width:520px;display:block;margin:0 auto;filter:drop-shadow(0 10px 20px rgba(110,82,41,.15))}
+.tn-l{stroke:#B8955A;stroke-width:3;stroke-dasharray:200;stroke-dashoffset:200;animation:tnDraw .7s forwards}.tn-l.s{stroke:#D9C39A;stroke-width:2}
+.tn-n{fill:#fff;stroke:#B8955A;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:vxPop .45s cubic-bezier(.3,1.6,.5,1) forwards}.tn-n.s{fill:#F7F0E2;stroke:#D9C39A;stroke-width:2}
+.tn-pulse{fill:none;stroke:#D9B15C;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:tnPulse 2.4s 1s infinite}
+@keyframes tnDraw{to{stroke-dashoffset:0}}@keyframes tnPulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+#taTabs [data-ttab="home"]{min-width:44px}
+@media(max-width:800px){.tah{grid-template-columns:1fr}.tah-r{order:-1;max-width:340px;margin:0 auto}.tah-t{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -12573,7 +12588,7 @@ var qrcode = function() {
           B:[["Erlaubnisse & Nachweise",["Sachkunde je Bereich: § 34d Versicherungen, § 34f Investment, § 34i Immobiliardarlehen, ggf. § 34c Immobilien","Führungszeugnis – nicht älter als drei Monate","Insolvenz- und Schuldnerverzeichnis – Auskunft des Vollstreckungsgerichts","Unbedenklichkeitsbescheinigung des Finanzamts","Berufshaftpflicht abgeschlossen","Eintragung im Vermittlerregister"]],["Wirtschaftlich",["Rücklage von 3–6 Monatsausgaben steht","Einkommen trägt über mehrere Monate stabil","Steuerrücklagen-Konto läuft","Eigene Absicherung geprüft: KV, BU, Vorsorge","Kündigungsfrist notiert"]]]};
   var LP=[["P7",13.60,5400,15000],["P6",13.20,4800,12000],["P5",12.60,4200,8400],["P4",12.00,3600,7200],["P3",11.00,3000,6000],["P2",10.00,2400,4800]];
   var LT=[["D","Direktion",14.00,"68.000","9.000","–","8.000"],["RD2","Regionaldirektion 2",13.20,"48.000","5.000","–","6.000"],["RD1","Regionaldirektion 1",12.60,"32.000","4.000","–","5.000"],["HGS","Hauptgeschäftsstelle",12.00,"16.000","3.500","1.800","4.000"],["GS","Geschäftsstelle",11.00,"8.000","3.000","1.800","4.000"],["RGS","Regionalgeschäftsstelle",10.00,"4.000","1.600","1.800","2.400"],["AL","Agenturleiter",9.00,"600 in 3 Mon.","–","–","–"]];
-  var TABS=[["fp","Fahrplan"],["nw","Netzwerk"],["sk","Stärken"],["kg","Kontaktgespräch"],["kr","Karriere"],["ck","Checkliste"]];
+  var TABS=[["home","⌂"],["fp","Fahrplan"],["nw","Netzwerk"],["sk","Stärken"],["kg","Kontaktgespräch"],["kr","Karriere"],["ck","Checkliste"]];
   var openStep=-1, showImp=false, impSeed=0;
   function nf(n,d){ return Number(n).toLocaleString("de-DE",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
   function chips(key,list,cur){ return '<div class="ta-chips">'+list.map(function(x){ return '<button type="button" data-tc="'+key+'" data-v="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("")+'</div>'; }
@@ -12640,11 +12655,19 @@ var qrcode = function() {
       '<p class="ta-fine">Unverbindlichkeitshinweis: Alle Angaben zu Vergütung, Einheiten und Zielwerten sind unverbindliche Beispiel- und Planungsgrößen. Es besteht kein Anspruch auf ein bestimmtes Einkommen. Die tatsächliche Vergütung hängt vom persönlichen Einsatz, den Ergebnissen, der gültigen Vergütungsregelung und den vertraglichen Vereinbarungen ab.</p>'; }
   function ckView(){ var all=0, dn=0; ["A","B"].forEach(function(L){ CK[L].forEach(function(g,gi){ g[1].forEach(function(t,ti){ all++; if(T.ck[L+gi+"-"+ti]) dn++; }); }); });
     return '<div class="ta-prog"><b>'+dn+' / '+all+'</b> erledigt<div class="ta-pb"><i style="width:'+(dn/all*100)+'%"></i></div></div><div class="ta-2">'+[["A","Start nebenberuflich"],["B","Wechsel in den Hauptberuf"]].map(function(x){ return '<div class="ta-ckl"><h3><span>'+x[0]+'</span>'+x[1]+'</h3>'+CK[x[0]].map(function(g,gi){ return '<h4>'+g[0]+'</h4>'+g[1].map(function(t,ti){ var k=x[0]+gi+"-"+ti; return '<label class="ta-ck"><input type="checkbox" data-tck="'+k+'"'+(T.ck[k]?' checked':'')+'><span>'+t+'</span></label>'; }).join(""); }).join("")+'</div>'; }).join("")+'</div><p class="ta-fine">Führungszeugnis, Insolvenz- und Schuldnerauskunft sowie die Unbedenklichkeitsbescheinigung belegen Zuverlässigkeit und geordnete Vermögensverhältnisse – verlangt für die Erlaubnisse nach § 34c, § 34d, § 34f und § 34i GewO. Früh beantragen spart Wochen. Was in deinem Fall nötig ist, klärst du mit deinem Coach; maßgeblich sind IHK und Gewerbeamt.</p>'; }
+  function hoView(){ var TL=[["fp","🧭","Fahrplan","Dein Weg Schritt für Schritt"],["nw","🕸","Netzwerk","Wen kennst du? Potenzial & Fürsprecher"],["sk","💪","Stärken","Was du gut kannst – und gern machst"],["kg","🤝","Kontaktgespräch","So sprichst du Menschen an"],["kr","📈","Karriere","Stufen, Einheiten, Einkommen"],["ck","✅","Checkliste","Alles für deinen Start"]];
+    var cx=260,cy=210,ring1=[[260,80],[380,150],[380,280],[260,340],[140,280],[140,150]], g='';
+    ring1.forEach(function(p,i){ var d=0.4+i*0.15; g+='<line class="tn-l" style="animation-delay:'+d+'s" x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'"/>';
+      var ang=Math.atan2(p[1]-cy,p[0]-cx); [-0.45,0.45].forEach(function(o,k){ var x2=p[0]+Math.cos(ang+o)*72, y2=p[1]+Math.sin(ang+o)*72, d2=1.5+i*0.12+k*0.06; g+='<line class="tn-l s" style="animation-delay:'+d2+'s" x1="'+p[0]+'" y1="'+p[1]+'" x2="'+x2+'" y2="'+y2+'"/><circle class="tn-n s" style="animation-delay:'+(d2+0.3)+'s" cx="'+x2+'" cy="'+y2+'" r="11"/>'; });
+      g+='<circle class="tn-n" style="animation-delay:'+(d+0.3)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="20"/>'; });
+    var svg='<svg viewBox="0 0 520 420" class="tn-svg">'+g+'<circle class="tn-pulse" cx="'+cx+'" cy="'+cy+'" r="44"/><circle cx="'+cx+'" cy="'+cy+'" r="44" fill="url(#tnG)"/><text x="'+cx+'" y="'+(cy+9)+'" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" style="font-family:\'Source Serif 4\',Georgia,serif">Du</text><defs><linearGradient id="tnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B15C"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs></svg>';
+    return '<div class="tah"><div class="tah-l"><div class="tah-ey">#TeamErfolgsakademie · Teamaufbau</div><h1 class="tah-h">Dein Team.<br><span class="wbh-shine">Deine Zukunft.</span></h1><blockquote class="tah-q">„Wenn du schnell gehen willst, geh allein. Wenn du weit kommen willst, geh mit anderen.“<cite>Sprichwort</cite></blockquote>'+
+      '<div class="tah-t">'+TL.map(function(t,i){ return '<button type="button" data-ttab="'+t[0]+'" style="animation-delay:'+(0.2+i*0.08)+'s"><i>'+t[1]+'</i><b>'+t[2]+'</b><small>'+t[3]+'</small></button>'; }).join("")+'</div></div><div class="tah-r">'+svg+'</div></div>'; }
   function render(){ var sec=$("taStage"); if(!sec) return;
     $("taTabs").innerHTML=TABS.map(function(x){ return '<button type="button" data-ttab="'+x[0]+'" class="'+(T.tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("");
-    var v=T.tab==="nw"?nwView():T.tab==="sk"?skView():T.tab==="kg"?kgView():T.tab==="kr"?krView():T.tab==="ck"?ckView():fpView();
+    var v=T.tab==="home"?hoView():T.tab==="nw"?nwView():T.tab==="sk"?skView():T.tab==="kg"?kgView():T.tab==="kr"?krView():T.tab==="ck"?ckView():fpView();
     var tl={fp:"Dein Fahrplan",nw:"Netzwerkanalyse",sk:"Deine Stärken",kg:"Das Kontaktgespräch",kr:"Karriere & Einkommen",ck:"Checkliste für den Start"}[T.tab];
-    sec.innerHTML='<div class="ta-coach no-print"><button type="button" data-tcoach="1">📤 Stand an meinen Coach</button><span>per WhatsApp · nur Zahlen, keine Namen</span></div>'+(T.tab==="fp"?'':'<div class="ta-head"><small>Teamaufbau</small><h2>'+tl+'</h2></div>')+v;
+    sec.innerHTML=(T.tab==="home"?'':'<div class="ta-coach no-print"><button type="button" data-tcoach="1">📤 Stand an meinen Coach</button><span>per WhatsApp · nur Zahlen, keine Namen</span></div>')+(T.tab==="fp"||T.tab==="home"?'':'<div class="ta-head"><small>Teamaufbau</small><h2>'+tl+'</h2></div>')+v;
     [].forEach.call($("taTabs").querySelectorAll("[data-ttab]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); T.tab=b.dataset.ttab; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); }); });
     bind(); }
   function bind(){ var root=document.getElementById("taSec");
@@ -12695,7 +12718,7 @@ var qrcode = function() {
     var w=null; try{ w=window.open("","_blank"); }catch(e){} if(w){ w.document.open(); w.document.write(html); w.document.close(); return; }
     var f=document.createElement("iframe"); f.style.cssText="position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0"; document.body.appendChild(f); var dd=f.contentWindow.document; dd.open(); dd.write(html.replace(/<script>[\s\S]*?<\/script>/,"")); dd.close(); setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){} setTimeout(function(){ f.remove(); },60000); },400); }
   /* Umschalter Beratung ⇄ Teamaufbau */
-  function setArea(a,noScroll){ var ta=a==="ta"; document.body.classList.toggle("area-ta",ta); try{ localStorage.setItem("tea-area",ta?"ta":"b"); }catch(e){} [].forEach.call(document.querySelectorAll("#areaSw [data-area]"),function(b){ b.classList.toggle("on",b.dataset.area===(ta?"ta":"b")); }); if(ta) render(); if(typeof syncA==="function") syncA(); if(!noScroll) window.scrollTo({top:0,behavior:"smooth"}); }
+  function setArea(a,noScroll){ var ta=a==="ta"; if(ta&&!document.body.classList.contains("area-ta")){ T.tab="home"; } document.body.classList.toggle("area-ta",ta); try{ localStorage.setItem("tea-area",ta?"ta":"b"); }catch(e){} [].forEach.call(document.querySelectorAll("#areaSw [data-area]"),function(b){ b.classList.toggle("on",b.dataset.area===(ta?"ta":"b")); }); if(ta) render(); if(typeof syncA==="function") syncA(); if(!noScroll) window.scrollTo({top:0,behavior:"smooth"}); }
   window.teaArea=setArea;
   function curA(){ return document.body.classList.contains("area-ta")?"ta":document.body.classList.contains("tm-wb")?"wb":"b"; }
   function syncA(){ var a=curA(); [].forEach.call(document.querySelectorAll("#areaSw [data-area],#tArea [data-ar]"),function(b){ b.classList.toggle("on",(b.dataset.area||b.dataset.ar)===a); });
