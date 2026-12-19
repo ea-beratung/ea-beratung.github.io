@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 17:30";</script>
+window.TEA_VER="19.12. 17:35";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -12381,7 +12381,7 @@ var qrcode = function() {
     if(sel("priv")) e.push({g:"Private Vorsorge",f:[F("rpPriv","Beitrag","€ / Monat"),F("raPriv","Rente lt. Empfehlung","€ / Monat","",true),F("rkPriv","Kapital lt. Empfehlung","€","",true)],k:"rpPriv"});
     st.push({n:"Deine Empfehlung",d:e.length?"Pro Produkt den Beitrag eintragen. Werte aus der Berechnung (grau) sind freiwillig – leer lassen, dann rechnet das Tool.":"Oben unter „Schichten“ antippen, welche Produkte du empfiehlst.",grp:e,ok:function(){ return e.length>0 && e.every(function(x){ return val(x.k)>0; }); }});
     return st; }
-  var open=0;
+  var open=0; function lab(i,ok){ if(i===1) return val("rlInfo")>0?"erledigt":"leer = Tool schätzt"; return ok?"erledigt":"offen"; }
   function fieldHTML(x){ if(x.t==="ch"){ var on=chipOn(x.f); return '<div class="wz-f"><label>'+x.l+'</label><div class="wz-ch">'+x.o.map(function(o){ return '<button type="button" data-wf="'+x.f+'" data-v="'+o[0]+'" class="'+(on===o[0]?'on':'')+'">'+o[1]+'</button>'; }).join("")+'</div>'+(x.h?'<small>'+x.h+'</small>':'')+'</div>'; }
     var o=$(x.id); return '<div class="wz-f'+(x.opt?' opt':'')+'"><label for="wz_'+x.id+'">'+x.l+(x.opt?' <i>freiwillig</i>':'')+'</label><div class="wz-in"><input id="wz_'+x.id+'" data-wi="'+x.id+'" inputmode="decimal" value="'+(o&&num(o.value)>0?o.value:'')+'"><span>'+x.u+'</span></div>'+(x.h?'<small>'+x.h+'</small>':'')+'</div>'; }
   function render(){ var S=steps(), done=S.map(function(x){ return x.ok(); }), all=done.every(Boolean); if(open>=S.length) open=0;
@@ -12389,14 +12389,14 @@ var qrcode = function() {
       S.map(function(x,i){ var body='';
         if(i===open){ body='<div class="wz-b"><p>'+x.d+'</p>'+(x.f?'<div class="wz-g">'+x.f.map(fieldHTML).join("")+'</div>':'')+(x.grp?x.grp.map(function(g){ return '<div class="wz-grp"><b>'+g.g+'</b><div class="wz-g">'+g.f.map(fieldHTML).join("")+'</div></div>'; }).join(""):'')+
           '<div class="wz-nx">'+(i<S.length-1?'<button type="button" data-wn="'+(i+1)+'">Weiter zu Schritt '+(i+2)+' →</button>':(all?'<button type="button" data-wgo="1">▶ Gespräch starten</button>':''))+'</div></div>'; }
-        return '<div class="wz-s'+(done[i]?' ok':'')+(i===open?' cur':'')+'"><button type="button" class="wz-h" data-wn="'+i+'"><i>'+(done[i]?'✓':(i+1))+'</i><span>'+x.n+'</span><em>'+(done[i]?'erledigt':(i===1?'optional':'offen'))+'</em></button>'+body+'</div>'; }).join("");
+        return '<div class="wz-s'+(done[i]?' ok':'')+(i===open?' cur':'')+'"><button type="button" class="wz-h" data-wn="'+i+'"><i>'+(done[i]?'✓':(i+1))+'</i><span>'+x.n+'</span><em>'+lab(i,done[i])+'</em></button>'+body+'</div>'; }).join("");
     [].forEach.call(W.querySelectorAll("[data-wn]"),function(b){ b.addEventListener("click",function(){ open=+b.dataset.wn; render(); }); });
     [].forEach.call(W.querySelectorAll("[data-wgo]"),function(b){ b.addEventListener("click",function(){ var g=$("gsStart"); if(g) g.click(); }); });
     [].forEach.call(W.querySelectorAll("[data-wf]"),function(b){ b.addEventListener("click",function(){ var o=document.querySelector('.vr-chips[data-for="'+b.dataset.wf+'"] button[data-v="'+b.dataset.v+'"]'); if(o) o.click(); setTimeout(render,60); }); });
     [].forEach.call(W.querySelectorAll("[data-wi]"),function(i){ i.addEventListener("input",function(){ var o=$(i.dataset.wi); if(!o) return; o.value=i.value; o.dispatchEvent(new Event("input",{bubbles:true})); upd(); });
       i.addEventListener("change",function(){ var o=$(i.dataset.wi); if(o) o.dispatchEvent(new Event("change",{bubbles:true})); setTimeout(render,60); }); i.addEventListener("keydown",function(e){ if(e.key==="Enter") i.blur(); }); }); 
     var g=$("gsStart"); if(g){ g.classList.toggle("rl-miss",!all); } }
-  function upd(){ var S=steps(); [].forEach.call(W.querySelectorAll(".wz-s"),function(el,i){ var ok=S[i]&&S[i].ok(); el.classList.toggle("ok",ok); var ic=el.querySelector(".wz-h i"), em=el.querySelector(".wz-h em"); if(ic) ic.textContent=ok?"✓":(i+1); if(em) em.textContent=ok?"erledigt":(i===1?"optional":"offen"); }); var all=S.every(function(x){ return x.ok(); }), hs=W.querySelector(".wz-hd span"); if(hs){ hs.className=all?"ok":""; hs.textContent=all?"✓ Alles bereit – du kannst das Gespräch starten":S.filter(function(x){ return x.ok(); }).length+" von 4 erledigt"; } var g=$("gsStart"); if(g) g.classList.toggle("rl-miss",!all); }
+  function upd(){ var S=steps(); [].forEach.call(W.querySelectorAll(".wz-s"),function(el,i){ var ok=S[i]&&S[i].ok(); el.classList.toggle("ok",ok); var ic=el.querySelector(".wz-h i"), em=el.querySelector(".wz-h em"); if(ic) ic.textContent=ok?"✓":(i+1); if(em) em.textContent=lab(i,ok); }); var all=S.every(function(x){ return x.ok(); }), hs=W.querySelector(".wz-hd span"); if(hs){ hs.className=all?"ok":""; hs.textContent=all?"✓ Alles bereit – du kannst das Gespräch starten":S.filter(function(x){ return x.ok(); }).length+" von 4 erledigt"; } var g=$("gsStart"); if(g) g.classList.toggle("rl-miss",!all); }
   document.addEventListener("click",function(e){ if(e.target.closest(".rl-selbar [data-s]")||e.target.closest('.vr-chips[data-for="rlStat"]')) setTimeout(render,80); });
   var set=$("rlSet"); if(set) set.addEventListener("toggle",function(){ if(set.open) render(); });
   setTimeout(function(){ render(); var S=steps(); if(set && !S.every(function(x){ return x.ok(); })) set.open=true; },400);
