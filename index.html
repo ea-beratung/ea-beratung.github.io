@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 23:55";</script>
+window.TEA_VER="20.12. 00:00";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3084,6 +3084,13 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 .tah-sub{font-size:clamp(16px,1.6vw,19px);color:#6B6358;margin:0 0 18px;max-width:560px}
 .tr-road{stroke-dasharray:1200;stroke-dashoffset:1200;animation:trDraw 2.6s .3s ease-out forwards}.tr-m{opacity:0;animation:kiUp .5s forwards}
 @keyframes trDraw{to{stroke-dashoffset:0}}
+
+body.area-ta.ta-home #taSec{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+body.area-ta.ta-home .ta-card{position:relative;overflow:hidden;background:#F7F0E2!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;min-height:calc(100vh - 62px);display:flex;align-items:center;padding:44px max(24px,calc((100vw - 1180px)/2)) 46px!important;border-bottom:1px solid var(--line)!important}
+body.area-ta.ta-home .ta-card::before{content:"";position:absolute;inset:14px;border:1px solid var(--accent);opacity:.55;pointer-events:none}
+body.area-ta.ta-home .ta-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent)}
+body.area-ta.ta-home #taStage{width:100%;position:relative}
+body.area-ta.ta-home .tah-t button{background:rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
@@ -12667,7 +12674,7 @@ var qrcode = function() {
       '<circle r="9" fill="#F2D27A" stroke="#8E6C38" stroke-width="2"><animateMotion dur="7s" repeatCount="indefinite" path="'+path+'"/></circle></svg>';
     return '<div class="tah"><div class="tah-l"><div class="tah-ey">#TeamErfolgsakademie · Fahrplan für Starter</div><h1 class="tah-h">Arbeite für das,<br><span class="wbh-shine">was dir wirklich wichtig ist.</span></h1><p class="tah-sub">Dein Weg in die Königsklasse der Vermögensberatung – vom ersten Schritt bis in den Hauptberuf.</p>'+
       '<div class="tah-t">'+TL.map(function(t,i){ return '<button type="button" data-ttab="'+t[0]+'" style="animation-delay:'+(0.2+i*0.08)+'s"><i>'+t[1]+'</i><b>'+t[2]+'</b></button>'; }).join("")+'</div></div><div class="tah-r">'+svg+'</div></div>'; }
-  function render(){ var sec=$("taStage"); if(!sec) return;
+  function render(){ var sec=$("taStage"); if(!sec) return; document.body.classList.toggle("ta-home",T.tab==="home");
     $("taTabs").innerHTML=TABS.map(function(x){ return '<button type="button" data-ttab="'+x[0]+'" class="'+(T.tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("");
     var v=T.tab==="home"?hoView():T.tab==="nw"?nwView():T.tab==="sk"?skView():T.tab==="kg"?kgView():T.tab==="kr"?krView():T.tab==="ck"?ckView():fpView();
     var tl={fp:"Dein Fahrplan",nw:"Netzwerkanalyse",sk:"Deine Stärken",kg:"Das Kontaktgespräch",kr:"Karriere & Einkommen",ck:"Checkliste für den Start"}[T.tab];
