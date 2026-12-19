@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 18:20";</script>
+window.TEA_VER="19.12. 19:45";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -2875,6 +2875,19 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 .um-kar.r{background:#F4F1EC!important;border:2px solid #CFC6B8!important}
 .um-kar em{display:block;font-style:normal;font-size:12px;color:var(--ink-soft);margin-top:4px}
 .um-karn{font-size:12px;color:var(--ink-soft);margin:4px 0 10px}
+
+.wbh-hd h2{font-family:"Source Serif 4",Georgia,serif;font-size:30px;margin:0 0 4px;color:#2a2620}.wbh-hd p{margin:0 0 16px;color:#6B6358}
+.wbh-path{background:#F7F0E2;border:1.5px solid #E9D7B0;border-radius:16px;padding:16px 18px;margin-bottom:18px;display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center}
+.wbh-pt small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#8E6C38}.wbh-pt b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;color:#2a2620;margin:4px 0 2px}.wbh-pt span{font-size:14px;color:#6B6358}
+.wbh-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.wbh-dots button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#fff;border:1.5px solid #E9D7B0;color:#A39C92}
+.wbh-dots button.ok{background:#2E6B4F;border-color:#2E6B4F;color:#fff}.wbh-dots button.cur{border-color:#8E6C38;color:#8E6C38;box-shadow:0 0 0 3px rgba(184,149,90,.25)}
+.wbh-act{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.wbh-done{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:#8E6C38;padding:9px 12px;border-radius:10px;border:1.5px solid #E9D7B0;background:#fff}
+.wbh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wbh-g{background:#fff;border:1px solid #EADFCB;border-radius:16px;padding:16px 18px}.wbh-gi{font-size:24px}.wbh-g>b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;color:#2a2620;margin:4px 0 2px}.wbh-g>span{font-size:13.5px;color:#6B6358}
+.wbh-ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wbh-ch button{all:unset;cursor:pointer;font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;background:#F7F0E2;color:#6E5229;border:1px solid #E9D7B0}.wbh-ch button:hover{background:#8E6C38;color:#fff}
+.wbh-bc{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:13px;font-weight:700;color:#8E6C38}.wbh-back{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;border:1.5px solid #E9D7B0;background:#fff;color:#6E5229}
+.wbh-more{font-weight:700!important;color:#8E6C38!important;border-style:dashed!important}
+@media(max-width:700px){.wbh-path{grid-template-columns:1fr}.wbh-dots{justify-content:flex-start}.wbh-grid{grid-template-columns:1fr}.wbh-hd h2{font-size:24px}.wbh-dots{gap:4px;flex-wrap:nowrap}.wbh-dots button{width:27px;height:27px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -9333,7 +9346,7 @@ module.exports = QRCode;
   var QS=ld("tea-wbq-v1",{ok:{},err:{}}); var TS=ld("tea-wbt-v1",{});
   var esc=function(t){ return String(t==null?"":t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
   function shuf(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-  var tab="kt", view="grid", flt="all", cur=0, sub=0, quiz=null, timer=null;
+  var tab="home", subMore={}, view="grid", flt="all", cur=0, sub=0, quiz=null, timer=null;
   function unlocked(){ return true; }
   function stopT(){ if(timer){ clearInterval(timer); timer=null; } }
   /* ---------- Big Five ---------- */
@@ -9661,15 +9674,35 @@ module.exports = QRCode;
     if(!unlocked()){ st.innerHTML='<div class="ak-scr wb-scr"><div class="wb-lock"><div class="um-heart" style="background:#8E6C38">🔒</div><h2>Akademie</h2><p>Interner Bereich für Partner von #TeamErfolgsakademie.</p><input id="wbCode" type="password" placeholder="Team-Code" autocomplete="off"><button type="button" class="btn" id="wbGo">Öffnen</button><p class="wb-msg" id="wbErr"></p></div></div>'; $("wbNote").innerHTML="";
       var go=function(){ if($("wbCode").value.trim().toUpperCase()===CODE){ try{ localStorage.setItem("tea-wb-code",CODE); }catch(e){} render(); } else $("wbErr").textContent="Code stimmt nicht."; };
       $("wbGo").onclick=go; $("wbCode").addEventListener("keydown",function(e){ e.stopPropagation(); if(e.key==="Enter") go(); }); return; }
-    var nav='<div class="wb-nav">'+[["kt","Kontakten"],["gw","Grundwissen"],["bf","Big Five"],["rh","Rhetorik"],["ps","Psychologie"],["fr","Fragetechnik"],["tel","Telefonieren"],["qz","Quiz"],["px","🎓 Prüfung"],["tr","Training"]].map(function(x){ return '<button type="button" data-tab="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("")+'</div>';
-    var body=tab==="kt"?ktView():tab==="gw"?gwView():tab==="bf"?(view==="grid"?bfGrid():bfCard()):tab==="rh"?rhView():tab==="fr"?frView():tab==="ps"?psView():tab==="tel"?telView():tab==="qz"?qzView():tab==="px"?pxView():trView();
+    var GRP=[["tm","Termine machen","📞","Kontakte finden & Termine vereinbaren",[["kt","Kontakten"],["tel","Telefonieren"]]],["wi","Wissen","📚","Produkte & Grundlagen sicher erklären",[["gw","Grundwissen"],["bf","Big Five"]]],["ge","Gespräch führen","💬","Fragen, Worte & Wirkung",[["fr","Fragetechnik"],["rh","Rhetorik"],["ps","Psychologie"]]],["up","Üben & Prüfen","🎯","Trainieren, testen, Zertifikat",[["tr","Training"],["qz","Quiz"],["px","🎓 Prüfung"]]]];
+    var PATH=[["kt","Kontakten – Die Basis","Warum Kontakte alles sind und wie viel Zeit du einplanst."],["tel","Telefonieren – Leitfaden","Der Anruf Schritt für Schritt, dann die Einwände."],["gw","Grundwissen","Jeden Tag eine Sparte – erst selbst erklären, dann aufdecken."],["bf","Big Five","Die fünf wichtigsten Punkte pro Produkt aufsagen können."],["fr","Fragetechnik","Wer fragt, führt – die Fragetypen kennen."],["rh","Rhetorik","Gute Worte statt Bad Words, Storys & Einwände."],["ps","Psychologie","Warum Menschen so entscheiden – fair nutzen."],["px","Quiz & Prüfung","Wissen testen – bestanden ab 80 %."]];
+    var pth={}; try{ pth=JSON.parse(localStorage.getItem("tea-wb-path")||"{}"); }catch(e){}
+    var grpOf=function(t){ for(var g=0;g<GRP.length;g++) for(var k=0;k<GRP[g][4].length;k++) if(GRP[g][4][k][0]===t) return GRP[g]; return GRP[0]; };
+    var nav, body;
+    if(tab==="home"){
+      var done=PATH.filter(function(x){ return pth[x[0]]; }).length, nx=PATH.filter(function(x){ return !pth[x[0]]; })[0], ni=nx?PATH.indexOf(nx):-1;
+      nav='';
+      body='<div class="wbh"><div class="wbh-hd"><h2>Was willst du heute?</h2><p>Wähle einen Bereich – oder mach einfach mit deinem nächsten Schritt weiter.</p></div>'
+        +'<div class="wbh-path"><div class="wbh-pt"><small>Dein Lernweg · '+done+' von '+PATH.length+' erledigt</small>'+(nx?'<b>Nächster Schritt: '+esc(nx[1])+'</b><span>'+esc(nx[2])+'</span>':'<b>Alles erledigt – stark! 🎉</b><span>Jetzt heißt es: anwenden und regelmäßig im Training wiederholen.</span>')+'</div>'
+        +'<div class="wbh-dots">'+PATH.map(function(x,i){ return '<button type="button" data-wbp="'+x[0]+'" title="'+esc(x[1])+'" class="'+(pth[x[0]]?'ok':'')+(i===ni?' cur':'')+'">'+(pth[x[0]]?'✓':(i+1))+'</button>'; }).join("")+'</div>'
+        +(nx?'<div class="wbh-act"><button type="button" class="btn" data-tab="'+nx[0]+'">Jetzt starten →</button><button type="button" class="wbh-done" data-wbd="'+nx[0]+'">✓ Habe ich erledigt</button></div>':'<div class="wbh-act"><button type="button" class="wbh-done" data-wbr="1">↺ Lernweg zurücksetzen</button></div>')+'</div>'
+        +'<div class="wbh-grid">'+GRP.map(function(g){ return '<div class="wbh-g"><div class="wbh-gi">'+g[2]+'</div><b>'+g[1]+'</b><span>'+g[3]+'</span><div class="wbh-ch">'+g[4].map(function(x){ return '<button type="button" data-tab="'+x[0]+'">'+x[1]+' ›</button>'; }).join("")+'</div></div>'; }).join("")+'</div></div>';
+    } else {
+      var G=grpOf(tab);
+      nav='<div class="wbh-bc"><button type="button" class="wbh-back" data-tab="home">← Akademie</button><span>'+G[2]+' '+G[1]+'</span></div><div class="wb-nav">'+G[4].map(function(x){ return '<button type="button" data-tab="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("")+'</div>';
+    }
+    if(tab!=="home") body=tab==="kt"?ktView():tab==="gw"?gwView():tab==="bf"?(view==="grid"?bfGrid():bfCard()):tab==="rh"?rhView():tab==="fr"?frView():tab==="ps"?psView():tab==="tel"?telView():tab==="qz"?qzView():tab==="px"?pxView():trView();
     st.innerHTML='<div class="ak-scr wb-scr">'+nav+body+'</div>';
-    var notes={px:'Erst lernen (Grundwissen, Quiz), dann prüfen. Bestanden ab 80 %. Das Zertifikat als PDF speichern und an deine Führungskraft schicken.',gw:'Für Starter: Jeden Tag eine Sparte. Mit dem Lernmodus erst selbst erklären, dann aufdecken. Wer es einem Kind erklären kann, hat es verstanden.',kt:'Jeden Tag ein neuer Impuls: Namens-Trigger durchgehen, eine Idee aus dem Generator umsetzen, die Wochen-Challenge abhaken. Kontakten wird erst Disziplin – dann Normalität.',bf:'Produkt antippen und die Big Five selbst aufsagen – erst dann aufdecken. Der Prüfhinweis zeigt, was du beim Mandanten nicht pauschal zusagen darfst.',ps:'Verstehe, warum Menschen so entscheiden – und nutze es fair. Jede Technik besteht den 3-Fragen-Test der roten Linie.',fr:'Wer fragt, führt. Pro Woche einen Fragetyp bewusst in jedem Gespräch einsetzen.',rh:'Eine Technik pro Woche, in jedem Gespräch. Nach 30 Tagen sitzt sie automatisch.',tel:'Im Stehen telefonieren, lächeln, Telefonblock statt Einzelanrufe. Nach zwei Einwänden höflich loslassen.',qz:'Bei „Schwer“ hast du 30 Sekunden pro Frage. Falsche Antworten landen in „Meine Fehler“.',tr:'Zu zweit am Laptop: Der Berater schaut weg, während der Mandant seine Rolle liest. Danach 5 Minuten Rollenspiel und 2 Minuten Feedback.'};
+    [].forEach.call(st.querySelectorAll(".wb-sub"),function(sb){ var bs=[].slice.call(sb.children).filter(function(x){ return x.tagName==="BUTTON"; }); if(bs.length<=5||subMore[tab]) return; var k=0; bs.forEach(function(x,ix){ if(ix>=3&&!x.classList.contains("on")){ x.style.display="none"; k++; } }); if(k){ var m=document.createElement("button"); m.type="button"; m.className="wbh-more"; m.textContent="+ "+k+" mehr"; m.addEventListener("click",function(e){ e.stopPropagation(); subMore[tab]=1; bs.forEach(function(x){ x.style.display=""; }); m.remove(); }); sb.appendChild(m); } });
+    var notes={home:'Neu dabei? Folge einfach dem Lernweg – ein Schritt nach dem anderen. Erledigte Schritte mit ✓ abhaken.',px:'Erst lernen (Grundwissen, Quiz), dann prüfen. Bestanden ab 80 %. Das Zertifikat als PDF speichern und an deine Führungskraft schicken.',gw:'Für Starter: Jeden Tag eine Sparte. Mit dem Lernmodus erst selbst erklären, dann aufdecken. Wer es einem Kind erklären kann, hat es verstanden.',kt:'Jeden Tag ein neuer Impuls: Namens-Trigger durchgehen, eine Idee aus dem Generator umsetzen, die Wochen-Challenge abhaken. Kontakten wird erst Disziplin – dann Normalität.',bf:'Produkt antippen und die Big Five selbst aufsagen – erst dann aufdecken. Der Prüfhinweis zeigt, was du beim Mandanten nicht pauschal zusagen darfst.',ps:'Verstehe, warum Menschen so entscheiden – und nutze es fair. Jede Technik besteht den 3-Fragen-Test der roten Linie.',fr:'Wer fragt, führt. Pro Woche einen Fragetyp bewusst in jedem Gespräch einsetzen.',rh:'Eine Technik pro Woche, in jedem Gespräch. Nach 30 Tagen sitzt sie automatisch.',tel:'Im Stehen telefonieren, lächeln, Telefonblock statt Einzelanrufe. Nach zwei Einwänden höflich loslassen.',qz:'Bei „Schwer“ hast du 30 Sekunden pro Frage. Falsche Antworten landen in „Meine Fehler“.',tr:'Zu zweit am Laptop: Der Berater schaut weg, während der Mandant seine Rolle liest. Danach 5 Minuten Rollenspiel und 2 Minuten Feedback.'};
     $("wbNote").innerHTML='<b>So lernst du</b>'+notes[tab];
     var vis=tab==="bf"&&view==="card"||tab==="rh"&&rhMode==="cards"||tab==="fr"&&frMode==="typen"||tab==="ps"&&!!PS[psMode]||tab==="gw"; document.querySelector("#wbCard .ak-prev").style.visibility=vis?"visible":"hidden"; document.querySelector("#wbCard .ak-next").style.visibility=vis?"visible":"hidden";
     var on=function(sel,fn){ [].forEach.call(st.querySelectorAll(sel),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); fn(b,e); }); }); };
     var inp=function(t){ t.addEventListener("click",function(e){ e.stopPropagation(); }); t.addEventListener("keydown",function(e){ e.stopPropagation(); }); };
-    on("[data-tab]",function(b){ stopT(); tab=b.dataset.tab; if(tab!=="qz") qz=null; if(tab!=="tr"){ ping=null; if(tr) tr.run=false; } render(); });
+    on("[data-wbd]",function(b){ pth[b.dataset.wbd]=1; try{ localStorage.setItem("tea-wb-path",JSON.stringify(pth)); }catch(e){} render(); });
+    on("[data-wbp]",function(b){ var k=b.dataset.wbp; if(pth[k]) delete pth[k]; else pth[k]=1; try{ localStorage.setItem("tea-wb-path",JSON.stringify(pth)); }catch(e){} render(); });
+    on("[data-wbr]",function(){ pth={}; try{ localStorage.removeItem("tea-wb-path"); }catch(e){} render(); });
+    on("[data-tab]",function(b){ stopT(); tab=b.dataset.tab; var sc=document.getElementById("wbCard"); if(sc&&sc.getBoundingClientRect().top<0) sc.scrollIntoView({block:"start"}); if(tab!=="qz") qz=null; if(tab!=="tr"){ ping=null; if(tr) tr.run=false; } render(); });
     on("[data-f]",function(b){ flt=b.dataset.f; render(); });
     on("[data-p]",function(b){ quiz=null; cur=+b.dataset.p; sub=0; view="card"; render(); });
     on("[data-bfq]",function(){ var l=P.map(function(p,i){ return i; }).filter(function(i){ return !S.ok[i]&&(flt==="all"||P[i].g===flt); }); if(!l.length) l=P.map(function(p,i){ return i; }); l=shuf(l); quiz={l:l,i:0}; cur=l[0]; sub=0; view="card"; render(); });
