@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 16:25";</script>
+window.TEA_VER="19.12. 16:35";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -2795,6 +2795,19 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 .spx-k small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
 .spx-k b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:36px;line-height:1.1}
 .spx-k span{font-size:13px}
+
+.rl-inc{border:2px solid #C9776A;background:#FBF1EE;border-radius:14px;padding:10px 14px;margin:10px 0 12px}
+.rl-inc.ok{border-color:#9DB4A4;background:#F1F6F2}
+.rl-inch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.rl-inch b{font-size:15px}
+.rl-inch span{font-size:13px;font-weight:700;color:#8E3B2F}
+.rl-inc.ok .rl-inch span{color:#2F5D45}
+.rl-incg{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px;align-items:end}
+.rl-incg small{font-weight:400;color:var(--ink-soft)}
+.rl-incp{margin:6px 0 0;font-size:12.5px;color:var(--ink-soft)}
+.rl-incw{color:#B0473A}
+#gsStart.rl-miss::after{content:" ⚠";color:#FBEAE6}
+@media(max-width:700px){.rl-incg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -4277,7 +4290,7 @@ setTopic(topic);
     <div class="rl-prin"><div class="n">Unser Prinzip</div><div><b>Erst lebenslanges Einkommen – dann Vermögen.</b> Die laufenden Kosten im Ruhestand decken wir mit lebenslangem Einkommen – das fließt, egal wie alt du wirst. Alles darüber ist Vermögen: Depot, Immobilien, Edelmetalle.</div></div></div></div>
 <section class="wrap rl-sec">
   <details class="rl-set no-print" id="rlSet"><summary><span class="ic">⚙</span> Einstellungen <em id="rlSetSum"></em></summary>
-  <div class="rl-selbar"><div class="row"><span>Schichten</span><button type="button" data-s="basis">Basisrente</button><button type="button" data-s="bav">Betriebsrente (bAV)</button><button type="button" data-s="avd">Altersvorsorgedepot</button><button type="button" data-s="priv">Private Vorsorge</button></div><div class="row"><span>Bausteine</span><button type="button" id="rlDwOn" class="rl-xt">Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt">Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt">Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt">Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt">Dynamik</button></div><div class="row rl-skr"><span>Folien</span><div id="rlSkip"></div></div><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan. Abgewählte Folien werden im Gespräch übersprungen.</em></div><details class="rl-prep2" id="rlPrep"><summary><span class="ic">📝</span><span class="tx"><b>Vorbereitung – vor dem Termin ausfüllen</b><small>Zahlen aus der Analyse · Renteninfo · Beiträge &amp; Werte laut Empfehlung</small></span><i class="ch">▾</i></summary>
+  <div class="rl-inc" id="rlInc"><div class="rl-inch"><b>📌 Einkommen – vor dem Termin eintragen</b><span id="rlIncSt"></span></div><div class="rl-incg"><div class="vr-f"><label>Beruflich</label><div class="vr-chips" id="rlIncStat"><button type="button" data-v="ang">Angestellt</button><button type="button" data-v="selb">Selbstständig</button></div></div><div class="vr-f"><label for="rlIncB">Brutto / Monat</label><div class="pin2"><input id="rlIncB" inputmode="decimal" placeholder="Pflichtfeld"><span>€</span></div></div><div class="vr-f"><label for="rlIncZ">zvE laut Steuerbescheid <small>(Selbstständige: Pflicht)</small></label><div class="pin2"><input id="rlIncZ" inputmode="decimal" placeholder="optional"><span>€ / Jahr</span></div></div></div><p class="rl-incp">Daraus rechnet das Tool automatisch: Steuerrückerstattung der Basisrente, Förderung der bAV und die Zulagen und den Steuervorteil des Altersvorsorgedepots.</p></div><div class="rl-selbar"><div class="row"><span>Schichten</span><button type="button" data-s="basis">Basisrente</button><button type="button" data-s="bav">Betriebsrente (bAV)</button><button type="button" data-s="avd">Altersvorsorgedepot</button><button type="button" data-s="priv">Private Vorsorge</button></div><div class="row"><span>Bausteine</span><button type="button" id="rlDwOn" class="rl-xt">Früher &amp; heute</button><button type="button" id="rlEnOn" class="rl-xt">Entnahmeplan</button><button type="button" id="rlRgOn" class="rl-xt">Spielregeln (AltEinkG)</button><button type="button" id="rlBbOn" class="rl-xt">Beitragsbefreiung</button><button type="button" id="rlDyOn" class="rl-xt">Dynamik</button></div><div class="row rl-skr"><span>Folien</span><div id="rlSkip"></div></div><em>Nur das Ausgewählte erscheint in Vorbereitung, Gespräch und Ruhestandsplan. Abgewählte Folien werden im Gespräch übersprungen.</em></div><details class="rl-prep2" id="rlPrep"><summary><span class="ic">📝</span><span class="tx"><b>Vorbereitung – vor dem Termin ausfüllen</b><small>Zahlen aus der Analyse · Renteninfo · Beiträge &amp; Werte laut Empfehlung</small></span><i class="ch">▾</i></summary>
 <section class="card" id="rlCard">
     <div class="eyebrow">Reicht dein Einkommen im Ruhestand?</div>
     <h2>Deine Vorsorgelücke</h2>
@@ -12311,5 +12324,24 @@ var qrcode = function() {
 })();
 
 </script>
-</body>
+<script>
+(function(){ var $=function(i){ return document.getElementById(i); }; if(!$("rlInc")) return;
+  function num(x){ return +String(x||"").replace(/\./g,"").replace(",",".")||0; }
+  function stat(){ var b=document.querySelector('[data-for="rlStat"] button.on'); return b?b.dataset.v:"ang"; }
+  function sync(){ var ob=$("rlBrutto"), oz=$("rlZve"); if(document.activeElement!==$("rlIncB")) $("rlIncB").value=ob?ob.value:""; if(document.activeElement!==$("rlIncZ")) $("rlIncZ").value=oz?oz.value:"";
+    var st=stat(); [].forEach.call($("rlIncStat").children,function(b){ b.classList.toggle("on",b.dataset.v===st); });
+    var ok= st==="selb" ? num($("rlIncZ").value)>0 : num($("rlIncB").value)>0;
+    $("rlInc").classList.toggle("ok",ok); $("rlIncSt").innerHTML= ok?'✓ eingetragen – Steuer und Förderung werden automatisch berechnet':(st==="selb"?'⚠ zvE fehlt':'⚠ Brutto fehlt');
+    var g=$("gsStart"); if(g){ g.classList.toggle("rl-miss",!ok); g.title=ok?"":"Einkommen fehlt – ohne Einkommen keine Steuer- und Förderberechnung"; }
+    var sm=$("rlSetSum"); if(sm){ var w=sm.querySelector(".rl-incw"); if(!ok&&!w){ w=document.createElement("b"); w.className="rl-incw"; w.textContent=" · ⚠ Einkommen fehlt"; sm.appendChild(w); } if(ok&&w) w.remove(); } }
+  function push(src,id){ var o=$(id); if(!o) return; o.value=src.value; o.dispatchEvent(new Event("input",{bubbles:true})); o.dispatchEvent(new Event("change",{bubbles:true})); sync(); }
+  $("rlIncB").addEventListener("input",function(){ push(this,"rlBrutto"); }); $("rlIncZ").addEventListener("input",function(){ push(this,"rlZve"); });
+  [$("rlIncB"),$("rlIncZ")].forEach(function(i){ i.addEventListener("change",function(){ var o=$(i.id==="rlIncB"?"rlBrutto":"rlZve"); if(o) o.dispatchEvent(new Event("change",{bubbles:true})); setTimeout(sync,50); }); });
+  [].forEach.call($("rlIncStat").children,function(b){ b.addEventListener("click",function(){ var o=document.querySelector('[data-for="rlStat"] button[data-v="'+b.dataset.v+'"]'); if(o) o.click(); setTimeout(sync,50); }); });
+  ["rlBrutto","rlZve"].forEach(function(id){ var o=$(id); if(o){ o.addEventListener("input",function(){ setTimeout(sync,0); }); o.addEventListener("change",function(){ setTimeout(sync,0); }); } });
+  document.addEventListener("click",function(e){ if(e.target.closest('[data-for="rlStat"]')) setTimeout(sync,50); });
+  var set=$("rlSet"); if(set) set.addEventListener("toggle",sync);
+  setTimeout(sync,300); setInterval(function(){ if(document.body.classList.contains("pg-rente")) sync(); },2000);
+})();
+</script></body>
 </html>
