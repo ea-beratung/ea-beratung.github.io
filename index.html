@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 14:15";</script>
+window.TEA_VER="19.12. 14:30";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -2591,6 +2591,36 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 .va-cv span{display:block;font-size:14px;margin-top:2px}
 .va-cv span b{font-family:inherit;font-size:inherit;color:#4F6B5A}
 @media(max-width:760px){.va-sh{grid-template-columns:1fr}.va-oh{display:none}.va-or{grid-template-columns:1fr}.va-in3{grid-template-columns:1fr!important}}
+
+.va-ed{margin:0 0 14px;border:1px dashed var(--line-strong);border-radius:12px;padding:8px 14px;background:var(--bg)}
+.va-ed summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent-deep)}
+.va-ed summary small{font-weight:400;color:var(--ink-soft);margin-left:6px}
+.va-ed[open] .va-off{margin-top:10px}
+.va-cmpw{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:14px;border:1.5px solid var(--line);border-radius:22px;padding:20px 24px;background:#fff}
+.va-cols{display:flex;gap:26px;align-items:flex-end;justify-content:center;height:300px;padding-top:30px}
+.va-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:120px}
+.va-stk{width:100%;display:flex;flex-direction:column;border-radius:14px 14px 4px 4px;overflow:hidden;animation:vaRise 1s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+.va-col.v .va-stk{animation-delay:.35s}
+.va-stk i{display:flex;align-items:center;justify-content:center;min-height:3px}
+.va-stk span{font-size:12px;font-weight:700;color:#fff;text-align:center;padding:0 4px}
+.va-amt{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:600;margin-bottom:6px}
+.va-col.v .va-amt{color:#4F6B5A}
+.va-cl{margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.va-col.v .va-cl{color:var(--accent-deep)}
+@keyframes vaRise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.va-big b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,4vw,50px);line-height:1.05;color:#4F6B5A}
+.va-big span{font-size:14px;color:var(--ink-soft)}
+.va-big.n b{color:var(--accent-deep)}
+.va-cmpt p{font-size:15px;margin:8px 0 10px;line-height:1.5}
+.va-ck{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.va-ck li{display:flex;gap:10px;align-items:center;font-size:14.5px}
+.va-ck i{flex:none;width:22px;height:22px;border-radius:50%;background:#4F6B5A;color:#fff;font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.va-bd{display:inline-flex;gap:10px;align-items:center;border-radius:14px;padding:10px 14px;background:#F1EEE8;color:#6B6358}
+.va-bd b{font-family:"Source Serif 4",Georgia,serif;font-size:30px}
+.va-bd span{font-size:13px;line-height:1.3}
+.va-bd.on{background:#4F6B5A;color:#fff}
+.va-sum .va-bd{border:0}
+@media(max-width:760px){.va-cmpw{grid-template-columns:1fr}.va-cols{height:240px}}
 </style>
 </head>
 <body>
@@ -2872,8 +2902,8 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
     </div>
     <div class="va-det" id="vaDet"></div>
   </div>
-  <div class="va-h">Dein Angebot</div>
-  <div class="va-off no-print" id="vaOff"></div>
+  <div class="va-h">Meine Empfehlung</div>
+  <details class="va-ed no-print" id="vaEd"><summary>✎ Zahlen eintragen <small>nur für dich</small></summary><div class="va-off" id="vaOff"></div></details>
   <div class="va-show" id="vaShow"></div>
   <div class="va-only">
   <div class="va-h">Wenn nichts passiert: Vermögensaufbau</div>
@@ -8115,19 +8145,26 @@ module.exports = QRCode;
       var lastKeys=null;
       function vaAng(){ var E=function(n){ return fmtEUR.format(Math.round(n)); }, on=window.vaOn||{}, B0=window.vaB||{}, ks=["ak","hb","sk","pf"].filter(function(k){ return on[k]; }), keyStr=ks.join(",");
         if(keyStr!==lastKeys){ lastKeys=keyStr;
-          $("vaOff").innerHTML=ks.length?'<div class="va-oh"><span></span><span>Beitrag lt. Angebot</span><span>Abgesichert</span></div>'+ks.map(function(k){ return '<div class="va-or"><b>'+B0[k].t+'</b><label><input data-vq="'+k+'.b" inputmode="decimal" placeholder="–" value="'+QV[k].b+'"><em>€/Monat</em></label><label><span class="va-ou">'+LU[k][0]+'</span><input data-vq="'+k+'.l" inputmode="decimal" placeholder="–" value="'+QV[k].l+'"><em>'+LU[k][1]+'</em></label></div>'; }).join("")+(on.ak?'<div class="va-or va-cmp"><b>Normale BU zum Vergleich</b><label><input data-vq="cmp" inputmode="decimal" placeholder="optional" value="'+QV.cmp+'"><em>€/Monat</em></label><span></span></div>':''):'<p class="va-hint">Oben die Bausteine antippen, die ins Angebot kommen.</p>';
+          $("vaOff").innerHTML=ks.length?'<div class="va-oh"><span></span><span>Beitrag lt. Empfehlung</span><span>Abgesichert</span></div>'+ks.map(function(k){ return '<div class="va-or"><b>'+B0[k].t+'</b><label><input data-vq="'+k+'.b" inputmode="decimal" placeholder="–" value="'+QV[k].b+'"><em>€/Monat</em></label><label><span class="va-ou">'+LU[k][0]+'</span><input data-vq="'+k+'.l" inputmode="decimal" placeholder="–" value="'+QV[k].l+'"><em>'+LU[k][1]+'</em></label></div>'; }).join("")+(on.ak?'<div class="va-or va-cmp"><b>Normale BU zum Vergleich</b><label><input data-vq="cmp" inputmode="decimal" placeholder="optional" value="'+QV.cmp+'"><em>€/Monat</em></label><span></span></div>':''):'<p class="va-hint">Oben die Bausteine antippen, die ins Angebot kommen.</p>';
           [].forEach.call($("vaOff").querySelectorAll("[data-vq]"),function(el){ el.addEventListener("input",function(){ var p=el.dataset.vq.split("."), v=parseDe(el.value); v=v>0?v:""; if(p.length>1) QV[p[0]][p[1]]=v; else QV.cmp=v; calcV(); }); }); }
         if(!ks.length){ $("vaShow").innerHTML=""; return; }
         var tot=ks.reduce(function(t,k){ return t+(+QV[k].b||0); },0), n=ks.length, bonus=n>=3, others=ks.filter(function(k){ return k!=="ak"; });
-        var lv=function(k){ var v=+QV[k].l||0; return v?E(v)+(LU[k][1]==="€/Monat"?' <small>im Monat</small>':''):'<span class="q">–</span>'; }, bt=function(k){ var v=+QV[k].b||0; return v?E(v)+' im Monat':'Beitrag lt. Angebot'; };
+        var lv=function(k){ var v=+QV[k].l||0; return v?E(v)+(LU[k][1]==="€/Monat"?' <small>im Monat</small>':''):'<span class="q">–</span>'; }, bt=function(k){ var v=+QV[k].b||0; return v?E(v)+' im Monat':'Beitrag lt. Empfehlung'; };
         var h='<div class="va-sh">';
         if(on.ak) h+='<div class="va-fc"><div class="tg">Der Fokus</div><div class="nm">Arbeitskraft</div><div class="lv">'+lv("ak")+'</div><div class="lb">'+LU.ak[0]+'</div><div class="bt">für '+bt("ak")+'</div></div>';
         if(others.length) h+='<div class="va-ms">'+others.map(function(k){ return '<div class="va-mc"><div class="tg">'+(on.ak?'Minimum für den Bonus':'Baustein')+'</div><div class="nm">'+B0[k].t+'</div><div class="lv">'+lv(k)+'</div><div class="lb">'+LU[k][0]+'</div><div class="bt">'+bt(k)+'</div></div>'; }).join("")+'</div>';
-        h+='</div><div class="va-sum"><div><small>Dein Beitrag für den Schutz</small><b>'+(tot?E(tot)+' / Monat':'–')+'</b></div><div class="va-sb'+(bonus?' on':'')+'"><b>15 %</b><span>Kundenbonus'+(bonus?' ✓':' ab 3 Absicherungen (noch '+(3-n)+')')+'</span></div>';
-        var cmp=+QV.cmp||0;
-        if(on.ak&&cmp>0&&tot>0){ var d=cmp-tot, extra=others.map(function(k){ return B0[k].t; }).join(" und ");
-          h+='<div class="va-cv"><small>Normale BU</small><b>'+E(cmp)+'</b><span>'+(d>=0?'Du zahlst <b>'+E(d)+' weniger</b> im Monat'+(extra?' und hast '+extra+' zusätzlich abgesichert.':'.'):'Für '+E(-d)+' mehr im Monat hast du '+(extra||'mehr')+' zusätzlich abgesichert.')+'</span></div>'; }
-        h+='</div>'; $("vaShow").innerHTML=h; }
+        h+='</div>';
+        var cmp=+QV.cmp||0, segs=ks.map(function(k){ return [k,+QV[k].b||0]; }).filter(function(x){ return x[1]>0; }), COL={ak:"#6E5229",hb:"#A8844C",sk:"#C2A36D",pf:"#D9C39A"};
+        var badge='<div class="va-bd'+(bonus?' on':'')+'"><b>15 %</b><span>Kundenbonus'+(bonus?' ✓':'<br>ab 3 Absicherungen (noch '+(3-n)+')')+'</span></div>';
+        if(on.ak&&cmp>0&&tot>0){ var mx=Math.max(cmp,tot), d=cmp-tot, extra=others.map(function(k){ return B0[k].t; });
+          var colN='<div class="va-col"><div class="va-amt">'+E(cmp)+'</div><div class="va-stk" style="height:'+(cmp/mx*100)+'%"><i style="flex:1;background:#B9B1A6"><span>nur BU</span></i></div><div class="va-cl">Normale BU</div></div>';
+          var colV='<div class="va-col v"><div class="va-amt">'+E(tot)+'</div><div class="va-stk" style="height:'+(tot/mx*100)+'%">'+segs.slice().reverse().map(function(x){ return '<i style="flex:'+x[1]+';background:'+COL[x[0]]+'">'+(x[1]/mx>0.12?'<span>'+B0[x[0]].t+'</span>':'')+'</i>'; }).join("")+'</div><div class="va-cl">VASP</div></div>';
+          var lst='<ul class="va-ck">'+ks.map(function(k){ return '<li><i>✓</i><span><b>'+B0[k].t+'</b>'+(+QV[k].l?' · '+E(+QV[k].l)+(LU[k][1]==="€/Monat"?' im Monat':''):'')+'</span></li>'; }).join("")+'</ul>';
+          h+='<div class="va-cmpw"><div class="va-cols">'+colN+colV+'</div><div class="va-cmpt">'+(d>=0?'<div class="va-big"><b>'+E(d)+' weniger</b><span>im Monat · '+E(d*12)+' im Jahr</span></div><p>Und dafür hast du nicht nur die BU, sondern '+(extra.length?extra.join(" und ")+' gleich mit abgesichert.':'den gleichen Schutz.')+'</p>':'<div class="va-big n"><b>'+E(-d)+' mehr</b><span>im Monat</span></div><p>Dafür hast du zusätzlich '+(extra.join(" und ")||'mehr')+' abgesichert.</p>')+lst+badge+'</div></div>';
+        } else {
+          h+='<div class="va-sum"><div><small>Dein Beitrag für den Schutz</small><b>'+(tot?E(tot)+' / Monat':'–')+'</b></div>'+badge+'</div>'+(on.ak&&!cmp?'<p class="va-hint">Tipp: Unter ✎ „Normale BU zum Vergleich“ eintragen, dann siehst du den Unterschied als Grafik.</p>':'');
+        }
+        $("vaShow").innerHTML=h; }
       function calcV(){ var E=function(n){ return fmtEUR.format(Math.round(n)); }, num=function(id){ return Math.max(0,parseDe($(id).value)||0); };
         vaAng(); var vOn=window.vaOn||{}, age=num("vaAge"), end=Math.max(age+1,num("vaEnd")||67), sp=num("vaSp"), rk=["ak","hb","sk","pf"].reduce(function(t,k){ return t+(vOn[k]?(+QV[k].b||0):0); },0), bu=vOn.ak?(+QV.ak.l||0):0, cost=0, yrs=end-age, tot=sp+rk;
         $("vaSpRes").style.display=sp>0?"":"none"; $("vaSpHint").style.display=sp>0?"none":""; if(!(sp>0)) return;
