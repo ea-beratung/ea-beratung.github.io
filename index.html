@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 13:45";</script>
+window.TEA_VER="19.12. 14:05";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -2535,7 +2535,7 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 
 #vaCard:not(.va-sp) .va-only{display:none!important}
 #vaCard.va-sp .va-noly,#vaCard.va-sp .va-plain{display:none!important}
-#vaCard .va-core.on{border-color:#4F6B5A;background:#EEF3EF}
+#vaCard .va-core:not(.on){background:#fff;border:2px dashed var(--line-strong);color:var(--ink)}#vaCard .va-core:not(.on) small{color:var(--ink-soft)}#vaCard .va-core:not(.on) .va-ic{background:#F7F0E2;color:var(--accent-deep)}
 .va-pl{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:stretch;margin:6px 0 14px}
 .va-plb{border-radius:18px;background:#F1EEE8;color:#6B6358;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .va-plb b{font-family:"Source Serif 4",Georgia,serif;font-size:46px;line-height:1}
@@ -2551,6 +2551,46 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 .va-plc .g{background:#EEF3EF}.va-plc .g b{color:#4F6B5A}.va-plc span{display:block;font-size:12px;color:#4F6B5A}
 .va-plq{font-size:14px!important;color:var(--ink-soft);margin:6px 0 0!important}
 @media(max-width:700px){.va-pl{grid-template-columns:1fr}.va-plc{grid-template-columns:1fr}}
+
+.va-in3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.va-hint{font-size:14px;color:var(--ink-soft);margin:8px 0}
+.va-off{display:grid;gap:8px;margin-bottom:14px}
+.va-oh,.va-or{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center}
+.va-oh span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.va-or>b{font-family:"Source Serif 4",Georgia,serif;font-size:18px}
+.va-or label{position:relative;display:flex;align-items:center;gap:8px}
+.va-or input{font:inherit;font-size:16px;font-weight:700;border:1.5px solid var(--line-strong);border-radius:10px;padding:8px 64px 8px 10px;width:100%;min-width:0}
+.va-or em{position:absolute;right:10px;font-style:normal;font-size:11px;color:var(--ink-soft)}
+.va-ou{font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.va-cmp>b{font-size:15px;color:var(--ink-soft)}
+.va-sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:14px;align-items:stretch}
+.va-fc{background:linear-gradient(160deg,#8E6C38,#6E5229);color:#fff;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+.va-fc .tg,.va-mc .tg{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.va-fc .nm{font-family:"Source Serif 4",Georgia,serif;font-size:26px;margin-top:4px}
+.va-fc .lv{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(36px,4.4vw,54px);line-height:1.05;margin-top:10px}
+.va-fc .lv small{font-size:16px;opacity:.85}
+.va-fc .lb{font-size:13px;opacity:.85}
+.va-fc .bt{margin-top:14px;font-size:15px;font-weight:700;background:rgba(255,255,255,.15);border-radius:999px;padding:6px 14px;align-self:flex-start}
+.va-ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.va-mc{border:1.5px dashed var(--line-strong);border-radius:18px;padding:14px 16px;background:#FBF8F2;display:flex;flex-direction:column}
+.va-mc .tg{color:var(--accent-deep)}
+.va-mc .nm{font-family:"Source Serif 4",Georgia,serif;font-size:19px;margin-top:2px}
+.va-mc .lv{font-family:"Source Serif 4",Georgia,serif;font-size:24px;margin-top:6px}
+.va-mc .lv small{font-size:12px;color:var(--ink-soft)}
+.va-mc .lb{font-size:12px;color:var(--ink-soft)}
+.va-mc .bt{margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:var(--accent-deep)}
+.va-show .q{opacity:.4}
+.va-sum{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:12px}
+.va-sum>div{border-radius:16px;padding:12px 16px;background:#fff;border:1.5px solid var(--line)}
+.va-sum small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.va-sum b{font-family:"Source Serif 4",Georgia,serif;font-size:26px}
+.va-sb{display:flex;gap:10px;align-items:center;background:#F1EEE8!important;color:#6B6358}
+.va-sb span{font-size:13px}
+.va-sb.on{background:#4F6B5A!important;color:#fff;border-color:#4F6B5A!important}
+.va-cv{flex:1;min-width:260px;background:#EEF3EF!important;border-color:#C9D6CC!important}
+.va-cv span{display:block;font-size:14px;margin-top:2px}
+.va-cv span b{font-family:inherit;font-size:inherit;color:#4F6B5A}
+@media(max-width:760px){.va-sh{grid-template-columns:1fr}.va-oh{display:none}.va-or{grid-template-columns:1fr}.va-in3{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -2832,15 +2872,22 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
     </div>
     <div class="va-det" id="vaDet"></div>
   </div>
-  <div class="va-h">Dein Beispiel</div>
-  <div class="va-plain" id="vaPlain"></div><div class="va-in no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label class="va-only">Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label class="va-only">Vermögensaufbau<input id="vaSp" inputmode="decimal" value="100"><em>€/Monat</em></label><label>Absicherung lt. Angebot<input id="vaRk" inputmode="decimal" value="60"><em>€/Monat</em></label><label>BU-Rente lt. Angebot<input id="vaBu" inputmode="decimal" value="1500"><em>€/Monat</em></label><label class="va-noly">Normale BU zum Vergleich<input id="vaCmp" inputmode="decimal" placeholder="lt. Angebot"><em>€/Monat</em></label></div>
-  <div class="kz-rate va-rate va-only"><span>Mögliche Rendite (angenommen):</span><button type="button" data-r="3">3 %</button><button type="button" data-r="5" class="on">5 %</button><button type="button" data-r="7">7 %</button></div>
-  <div class="va-only"><div class="va-mix" id="vaMix"></div>
+  <div class="va-h">Dein Angebot</div>
+  <div class="va-off no-print" id="vaOff"></div>
+  <div class="va-show" id="vaShow"></div>
+  <div class="va-only">
+  <div class="va-h">Wenn nichts passiert: Vermögensaufbau</div>
+  <div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div>
+  <p class="va-hint" id="vaSpHint">Trag ein, wie viel in den Vermögensaufbau fließen soll. Dann siehst du, was daraus werden kann.</p>
+  <div class="va-spres" id="vaSpRes">
+  <div class="kz-rate va-rate"><span>Mögliche Rendite (angenommen):</span><button type="button" data-r="3">3 %</button><button type="button" data-r="5" class="on">5 %</button><button type="button" data-r="7">7 %</button></div>
+  <div class="va-mix" id="vaMix"></div>
   <div class="va-chart" id="vaChart"></div>
-  <div class="va-h">Wenn nichts passiert: Dein Geld ist nicht weg</div>
+  <div class="va-h">Dein Geld ist nicht weg</div>
   <div class="va-kombi" id="vaKombi"></div>
   <div class="va-h">Ab 62: der Steuervorteil</div>
-  <div class="va-tax" id="vaTax"></div></div>
+  <div class="va-tax" id="vaTax"></div>
+  </div></div>
   <div class="va-combo"><span>Einzeln stark – in Kombination unschlagbar. Die ideale Ergänzung zu</span><button type="button" onclick="go('rente')">Altersvorsorge-Depot</button><button type="button" onclick="go('rente')">Basisrente</button><button type="button" onclick="go('rente')">bAV</button></div>
   <div class="ak-note" id="vaNote"><b>Sprechzettel</b>„Was ist dir wichtig, wenn etwas passiert?“ Mandanten selbst antippen lassen. Ab drei Bausteinen: „Siehst du das? Jetzt gibt es 15 % Kundenbonus obendrauf.“ Schieberegler und Auszahlungsplan am Beispiel zeigen.</div>
   <p class="fi-note" style="margin-top:10px">Vereinfachter Überblick über den Vermögensaufbau &amp; Sicherheitsplan der Generali. Kundenbonus aus der Überschussbeteiligung, nicht dauerhaft garantiert. Maßgeblich sind Produktunterlagen, Versicherungsschein und Bedingungen.</p>
@@ -8063,8 +8110,27 @@ module.exports = QRCode;
       // ---- Beispielrechnung
       var vRate=5, vSt=25;
       function fvm(m,yrs,r){ var i=r/12, n=Math.max(0,Math.round(yrs*12)); return i? m*(Math.pow(1+i,n)-1)/i : m*n; }
+      var QV={ak:{b:"",l:""},hb:{b:"",l:""},sk:{b:"",l:""},pf:{b:"",l:""},cmp:""};
+      var LU={ak:["BU-Rente","€/Monat"],hb:["Todesfallsumme","€"],sk:["Summe bei Diagnose","€"],pf:["Pflegerente","€/Monat"]};
+      var lastKeys=null;
+      function vaAng(){ var E=function(n){ return fmtEUR.format(Math.round(n)); }, on=window.vaOn||{}, B0=window.vaB||{}, ks=["ak","hb","sk","pf"].filter(function(k){ return on[k]; }), keyStr=ks.join(",");
+        if(keyStr!==lastKeys){ lastKeys=keyStr;
+          $("vaOff").innerHTML=ks.length?'<div class="va-oh"><span></span><span>Beitrag lt. Angebot</span><span>Abgesichert</span></div>'+ks.map(function(k){ return '<div class="va-or"><b>'+B0[k].t+'</b><label><input data-vq="'+k+'.b" inputmode="decimal" placeholder="–" value="'+QV[k].b+'"><em>€/Monat</em></label><label><span class="va-ou">'+LU[k][0]+'</span><input data-vq="'+k+'.l" inputmode="decimal" placeholder="–" value="'+QV[k].l+'"><em>'+LU[k][1]+'</em></label></div>'; }).join("")+(on.ak?'<div class="va-or va-cmp"><b>Normale BU zum Vergleich</b><label><input data-vq="cmp" inputmode="decimal" placeholder="optional" value="'+QV.cmp+'"><em>€/Monat</em></label><span></span></div>':''):'<p class="va-hint">Oben die Bausteine antippen, die ins Angebot kommen.</p>';
+          [].forEach.call($("vaOff").querySelectorAll("[data-vq]"),function(el){ el.addEventListener("input",function(){ var p=el.dataset.vq.split("."), v=parseDe(el.value); v=v>0?v:""; if(p.length>1) QV[p[0]][p[1]]=v; else QV.cmp=v; calcV(); }); }); }
+        if(!ks.length){ $("vaShow").innerHTML=""; return; }
+        var tot=ks.reduce(function(t,k){ return t+(+QV[k].b||0); },0), n=ks.length, bonus=n>=3, others=ks.filter(function(k){ return k!=="ak"; });
+        var lv=function(k){ var v=+QV[k].l||0; return v?E(v)+(LU[k][1]==="€/Monat"?' <small>im Monat</small>':''):'<span class="q">–</span>'; }, bt=function(k){ var v=+QV[k].b||0; return v?E(v)+' im Monat':'Beitrag lt. Angebot'; };
+        var h='<div class="va-sh">';
+        if(on.ak) h+='<div class="va-fc"><div class="tg">Der Fokus</div><div class="nm">Arbeitskraft</div><div class="lv">'+lv("ak")+'</div><div class="lb">'+LU.ak[0]+'</div><div class="bt">für '+bt("ak")+'</div></div>';
+        if(others.length) h+='<div class="va-ms">'+others.map(function(k){ return '<div class="va-mc"><div class="tg">'+(on.ak?'Minimum für den Bonus':'Baustein')+'</div><div class="nm">'+B0[k].t+'</div><div class="lv">'+lv(k)+'</div><div class="lb">'+LU[k][0]+'</div><div class="bt">'+bt(k)+'</div></div>'; }).join("")+'</div>';
+        h+='</div><div class="va-sum"><div><small>Dein Beitrag für den Schutz</small><b>'+(tot?E(tot)+' / Monat':'–')+'</b></div><div class="va-sb'+(bonus?' on':'')+'"><b>15 %</b><span>Kundenbonus'+(bonus?' ✓':' ab 3 Absicherungen (noch '+(3-n)+')')+'</span></div>';
+        var cmp=+QV.cmp||0;
+        if(on.ak&&cmp>0&&tot>0){ var d=cmp-tot, extra=others.map(function(k){ return B0[k].t; }).join(" und ");
+          h+='<div class="va-cv"><small>Normale BU</small><b>'+E(cmp)+'</b><span>'+(d>=0?'Du zahlst <b>'+E(d)+' weniger</b> im Monat'+(extra?' und hast '+extra+' zusätzlich abgesichert.':'.'):'Für '+E(-d)+' mehr im Monat hast du '+(extra||'mehr')+' zusätzlich abgesichert.')+'</span></div>'; }
+        h+='</div>'; $("vaShow").innerHTML=h; }
       function calcV(){ var E=function(n){ return fmtEUR.format(Math.round(n)); }, num=function(id){ return Math.max(0,parseDe($(id).value)||0); };
-        var age=num("vaAge"), end=Math.max(age+1,num("vaEnd")||67), sp=num("vaSp"), rk=num("vaRk"), bu=num("vaBu"), cost=0, yrs=end-age, tot=sp+rk;
+        vaAng(); var vOn=window.vaOn||{}, age=num("vaAge"), end=Math.max(age+1,num("vaEnd")||67), sp=num("vaSp"), rk=["ak","hb","sk","pf"].reduce(function(t,k){ return t+(vOn[k]?(+QV[k].b||0):0); },0), bu=vOn.ak?(+QV.ak.l||0):0, cost=0, yrs=end-age, tot=sp+rk;
+        $("vaSpRes").style.display=sp>0?"":"none"; $("vaSpHint").style.display=sp>0?"none":""; if(!(sp>0)) return;
         var gross=fvm(sp,yrs,vRate/100), net=cost>0?fvm(sp,yrs,Math.max(0,vRate-cost)/100):null, ein=sp*12*yrs, val=net!==null?net:gross;
         $("vaMix").innerHTML='<div class="bar">'+(rk>0?'<div class="rk" style="flex:'+rk+'"><span>Absicherung</span><b>'+E(rk)+'</b></div>':'')+'<div class="sp" style="flex:'+Math.max(1,sp)+'"><span>Vermögensaufbau</span><b>'+E(sp)+'</b></div></div><p>Dein Beitrag: <b>'+E(tot)+' im Monat</b> – davon '+E(rk)+' für die Absicherung und '+E(sp)+' für deinen Vermögensaufbau.'+(cost>0?' Kosten lt. Produktinformationsblatt: '+fmtNum.format(cost)+' % p. a.':'')+'</p>';
         // chart
@@ -8091,14 +8157,9 @@ module.exports = QRCode;
           '<div class="st no-print">Persönlicher Steuersatz im Ruhestand <input id="vaSt" inputmode="decimal" value="'+vSt+'"> % · Erträge im Beispiel: '+E(ertrag)+'</div></div>'+
           '<ul><li>Kapitalauszahlung ab 62 und nach mindestens 12 Jahren Laufzeit: nur <b>50 % der Erträge</b> werden versteuert – mit deinem persönlichen Steuersatz</li><li>Oder lebenslange Auszahlung: nur der Ertragsanteil wird versteuert (z. B. 17 % bei Beginn mit 67)</li><li>Neu: Auszahlungsplan als zusätzliche Option</li><li>Während der Ansparphase: Fondswechsel ohne Steuern</li></ul>';
         var st=$("vaSt"); if(st) st.addEventListener("change",function(){ vSt=Math.max(0,Math.min(45,parseDe(st.value)||0)); calcV(); });
-        // ohne Vermögensaufbau
-        var nOn=["ak","hb","sk","pf"].filter(function(k){ return window.vaOn&&window.vaOn[k]; }).length, cmp=num("vaCmp"), dif=cmp>0&&rk>0?cmp-rk:0;
-        $("vaPlain").innerHTML='<div class="va-pl"><div class="va-plb'+(nOn>=3?' on':'')+'"><b>15 %</b><span>Kundenbonus ab drei Absicherungen'+(nOn>=3?' – erreicht ✓':' – noch '+(3-nOn)+' fehlen')+'</span></div><div class="va-plt"><h4>Schutz zum kleinen Preis</h4><p>Arbeitskraft, Hinterbliebene und Pflege, jeweils im sinnvollen Minimum. Durch den Kundenbonus ist deine BU in der VASP oft günstiger als eine normale BU.</p>'+
-          (dif>0?'<div class="va-plc"><div><small>Normale BU</small><b>'+E(cmp)+'</b></div><div><small>VASP lt. Angebot</small><b>'+E(rk)+'</b></div><div class="g"><small>Du sparst</small><b>'+E(dif)+' / Monat</b><span>'+E(dif*12)+' im Jahr</span></div></div>':'<p class="gs-fine" style="text-align:left;margin:6px 0 0">Tipp: Unten „Normale BU zum Vergleich“ eintragen, dann zeigt das Tool den Unterschied.</p>')+
-          '<p class="va-plq">Und wenn du fragst: „Was ist, wenn ich nie berufsunfähig werde, ist das Geld dann weg?“ Dann wählst du den <b>Vermögensaufbau</b> dazu.</p></div></div>';
       }
       window.vaCalc=calcV;
-      ["vaAge","vaEnd","vaSp","vaRk","vaBu","vaCmp"].forEach(function(id){ $(id).addEventListener("input",calcV); });
+      ["vaAge","vaEnd","vaSp"].forEach(function(id){ $(id).addEventListener("input",calcV); });
       [].forEach.call(document.querySelectorAll("#vaCard .va-rate button"),function(b){ b.addEventListener("click",function(){ vRate=+b.dataset.r; [].forEach.call(document.querySelectorAll("#vaCard .va-rate button"),function(x){ x.classList.toggle("on",x===b); }); calcV(); }); });
       calcV();
 
