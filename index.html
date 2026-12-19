@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 13:10";</script>
+window.TEA_VER="19.12. 11:15";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -7399,8 +7399,7 @@ module.exports = QRCode;
 
       function first(){ return (((($("forName")&&$("forName").value)||"").trim()).split(" ")[0])||""; }
       function berN(){ return (C.ber||"").trim(); }
-      function msgFor(nm){ var b=berN(), w=(D.why||"").trim(); if(w.length>140) w="";
-        return "Hey"+(nm?" "+nm:"")+", ich war gerade bei "+(b?"meinem Vermögensberater "+b:"meinem Vermögensberater")+" – hat mir richtig was gebracht."+(w?" "+w.replace(/\s*$/,"").replace(/([^.!?])$/,"$1.")+"":"")+" Ich hab dich erwähnt, "+(b?b.split(" ")[0]:"er")+" meldet sich kurz bei dir. Hör es dir einfach mal an 🙂"; }
+      function msgFor(nm){ return "Hey"+(nm?" "+nm:"")+", kurze Nachricht von mir: Ich hatte heute ein Gespräch mit meinem Vermögensberater über meine Finanzen, und das hat mir echt die Augen geöffnet. Ich weiß jetzt genau, wo ich stehe und was ich verbessern kann. Du bist mir dabei sofort in den Kopf gekommen. Ich glaube, das macht für dich auch total Sinn. Soll er sich mal bei dir melden?"; }
       function telN(t){ var d=String(t||"").replace(/[^\d+]/g,""); if(!d) return ""; if(d.indexOf("+")===0) d=d.slice(1); else if(d.indexOf("00")===0) d=d.slice(2); else if(d.indexOf("0")===0) d="49"+d.slice(1); return d; }
       function waLink(nm,tel){ return "https://wa.me/"+telN(tel)+"?text="+encodeURIComponent(msgFor(nm)); }
       function quote(){ var w=(D.why||"").trim(); return w?'<div class="em-quote">Du hast gesagt: <b>„'+esc(w)+'“</b></div>':''; }
