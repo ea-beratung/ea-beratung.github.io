@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 16:50";</script>
+window.TEA_VER="19.12. 16:55";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -5726,7 +5726,7 @@ setTopic(topic);
          var fld=function(k,val,ph){ return '<label class="zp-in"><input data-zz="'+k+'" inputmode="decimal" value="'+(v[k]>0?fmtNum.format(v[k]):'')+'" placeholder="'+ph+'"><em>€</em></label>'; };
          return '<div class="gs-c bs2 zz zp"><div class="zp-h"><div class="gs-eb">Schicht 1 · Basisrente + Depot</div><div class="zp-t">Rente <span>2:1</span></div><p>Zwei Fliegen mit einer Klappe: lebenslange Rente – plus Kapital, das der Staat dir aufbaut.</p></div>'+
            '<div class="zp-g"><div class="zp-c" data-st="1">'+pot("Basisrente","a")+'<div class="zp-r"><span>mtl. Rente</span><b>'+E(rL)+'</b>'+fld("bsR",rL,"eintragen")+'</div>'+
-             '<div class="zp-sm" data-st="2"><div><span>Gesamtinvestition</span><b>'+E(x.inv)+'</b></div><div><span>Steuerrückerstattung gesamt</span><b class="g">'+E(x.refTot)+'</b></div></div></div>'+
+             '<div class="zp-sm" data-st="2"><div><span>Investition im Jahr</span><b>'+E(x.bc*12)+'</b></div><div><span>Steuerrückerstattung im Jahr</span><b class="g">'+E(x.refM*12)+'</b></div></div></div>'+
            '<div class="zp-ar" data-st="3"><svg viewBox="0 0 200 90"><path d="M10 70 C 60 10, 140 10, 185 52" fill="none" stroke="#B8955A" stroke-width="9" stroke-linecap="round"/><polygon points="170,30 196,58 162,62" fill="#B8955A"/></svg><div class="zp-rv"><b>'+E(x.refM)+'</b><span>mtl. Reinvestition der Steuerrückerstattung</span>'+(x.refM>0?'':'<div class="zp-need">Für die Steuerrückerstattung fehlt das Einkommen:<br>'+(v.status==="selb"?'<label class="zp-in">zvE / Jahr <input data-zz="zve" inputmode="decimal" placeholder="eintragen"><em>€</em></label>':'<label class="zp-in">Brutto / Monat <input data-zz="brutto" inputmode="decimal" placeholder="eintragen"><em>€</em></label>')+'</div>')+'</div></div>'+
            '<div class="zp-c" data-st="4">'+pot("Depot","b")+'<div class="zp-r"><span>Kapital mit '+v.ret+' <button type="button" class="zp-i" data-spx="1" title="Wie entwickelt sich ein Depot langfristig?">i</button></span><b class="g">'+E(x.fv)+'</b></div></div>'+
            '<div class="zp-box"><div data-st="5"><small>Entnahmeplan</small><span>Kapital aufgeteilt bis zum 84. Lebensjahr</span><b>'+E(x.ent)+' <i>im Monat</i></b><span>Rente vom '+v.ret+'. bis 84. Lebensjahr</span></div><div class="zp-tot" data-st="6"><small>Gesamtergebnis</small><span>Rente mit '+v.ret+'</span><b>'+E(tot)+' <i>im Monat</i></b><span>'+E(rL)+' Basisrente + '+E(x.ent)+' aus dem Depot</span></div></div></div>'+
