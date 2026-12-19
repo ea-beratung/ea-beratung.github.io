@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 01:40";</script>
+window.TEA_VER="19.12. 01:30";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1485,6 +1485,7 @@ body.flow-on .ak-card.full{padding-bottom:80px}
 #tMode [data-m="wb"]{display:none!important}#tMode [data-m="serv"]{grid-column:1/-1!important}
 body.area-ta #tMode,body.area-ta #tselL,body.area-ta #tselP .tselh,body.area-ta #tselP [data-all],body.area-ta #tselP [data-reset],body.tm-wb #tMode{display:none!important}
 #areaSw{display:none!important}
+.ta-coach{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:-6px 0 8px}.ta-coach button{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#fff;background:#25D366;border-radius:999px;padding:8px 16px;box-shadow:0 2px 8px rgba(37,211,102,.3)}.ta-coach span{font-size:12px;color:var(--ink-faint)}
 .area-sw{display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:#EFE5D0;border:1.5px solid #D9C69E;margin-right:6px;flex:0 0 auto}
 .area-sw button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;color:var(--accent-deep);white-space:nowrap}
 .area-sw button.on{background:#8E6C38;color:#fff;box-shadow:0 2px 8px rgba(142,108,56,.35)}
@@ -11717,7 +11718,7 @@ var qrcode = function() {
     $("taTabs").innerHTML=TABS.map(function(x){ return '<button type="button" data-ttab="'+x[0]+'" class="'+(T.tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("");
     var v=T.tab==="nw"?nwView():T.tab==="sk"?skView():T.tab==="kg"?kgView():T.tab==="kr"?krView():T.tab==="ck"?ckView():fpView();
     var tl={fp:"Dein Fahrplan",nw:"Netzwerkanalyse",sk:"Deine Stärken",kg:"Das Kontaktgespräch",kr:"Karriere & Einkommen",ck:"Checkliste für den Start"}[T.tab];
-    sec.innerHTML=(T.tab==="fp"?'':'<div class="ta-head"><small>Teamaufbau</small><h2>'+tl+'</h2></div>')+v;
+    sec.innerHTML='<div class="ta-coach no-print"><button type="button" data-tcoach="1">📤 Stand an meinen Coach</button><span>per WhatsApp · nur Zahlen, keine Namen</span></div>'+(T.tab==="fp"?'':'<div class="ta-head"><small>Teamaufbau</small><h2>'+tl+'</h2></div>')+v;
     [].forEach.call($("taTabs").querySelectorAll("[data-ttab]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); T.tab=b.dataset.ttab; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); }); });
     bind(); }
   function bind(){ var root=document.getElementById("taSec");
@@ -11730,6 +11731,7 @@ var qrcode = function() {
     on("[data-timp]",function(){ impSeed++; render(); var t=root.querySelector(".ta-imp"); if(t) t.scrollIntoView({block:"start"}); });
     on("[data-tmore]",function(b){ var k=b.dataset.tmore, step=k==="pot"?30:k==="top"?10:k==="fs"?7:8, cur=root.querySelectorAll('[data-tr="'+k+'"][data-j="0"]').length; if(!T.rows) T.rows={}; T.rows[k]=cur+step; save(); render(); });
     on("[data-tprint]",function(b){ taPrint(b.dataset.tprint); });
+    on("[data-tcoach]",function(){ var t=coachText(), u="https://wa.me/?text="+encodeURIComponent(t), w=null; try{ w=window.open(u,"_blank"); }catch(e){} if(!w) location.href=u; });
     on("[data-tq]",quickAdd);
     var q=$("taQuick"); if(q) q.addEventListener("keydown",function(e){ e.stopPropagation(); if(e.key==="Enter") quickAdd(); });
     [].forEach.call(root.querySelectorAll("[data-ttodo]"),function(c){ c.addEventListener("change",function(){ T.todo[c.dataset.ttodo]=c.checked; save(); render(); }); });
@@ -11739,6 +11741,22 @@ var qrcode = function() {
       var upd=function(){ var k=t.dataset.tr, i=+t.dataset.i, j=+t.dataset.j; while(T[k].length<=i) T[k].push([]); var r=T[k][i]||[]; r[j]=t.type==="checkbox"?t.checked:t.value; T[k][i]=r; save(); };
       t.addEventListener(t.type==="checkbox"||t.tagName==="SELECT"?"change":"input",function(){ upd(); if(t.tagName==="SELECT"){ t.className="p"+POT.indexOf(t.value); } if(t.dataset.tr==="pot"&&+t.dataset.j===0) refreshAmp(); if(t.dataset.tr==="tel") {} });
       if(t.dataset.tr==="tel") t.addEventListener("change",render); }); }
+  function coachText(){ var n=potCount(), a=amp(n), em={r:"🔴",y:"🟡",g:"🟢"}[a], has=function(r){ return r&&(r[0]||"").trim(); };
+    var ter=T.pot.filter(function(r){ return has(r)&&r[7]; }).length, hot=POT.map(function(p){ return T.pot.filter(function(r){ return has(r)&&r[6]===p; }).length; });
+    var fs=T.fs.filter(has).length, fsd=T.fs.filter(function(r){ return has(r)&&r[4]; }).length, top=T.top.filter(has).length;
+    var all=0, dn=0, next=null; STEPS.forEach(function(st,i){ var d=0; st[4].forEach(function(t,k){ all++; if(T.todo[i+"-"+k]){ dn++; d++; } }); if(next===null&&st[4].length&&d<st[4].length) next=(i+1)+" · "+st[0]; });
+    var tel=[0,0,0]; T.tel.forEach(function(r){ if(!r) return; tel[0]+=+r[1]||0; tel[1]+=+r[2]||0; tel[2]+=+r[3]||0; });
+    var ck={A:[0,0],B:[0,0]}; ["A","B"].forEach(function(L){ CK[L].forEach(function(g,gi){ g[1].forEach(function(t,ti){ ck[L][1]++; if(T.ck[L+gi+"-"+ti]) ck[L][0]++; }); }); });
+    var nm=""; try{ nm=((JSON.parse(localStorage.getItem("tea-wbx-v1"))||{}).name||"").trim(); }catch(e){}
+    var L=["📊 *Mein Stand – Teamaufbau*"+(nm?" ("+nm+")":"")+" · "+new Date().toLocaleDateString("de-DE"),"",
+      "👥 Kontakte: *"+n+"* "+em+" (Ziel 150)"+(n?"\n    sehr heiß "+hot[0]+" · heiß "+hot[1]+" · warm "+hot[2]+" · lauwarm "+hot[3]+" · kalt "+hot[4]+"\n    Termin vereinbart: "+ter:""),
+      "🤝 Fürsprecher: "+fs+(fs?" · Gespräch geführt: "+fsd:""),
+      "⭐ Top-20 Team: "+top,
+      "🗺 Fahrplan: "+dn+" / "+all+" To-dos"+(next?"\n    als Nächstes: Schritt "+next:" ✅"),
+      "📞 Telefon: "+tel[0]+" gewählt → "+tel[1]+" erreicht → "+tel[2]+" Termine",
+      "✅ Checkliste Start: "+ck.A[0]+" / "+ck.A[1]+" · Hauptberuf: "+ck.B[0]+" / "+ck.B[1],
+      "💬 Motto: "+((T.st.s3||"").trim()?"„"+T.st.s3.trim()+"“":"noch offen")];
+    return L.join("\n"); }
   function refreshAmp(){ var a=document.querySelector("#taSec .ta-amp"); if(!a) return; var tmp=document.createElement("div"); tmp.innerHTML=ampHTML(); a.replaceWith(tmp.firstChild); var b=document.querySelector("#taSec [data-tdone]"); if(b) b.addEventListener("click",function(e){ e.stopPropagation(); showImp=true; render(); var t=document.querySelector("#taSec .ta-imp"); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); }); }
   function quickAdd(){ var q=$("taQuick"); if(!q) return; var v=q.value.trim(); if(!v) return; var i=T.pot.findIndex(function(r){ return !r||!(r[0]||"").trim(); }); if(i<0){ T.pot.push([v]); } else { T.pot[i]=T.pot[i]||[]; T.pot[i][0]=v; } save(); q.value=""; refreshAmp(); var m=document.querySelector("#taSec .ta-quick"); if(m){ var f=m.querySelector(".ta-qok"); if(!f){ f=document.createElement("span"); f.className="ta-qok"; m.appendChild(f); } f.textContent="✓ "+v+" hinzugefügt"; } q.focus(); }
   function taPrint(k){ var d=new Date().toLocaleDateString("de-DE"), title, body="";
