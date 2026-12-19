@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 14:45";</script>
+window.TEA_VER="19.12. 15:00";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -2624,6 +2624,45 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 
 #akQcSlot .ak-set{position:static!important;margin:0!important;justify-content:flex-start}#akQcSlot .ak-set label{font-size:14px;color:var(--ink)}
 #akCardVis .ak-in{margin-bottom:6px}
+
+/* Spielregeln kompakt */
+@media (min-width:801px){
+#rgModal{padding:12px 16px}
+.rg-box{padding:16px 22px 14px}
+.rg-box>.eyebrow{display:none}
+.rg-box .rg-h,.rg-card .rg-h{font-size:22px;margin:0 0 8px}
+.rg-ctl{margin:0 0 8px;gap:6px}
+.rg-ctl button{padding:5px 12px;font-size:12.5px}
+.rg-nav{padding:5px 8px;margin:0 0 8px;gap:10px;border-radius:12px}
+.rg-nav button{width:34px;height:34px;font-size:19px}
+.rg-cap{font-size:16px}
+.rg-cap small{font-size:10px}
+.rg-grid{gap:7px 16px;grid-template-columns:1.2fr 1fr 1.2fr}.rg-box{max-width:1340px}.rg-mid.l3 .blk{width:88%}.rg-mid.l2 .blk{width:94%}
+.rg-hd{font-size:10.5px}
+.rg-ein,.rg-aus{padding:7px 11px;gap:2px;border-radius:12px}
+.rg-ein b,.rg-aus b{font-size:15px}
+.rg-pc{gap:3px;margin-top:2px}
+.rg-pc li{font-size:12px;line-height:1.32;padding:3px 8px 3px 24px;border-radius:7px}
+.rg-pc li::before{left:6px;top:4px;width:13px;height:13px;font-size:9px}
+.rg-mid .blk{padding:8px 14px}
+.rg-mid strong{font-size:20px}
+.rg-mid em{font-size:12px}
+.rg-mid small{font-size:9.5px}
+.rg-chip{font-size:11px;padding:2px 8px;gap:4px}
+.rg-schutz{gap:4px}
+.rg-schutz.rg-on{margin-top:5px}
+.rg-note{font-size:11.5px;padding:5px 8px;margin-top:4px}
+.rg-box{display:grid;grid-template-columns:1.15fr 1fr;column-gap:12px}
+.rg-box>*{grid-column:1/-1}
+.rg-box>.rl-tax2{grid-column:1;margin-top:8px!important;padding:7px 12px;font-size:12px;gap:8px}
+.rg-box>.rl-tax2 b{font-size:14px}.rg-box>.rl-tax2 .arr{font-size:18px}
+.rg-box>.rl-prin{grid-column:2;margin-top:8px;padding:7px 12px;gap:10px;font-size:12px;line-height:1.35}
+.rg-box>.rl-prin .n{font-size:15px}
+.rg-box>.rg-x{grid-column:auto;position:absolute}
+.rg-ein,.rg-aus{justify-content:flex-start}
+}
+
+.rg-meas *{transition:none!important;animation:none!important}
 </style>
 </head>
 <body>
@@ -8573,7 +8612,9 @@ module.exports = QRCode;
       fillA(); render();
     })();
 
-    function rgOpen(){ var el=$("rgModal").querySelector(".rg-int"); if(el&&el.__set) el.__set(0); $("rgModal").classList.add("on"); } function rgClose(){ $("rgModal").classList.remove("on"); }
+    function rgFit(){ var m=$("rgModal"); if(!m.classList.contains("on")) return; var box=m.querySelector(".rg-box"), it=box.querySelector(".rg-int"); if(!it||!it.__set) return; box.style.zoom=""; if(window.innerWidth<801) return; box.classList.add("rg-meas"); var st=+it.dataset.step||0; it.__set(12); var h=box.scrollHeight; it.__set(st); box.offsetHeight; box.classList.remove("rg-meas"); var z=Math.min(1,(window.innerHeight-26)/h); box.style.zoom=z<0.99?z.toFixed(3):""; }
+    window.addEventListener("resize",function(){ rgFit(); });
+    function rgOpen(){ var el=$("rgModal").querySelector(".rg-int"); if(el&&el.__set) el.__set(0); $("rgModal").classList.add("on"); rgFit(); } function rgClose(){ $("rgModal").classList.remove("on"); }
     [].forEach.call(document.querySelectorAll(".rg-open"),function(b){ b.addEventListener("click",rgOpen); });
     $("rgClose").addEventListener("click",rgClose);
     document.addEventListener("keydown",function(e){ var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return; var el=null;
