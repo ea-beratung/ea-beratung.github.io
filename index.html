@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 15:00";</script>
+window.TEA_VER="19.12. 15:35";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -2663,6 +2663,53 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 }
 
 .rg-meas *{transition:none!important;animation:none!important}
+
+.rg-go{display:block;font-style:normal;font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:700;color:#4F6B5A;margin-top:2px;animation:gsIn .6s .3s both}
+
+.aw{display:grid;gap:12px;max-width:980px;margin:0 auto}
+.aw-r{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;opacity:0;animation:gsIn .6s var(--d) forwards}
+.aw-y b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:28px;line-height:1}
+.aw-y small{font-size:12px;color:var(--ink-soft)}
+.aw-b{display:flex;height:74px;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(135deg,#F6E1DC 0 10px,#FBEFEC 10px 20px);border:2px solid #E9C7BF}
+.aw-f{background:linear-gradient(90deg,#6E5229,#8E6C38);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 18px;transform-origin:left;animation:awGrow 1.1s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.aw-f.last{background:linear-gradient(90deg,#7A3A2E,#8E3B2F)}
+.aw-f b{font-family:"Source Serif 4",Georgia,serif;font-size:34px;line-height:1}
+.aw-f span,.aw-g span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.aw-g{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 18px;color:#8E3B2F;opacity:0;animation:gsIn .5s calc(var(--d) + .9s) forwards}
+.aw-g b{font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1}
+@keyframes awGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.aw-st{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:980px;margin:18px auto 0}
+.aw-st>div{border-radius:18px;background:#1B1915;color:#fff;padding:16px 20px;opacity:0;animation:awPop .7s var(--d) forwards}@keyframes awPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.aw-st b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,4vw,52px);line-height:1;color:#E7C98F}
+.aw-st span{display:block;font-size:16px;margin-top:6px}
+.aw-st small{display:block;font-size:11.5px;opacity:.6;margin-top:6px}
+.aw-claim{max-width:980px;margin:16px auto 0;text-align:center;font-size:clamp(18px,2vw,24px);font-family:"Source Serif 4",Georgia,serif;opacity:0;animation:gsIn .6s var(--d) forwards}
+.aw-claim b{color:#4F6B5A}
+@media(max-width:700px){.aw-r{grid-template-columns:70px 1fr;gap:8px}.aw-y b{font-size:20px}.aw-b{height:58px}.aw-f b{font-size:22px}.aw-g b{font-size:20px}.aw-f,.aw-g{padding:0 10px}.aw-st{grid-template-columns:1fr}}
+
+.zz [data-st]{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.zz [data-st].vis{opacity:1;transform:none}
+.zz .zz-s[data-st]{transform:scaleY(.2);transform-origin:bottom}
+.zz .zz-s[data-st].vis{transform:none}
+.zz-g{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.2fr);gap:28px;align-items:center;max-width:1080px;margin:10px auto 0}
+.zz-cols{display:flex;gap:30px;align-items:flex-end;justify-content:center;height:360px}
+.zz-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:150px}
+.zz-stk{width:100%;display:flex;flex-direction:column;border-radius:16px 16px 6px 6px;overflow:hidden;background:#F4EEE3}
+.zz-s{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;min-height:46px;overflow:hidden;text-align:center}
+.zz-s span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.zz-s b{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.1}
+.zz-amt{font-family:"Source Serif 4",Georgia,serif;font-size:28px;font-weight:600;margin-bottom:6px}
+.zz-amt.g{color:#2F5D45;font-size:34px}
+.zz-cl{margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
+.zz-big small{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.zz-big b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(48px,6vw,80px);line-height:1;color:#2F5D45;margin:4px 0}
+.zz-big span{font-size:15px;color:var(--ink-soft)}
+.zz-ls{display:grid;gap:6px;margin:14px 0}
+.zz-ls>div{display:flex;align-items:center;gap:10px;font-size:16px}
+.zz-ls i{width:14px;height:14px;border-radius:4px;flex:none}
+.zz-ls b{margin-left:auto;font-family:"Source Serif 4",Georgia,serif;font-size:20px}
+.zz-pc{margin-top:10px}
+@media(max-width:760px){.zz-g{grid-template-columns:1fr}.zz-cols{height:260px}.zz-col{width:110px}}
 </style>
 </head>
 <body>
@@ -5211,6 +5258,10 @@ setTopic(topic);
       var bc=v.pBav, svR=!ang?0:(v.brutto<=5812.5?0.2115:(v.brutto<=8450?0.106:0)), svB=Math.min(bc,338), ag=svR>0?0.15*svB:0;
       var bTax=ang&&bc>0?(taxAll(zve)-taxAll(Math.max(0,zve-Math.min(12*bc,8112))))/12:0, bSv=svB*svR;
       var bav={ag:ag,tax:bTax,sv:bSv,net:Math.max(0,bc-bTax-bSv)};
+      var bcx=v.pBav>0?v.pBav:100, svBx=Math.min(bcx,338), agx=svR>0?0.15*svBx:0, bTx=ang?(taxAll(zve)-taxAll(Math.max(0,zve-Math.min(12*bcx,8112))))/12:0, bSx=svBx*svR;
+      var bavx={bc:bcx,ex:!(v.pBav>0),ag:agx,tax:bTx,sv:bSx,net:Math.max(0,bcx-bTx-bSx)};
+      var pbx=v.pBasis>0?v.pBasis:200, dedx=Math.min(pbx*12,room), refx=Math.max(0,taxAll(zve)-taxAll(Math.max(0,zve-dedx)))/12;
+      var basx={bc:pbx,ex:!(v.pBasis>0),ref:Math.min(pbx,refx),eig:Math.max(0,pbx-refx)};
       var yE=v.pAvd*12, kids=Math.max(0,Math.round(v.kids||0)), zG = yE>=120 ? 0.5*Math.min(yE,360)+0.25*Math.max(0,Math.min(yE,1800)-360) : 0, zK = yE>=120 ? Math.min(yE,300*kids) : 0, zB = (yE>=120 && v.age<25) ? 200 : 0;
       var avd={eig:yE,zG:zG,zK:zK,zB:zB,z:zG+zK,quote:yE>0?(zG+zK)/yE:0,rows:[]};
       (function(){ var m=Math.pow(1+a.z,1/12)-1, val=0, own=0, zul=0; avd.rows.push({y:0,own:0,zul:0,val:0});
@@ -5227,7 +5278,7 @@ setTopic(topic);
       var rateAt=function(ii){ var d2=v.conv?Math.pow(1+ii,n):1, hs=ges0*realF(ii)+(v.basis+v.bav+v.riester+v.privat)/d2, gp=Math.max(0,wish-hs); return needRate(gp*capPerEuro()*Math.pow(1+ii,n),n,a.z); };
       var gapAt=function(ii){ var d2=v.conv?Math.pow(1+ii,n):1; return Math.max(0,wish-(ges0*realF(ii)+(v.basis+v.bav+v.riester+v.privat)/d2)); };
       var infx={g1:gapAt(a.i+0.01),r0:rateAt(0), r1:rateAt(a.i+0.01), wishNom:wish*Math.pow(1+a.i,n)};
-      st={avd:avd,ges0:ges0,gapNom:Math.max(0,wish-haveSum)*Math.pow(1+a.i,n),ang:ang,dfA:dfA,modB:modB,leibPlan:leibPlan,vermPlan:vermPlan,infx:infx,bav:bav,tax:tax,a:a,n:n,gross:gross,have:have,plan:plan,wish:wish,haveSum:haveSum,planSum:planSum,gap:gap,rest:rest,capToday:capToday,capNom:capNom,rate:rate,rate5:rate5,restRate:restRate};
+      st={avd:avd,ges0:ges0,gapNom:Math.max(0,wish-haveSum)*Math.pow(1+a.i,n),ang:ang,dfA:dfA,modB:modB,leibPlan:leibPlan,vermPlan:vermPlan,infx:infx,bav:bav,bavx:bavx,basx:basx,tax:tax,a:a,n:n,gross:gross,have:have,plan:plan,wish:wish,haveSum:haveSum,planSum:planSum,gap:gap,rest:rest,capToday:capToday,capNom:capNom,rate:rate,rate5:rate5,restRate:restRate};
       draw(); save();
     }
     function draw(){
@@ -5467,6 +5518,7 @@ setTopic(topic);
     function chefOn(){ return !!(v.sel.bav && v.pBav>0 && v.status!=="selb"); }
     var PVS=0; function pvApply(){ var w=document.querySelector("#gsMain .pv3"); if(!w) return; [].forEach.call(w.querySelectorAll("[data-pv]"),function(el){ el.classList.toggle("vis",+el.dataset.pv<=PVS); el.style.display=+el.dataset.pv<=PVS?"":"none"; }); var c=document.getElementById("pvCnt"); if(c){ c.textContent=PVS<3?(PVS+" / 3 · tippen oder › zum Aufdecken"):""; } var sc=document.getElementById("gsMain"); if(sc&&PVS>0) setTimeout(function(){ var t=w.querySelector("[data-pv=\""+PVS+"\"]"); if(t) t.scrollIntoView({behavior:"smooth",block:"nearest"}); },60); }
     var PZS=0; function pzApply(){ var w=document.querySelector("#gsMain .pz-g"); if(!w) return; var r=w.parentNode; [].forEach.call(r.querySelectorAll("[data-pz]"),function(el){ el.classList.toggle("vis",+el.dataset.pz<=PZS); }); }
+    var BAS=0, BVS=0; function zzApply(sel,n,M){ var w=document.querySelector("#gsMain "+sel); if(!w) return; [].forEach.call(w.querySelectorAll("[data-st]"),function(el){ el.classList.toggle("vis",+el.dataset.st<=n); }); var c=w.querySelector(".zz-cnt"); if(c) c.textContent=n+" / "+M; }
     var AIS=0, AIM=10; function aiApply(){ var w=document.querySelector("#gsMain .ai-wrap"); if(!w) return; [].forEach.call(w.querySelectorAll("[data-st]"),function(el){ el.classList.toggle("vis",+el.dataset.st<=AIS); }); var c=document.getElementById("aiCnt"); if(c) c.textContent=AIS+" / "+AIM; var cn=w.querySelector(".ai-cnt"); if(cn) cn.style.visibility=AIS>=AIM?"hidden":"visible"; if(AIS>=AIM) setTimeout(function(){},0); }
     function lsSvg(o){ var W=1000,H=360,L=40,R0=960,T=58,B=300,a=o.a,Rr=o.R,Ee=Math.max(Rr+8,o.E||90), X=function(x){ return L+(x-a)/(Ee-a)*(R0-L); }, mx=Math.max(o.net,o.wish,1)*1.18, Y=function(x){ return B-x/mx*(B-T); }, g=[], id="ls"+(o.id||"");
         g.push('<defs><pattern id="'+id+'h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#F6E5E1"/><rect width="4" height="10" fill="#E8C3BB"/></pattern><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A35E"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs>');
@@ -5507,16 +5559,13 @@ setTopic(topic);
        html:function(){ var P='<svg viewBox="0 0 24 40"><circle cx="12" cy="7" r="6"/><path d="M2 40V22a10 10 0 0 1 20 0v18z"/></svg>', G=function(n,cls){ var h='', f=Math.floor(n), r=n-f; for(var i=0;i<f;i++) h+='<i class="w" style="animation-delay:'+(0.1+i*0.08)+'s">'+P+'</i>'; if(r>0.2) h+='<i class="w part" style="--r:'+r+'">'+P+'</i>'; return h; };
          var C=[["1962","6","Beitragszahler pro Rentner",6,"Damals: Die Rente war entspannt."],["Heute","2","Beitragszahler pro Rentner",2.1,"Die Babyboomer gehen jetzt in Rente."],["2050","1,3","Beitragszahler pro Rentner",1.3,"Wenn du in Rente gehst."]];
          return '<div class="gs-c"><div class="gs-eb">Der Generationenvertrag</div><div class="gs-h">Wer bezahlt eigentlich <span class="gold">deine</span> Rente?</div><div class="dw-g">'+C.map(function(c,i){ return '<div class="dw-c'+(i===2?' bad':'')+' bs-up" style="animation-delay:'+(0.3+i*0.9)+'s"><small>'+c[0]+'</small><div class="ppl">'+G(c[3])+'<span class="eq">trägt</span><i class="rt">'+P+'</i></div><b>'+c[1]+' : 1</b><span>'+c[2]+'</span><em>'+c[4]+'</em></div>'; }).join("")+'</div><div class="dw-claim bs-up" style="animation-delay:3s">Immer weniger tragen immer mehr – <b>das System allein reicht nicht mehr.</b></div><p class="gs-fine">Quellen: Deutsche Rentenversicherung / Bundesinstitut für Bevölkerungsforschung (1962: 6 : 1; heute rund 2 : 1); Vorausberechnung 2050 ca. 1,3 : 1.</p></div>'; }},
-      {k:"armut", show:function(){ return v.dwOn!==false; }, note:"„Früher hat die gesetzliche Rente fast gereicht. Heute nicht mehr.“ Linie langsam zeigen: 1990 gab es von 100 € Durchschnittslohn 55 € Rente – nach 2031 nur noch 46 €. Wichtig, ehrlich bleiben: Die Rente steigt weiter in Euro, aber sie hält mit den Löhnen nicht Schritt. Dann die zwei roten Zahlen. Abschluss: „Du hast es heute noch selbst in der Hand.“ Für Partner: Rentenniveau vor Steuern; Haltelinie 48 % bis 2031, danach 46,4 % bis 2040 (Rentenversicherungsbericht 2026); Armutsgefährdung 65+ 19,7 % (Destatis 2025); Grundsicherung im Alter Ende 2025 rund 764.000 (Höchststand).",
-       html:function(){ var D=[[1990,55],[1995,54],[2000,52.9],[2005,52.6],[2010,51.6],[2014,48.1],[2018,47.6],[2026,48],[2031,48],[2035,46.8],[2040,46.4]], W=1000,H=280,L=60,R=960,T=40,B=230, X=function(y){ return L+(y-1990)/(2040-1990)*(R-L); }, Y=function(p){ return B-(p-44)/(56-44)*(B-T); };
-         var d=D.map(function(q,i){ return (i?'L':'M')+X(q[0])+','+Y(q[1]); }).join(' ');
-         var g='<rect x="'+X(2026)+'" y="'+T+'" width="'+(R-X(2026))+'" height="'+(B-T)+'" fill="#F6E5E1" opacity=".6"/><text x="'+(X(2026)+8)+'" y="'+(T+16)+'" font-size="12" font-weight="700" fill="#8E3B2F">Vorausberechnung</text>'+
-           [46,48,50,52,54].map(function(p){ return '<line x1="'+L+'" x2="'+R+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="#E6DDCD"/><text x="'+(L-10)+'" y="'+(Y(p)+4)+'" text-anchor="end" font-size="12" fill="#6B6358">'+p+' %</text>'; }).join("")+
-           '<path class="dw-line" d="'+d+'" fill="none" stroke="#8E6C38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
-           [[1990,55,'55 €','1990'],[2026,48,'48 €','heute'],[2040,46.4,'46 €','2040']].map(function(q,i){ return '<g class="bs-pop" style="animation-delay:'+(0.4+i*0.8)+'s"><circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="9" fill="'+(i===2?'#8E3B2F':'#8E6C38')+'" stroke="#fff" stroke-width="3"/><text x="'+X(q[0])+'" y="'+(Y(q[1])-18)+'" text-anchor="'+(i===0?'start':(i===2?'end':'middle'))+'" font-size="22" font-weight="800" font-family="Source Serif 4,Georgia,serif" fill="'+(i===2?'#8E3B2F':'#1B1915')+'">'+q[2]+'</text><text x="'+X(q[0])+'" y="'+(B+22)+'" text-anchor="'+(i===0?'start':(i===2?'end':'middle'))+'" font-size="13" font-weight="700" fill="#6E5229">'+q[3]+'</text></g>'; }).join("");
-         return '<div class="gs-c"><div class="gs-eb">Früher &amp; heute</div><div class="gs-h">Früher hat die Rente gereicht.<br><span class="gold">Heute musst du handeln.</span></div><p class="gs-p" style="margin:6px 0 0">Von <b>100 €</b> Durchschnittslohn bleiben als gesetzliche Rente:</p><svg class="dw-ch" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>'+
-           '<div class="dw-st"><div class="bs-pop" style="animation-delay:2.6s"><b>jeder 5.</b><span>ab 65 ist heute armutsgefährdet</span><small>19,7 % · Statistisches Bundesamt 2025</small></div><div class="bs-pop" style="animation-delay:3.1s"><b>764.000</b><span>Menschen brauchen Grundsicherung im Alter – so viele wie nie</span><small>Ende 2025 · Statistisches Bundesamt</small></div></div>'+
-           '<div class="dw-claim bs-up" style="animation-delay:3.7s">Die gute Nachricht: <b>Du hast es heute noch selbst in der Hand.</b></div><p class="gs-fine">Rentenniveau vor Steuern (Standardrente, 45 Jahre Durchschnittsverdienst). Ab 2032 nach Rentenversicherungsbericht 2026 – Modellrechnung nach geltendem Recht.</p></div>'; }},
+      {k:"armut", show:function(){ return v.dwOn!==false; }, note:"„Früher hat die gesetzliche Rente fast gereicht. Heute nicht mehr.“ Balken für Balken wirken lassen: 1990 gab es von 100 € Lohn 55 € Rente – 45 € fehlten. Heute fehlen 52 €, 2040 schon 54 €. Wichtig, ehrlich bleiben: Die Rente steigt weiter in Euro, aber sie hält mit den Löhnen nicht Schritt. Dann die zwei roten Zahlen. Abschluss: „Du hast es heute noch selbst in der Hand.“ Für Partner: Rentenniveau vor Steuern; Haltelinie 48 % bis 2031, danach 46,4 % bis 2040 (Rentenversicherungsbericht 2026); Armutsgefährdung 65+ 19,7 % (Destatis 2025); Grundsicherung im Alter Ende 2025 rund 764.000 (Höchststand).",
+       html:function(){ var R=[["1990","damals",55],["heute","2026",48],["2040","Vorausberechnung",46]];
+         var rows=R.map(function(r,i){ var dl=0.5+i*0.9, gap=100-r[2]; return '<div class="aw-r" style="--d:'+dl+'s"><div class="aw-y"><b>'+r[0]+'</b><small>'+r[1]+'</small></div><div class="aw-b"><div class="aw-f'+(i===2?' last':'')+'" style="width:'+r[2]+'%"><b>'+r[2]+' €</b><span>Rente</span></div><div class="aw-g"><b>'+gap+' €</b><span>fehlen</span></div></div></div>'; }).join("");
+         return '<div class="gs-c"><div class="gs-eb">Früher &amp; heute</div><div class="gs-h">Früher hat die Rente gereicht.<br><span class="gold">Heute nicht mehr.</span></div><p class="gs-p" style="margin:6px 0 10px">Von <b>100 €</b> Lohn bleiben dir als gesetzliche Rente:</p>'+
+           '<div class="aw">'+rows+'</div>'+
+           '<div class="aw-st"><div style="--d:3.4s"><b>Jeder 5.</b><span>ab 65 ist heute armutsgefährdet</span><small>19,7 % · Statistisches Bundesamt 2025</small></div><div style="--d:3.8s"><b>764.000</b><span>Menschen brauchen Grundsicherung im Alter – so viele wie nie</span><small>Ende 2025 · Statistisches Bundesamt</small></div></div>'+
+           '<div class="aw-claim" style="--d:4.3s">Die gute Nachricht: <b>Du hast es heute noch selbst in der Hand.</b></div><p class="gs-fine">Rentenniveau vor Steuern (Standardrente, 45 Jahre Durchschnittsverdienst). 2040 nach Rentenversicherungsbericht 2026 (46,4 %) – Modellrechnung nach geltendem Recht. Die Rente steigt weiter in Euro, hält aber mit den Löhnen nicht Schritt.</p></div>'; }},
       {k:"regeln", show:function(){ return v.rgOn!==false; }, note:"Grundregel erklären: „Was beim Einzahlen gefördert wird, wird beim Auszahlen versteuert – das regelt das Alterseinkünftegesetz.“ Schritt für Schritt durchklicken. Nur so tief, wie der Mandant es wissen will.",
        html:function(){ return '<div class="gs-c gs-rules">'+$("rgCard").innerHTML.replace(/<div class="no-print"[\s\S]*$/,'').replace(/ data-init="1"/g,'').replace(/ rg-hid| rg-d| rg-on| rg-cur| rg-new/g,'').replace(/data-step="\d"/,'data-step="1"')+'</div>'; },
        after:function(el){ if(window.rgInit) window.rgInit(el); }},
@@ -5537,13 +5586,13 @@ setTopic(topic);
          return '<div class="gs-c"><div class="gs-eb">Deine Lücke</div><div class="gs-h">Jeden Monat fehlen dir <span class="lu-red">'+E(g)+'</span>.</div><p class="gs-p">So sieht dein Wunsch-Ruhestand von <b>'+E(s.wish)+'</b> im Monat aus – und das deckt, was schon da ist (<b>'+E(s.haveSum)+'</b>):</p>'+
          '<div class="lu-g">'+tiles+'</div>'+
          '<div class="lu-sum"><div class="bs-pop" style="animation-delay:1.9s"><small>Im Jahr</small><b>'+E(g*12)+'</b></div><div class="bs-pop big" style="animation-delay:2.2s"><small>Von '+v.ret+' bis '+(v.bis||90)+' zusammen</small><b>'+E(g*12*yrs)+'</b><span>die dir fehlen – in heutiger Kaufkraft</span></div>'+(s.n>0?'<div class="bs-pop" style="animation-delay:2.5s"><small>Mit '+v.ret+' in Euro von dann</small><b>'+E(s.gapNom)+'</b><span>im Monat</span></div>':'')+'</div></div>'; }},
-      {k:"inflation", note:"Mit Alltagsbeispielen arbeiten, Zeile für Zeile: „Weißt du noch, was eine Kugel Eis früher gekostet hat?“ – Mandant raten lassen. Dann Heute, dann „mit 67“. „Das ist kein Rechentrick, das ist Inflation – und die hört nicht auf.“ Zum Schluss der Wunsch: „Für dasselbe Leben brauchst du dann so viel.“ Quellen für Partner: Eis vor 10 Jahren ca. 1 €, 2025 im Schnitt 1,81 €; Magnum 2000 1,30 €, heute 2,90 € (IW Köln); Döner seit 2019 im Median +75 %.",
+      {k:"inflation", note:"Mit Alltagsbeispielen arbeiten, Zeile für Zeile: „Weißt du noch, was eine Kugel Eis früher gekostet hat?“ – Mandant raten lassen. Dann Heute, dann „mit 67“. „Das ist kein Rechentrick, das ist Inflation – und die hört nicht auf.“ Zum Schluss der Wunsch: „Für dasselbe Leben brauchst du dann so viel.“ Quellen für Partner: Eis vor 10 Jahren ca. 1 €, 2025 im Schnitt 1,81 €; Pizza Margherita: früher den Mandanten schätzen lassen, heute im Schnitt ca. 11 € (Lieferdienste, 32 cm); Döner seit 2019 im Median +75 %.",
        html:function(){ var s=st, n=Math.max(0,v.ret-v.age), f=Math.pow(1+(v.inf||2)/100,n), w=s.wish, wn=s.infx.wishNom;
          var fm=function(x){ return x<10?x.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+' €':E(x); };
-         var R=[["🍦","Kugel Eis","vor 10 Jahren",1.00,1.81],["🍫","Magnum","im Jahr 2000",1.30,2.90],["🥙","Döner","2019",4.00,7.00]];
+         var R=[["🍦","Kugel Eis","vor 10 Jahren",1.00,1.81],["🍕","Pizza Margherita","früher",null,11.00],["🥙","Döner","2019",4.00,7.00]];
          return '<div class="gs-c"><div class="gs-eb">Inflation</div><div class="gs-h">Und die Inflation frisst mit.</div>'+
            '<div class="if3"><div class="hd"><span></span><b>Früher</b><i></i><b>Heute</b><i></i><b class="m">Mit '+v.ret+'</b></div>'+
-           R.map(function(r,k){ var m=r[4]*f; return '<div class="row bs-up" style="animation-delay:'+(0.3+k*0.5)+'s"><span class="it"><em>'+r[0]+'</em>'+r[1]+'</span><div class="c f"><b>'+fm(r[3])+'</b><small>'+r[2]+'</small></div><i>→</i><div class="c h"><b>'+fm(r[4])+'</b><small>heute</small></div><i>→</i><div class="c m"><b>'+fm(m)+'</b><small>in '+n+' Jahren</small></div></div>'; }).join("")+'</div>'+
+           R.map(function(r,k){ var m=r[4]*f; return '<div class="row bs-up" style="animation-delay:'+(0.3+k*0.5)+'s"><span class="it"><em>'+r[0]+'</em>'+r[1]+'</span><div class="c f"><b>'+(r[3]===null?'?':fm(r[3]))+'</b><small>'+(r[3]===null?'was schätzt du?':r[2])+'</small></div><i>→</i><div class="c h"><b>'+fm(r[4])+'</b><small>heute</small></div><i>→</i><div class="c m"><b>'+fm(m)+'</b><small>in '+n+' Jahren</small></div></div>'; }).join("")+'</div>'+
            '<div class="if-w bs-up" style="animation-delay:1.9s;max-width:760px;margin:16px auto 0"><small>Und für dein Leben im Ruhestand brauchst du statt '+E(w)+' heute</small><b>'+E(wn)+' im Monat</b><span>mit '+v.ret+' – für genau dasselbe Leben</span></div>'+
            '<p class="gs-fine">Mit '+v.ret+': hochgerechnet mit '+fmtNum.format(v.inf)+' % Inflation pro Jahr. Früher/Heute: Durchschnittspreise, gerundet.</p></div>'; }},
       {k:"prinzip", enter:function(d){ PZS=d<0?2:0; }, step:function(d){ if(d>0&&PZS<2){ PZS++; pzApply(); return true; } if(d<0&&PZS>0){ PZS--; pzApply(); return true; } return false; }, after:function(el){ pzApply(); var w=el.querySelector(".pz-g"); if(w) w.addEventListener("click",function(){ if(PZS<2){ PZS++; pzApply(); } }); }, note:"Schritt für Schritt (Klick oder ›): erst nur HEUTE, dann „Mit 67 fällt das Gehalt weg“, dann IM RUHESTAND. Rot = Kosten, Gold = Vermögen. Vom Heute ausgehen: „Wie bezahlst du heute deine Miete, dein Essen, dein Auto? – Mit deinem Gehalt. Jeden Monat. Und was du zur Seite legst, ist für Wünsche und Notfälle.“ Dann nach rechts: „Im Ruhestand ist es genauso – nur das Gehalt fällt weg. Deshalb bauen wir dir ein Gehalt für den Ruhestand: ein kleiner Teil kommt vom Staat, den Rest füllen wir mit privater Vorsorge – als monatliches Gehalt, lebenslang. Das zahlt die Kosten – egal wie alt du wirst. Und dein Vermögen bleibt für alles, was Spaß macht.“",
@@ -5560,10 +5609,25 @@ setTopic(topic);
            '<div class="pz-mid ai-h" data-pz="1"><span>Mit '+v.ret+'</span><b>Das Gehalt fällt weg</b><i>→</i><em>Wir ersetzen es</em></div>'+
            col('Im Ruhestand','du genießt','Dein Gehalt im Ruhestand','lebenslanges Einkommen · egal wie alt du wirst','linear-gradient(135deg,#4F8F6B,#2F6B45)','rt',1.4)+'</div>'+
            '<div class="pz-msg ai-h" data-pz="2">Die <b>Kosten</b> zahlt immer ein Einkommen, das jeden Monat kommt. <b>Vermögen</b> ist für alles darüber – so musst du nie rechnen, wie lange dein Geld reicht.</div></div>'; }},
-      {k:"bavtopf", show:function(){ return v.sel.bav && v.pBav>0 && v.status!=="selb"; }, note:"„Du wandelst brutto um – auf deinem Konto fehlt aber viel weniger. Den Rest zahlen Finanzamt, Sozialversicherung und dein Chef.“ Ehrlich: im Alter steuer- und KV-pflichtig.",
-       html:function(){ var b=st.bav, help=b.tax+b.sv+b.ag, tot=v.pBav+b.ag; return '<div class="gs-c gs-avd"><div class="gs-eb">Schicht 2 · Betriebsrente</div><div class="gs-h">Aus dem Brutto – Staat und Chef zahlen mit.</div>'+
-         '<div class="avd-pot"><div class="avd-col"><small>Dein Netto sinkt nur um</small><b>'+E(b.net)+'</b><span>im Monat</span></div><div class="avd-plus">+</div><div class="avd-col st"><small>Staat &amp; Chef</small><b>'+E(help)+'</b><span>im Monat</span></div><div class="avd-plus">=</div><div class="avd-col tot"><small>In deinen Topf</small><b>'+E(tot)+'</b><span>im Monat</span></div></div>'+
-         '<p class="gs-p">Davon vom Chef: <b>'+E(b.ag)+'</b> · gesparte Steuer: <b>'+E(b.tax)+'</b> · gesparte Sozialabgaben: <b>'+E(b.sv)+'</b>.<br>Ergibt <b>+ '+E(st.plan.bav)+'</b> im Monat lebenslang (heute).</p></div>'; }},
+      {k:"basisinfo", show:function(){ return v.sel.basis; }, enter:function(d){ BAS=d<0?5:0; }, step:function(d){ if(d>0&&BAS<5){ BAS++; zzApply(".bs1",BAS,5); return true; } if(d<0&&BAS>0){ BAS--; zzApply(".bs1",BAS,5); return true; } return false; }, after:function(el){ zzApply(".bs1",BAS,5); var w=el.querySelector(".bs1"); if(w) w.addEventListener("click",function(e){ if(e.target.closest("button")) return; if(BAS<5){ BAS++; zzApply(".bs1",BAS,5); } }); },
+       note:"Schritt für Schritt (Klick oder ›): 1) „Du zahlst in deine Basisrente ein.“ 2) „Und das Finanzamt gibt dir einen großen Teil davon zurück – mit deinem Steuersatz.“ 3) Auf die große Zahl zeigen: „Jeder Euro kostet dich nur so viel.“ 4) Die Vorteile. 5) Ehrlich: Das Geld ist fürs Alter gebunden, keine Kapitalauszahlung, im Alter wird versteuert. Für Partner: Beiträge zu 100 % als Sonderausgaben bis zum Höchstbetrag 2026 (30.826 € ledig, 61.652 € verheiratet), abzüglich Beiträgen zur gesetzlichen Rente. Besteuerungsanteil bei Rentenbeginn 2026: 84 %.",
+       html:function(){ var x=st.basx, mx=x.bc, bar=function(v0,c,lab,stp){ return '<i class="zz-s" data-st="'+stp+'" style="flex:'+Math.max(0.001,v0)+';background:'+c+'"><span>'+lab+'</span><b>'+E(v0)+'</b></i>'; };
+         return '<div class="gs-c bs1 zz"><div class="gs-eb">Schicht 1 · Basisrente</div><div class="gs-h">Du zahlst ein – <span class="gold">das Finanzamt zahlt mit.</span></div>'+
+           '<div class="zz-g"><div class="zz-cols"><div class="zz-col"><div class="zz-amt">'+E(x.bc)+'</div><div class="zz-stk" style="height:100%">'+bar(x.eig,"#B8955A","dein echter Aufwand",1)+bar(x.ref,"#3F8A5B","zurück vom Finanzamt",2)+'</div><div class="zz-cl">Dein Beitrag'+(x.ex?' (Beispiel)':'')+' im Monat</div></div></div>'+
+           '<div class="zz-t"><div class="zz-big" data-st="3"><small>Jeder Euro kostet dich nur</small><b>'+(x.bc>0?Math.round(x.eig/x.bc*100):0)+' Cent</b><span>bei deinem Steuersatz – der Rest kommt vom Finanzamt zurück</span></div>'+
+           '<ul class="rg-pc zz-pc" data-st="4"><li class="p">Bis zu 100 % von der Steuer absetzbar</li><li class="p">Lebenslange Rente – egal wie alt du wirst</li><li class="p">Geschützt vor Jobcenter und Pfändung</li><li class="p">Hinterbliebene können mit abgesichert werden</li></ul>'+
+           '<ul class="rg-pc zz-pc" data-st="5"><li class="c">Gebunden fürs Alter: nur als Rente, nicht als Kapital</li><li class="c">Im Alter versteuert (Rentenbeginn 2026: 84 %, steigt bis 100 %)</li></ul></div></div>'+
+           '<div class="ai-cnt"><span class="zz-cnt"></span> · tippen oder › zum Aufdecken</div><p class="gs-fine">'+(x.ex?'Beispiel mit '+E(x.bc)+' im Monat. ':'')+'Steuerersparnis vereinfacht nach deinem zu versteuernden Einkommen, ohne Kirchensteuer. Höchstbetrag 2026: 30.826 € (ledig), 61.652 € (verheiratet), abzüglich Beiträgen zur gesetzlichen Rente. Keine Steuerberatung.</p></div>'; }},
+      {k:"bavtopf", show:function(){ return v.sel.bav && v.status!=="selb"; }, enter:function(d){ BVS=d<0?6:0; }, step:function(d){ if(d>0&&BVS<6){ BVS++; zzApply(".bv1",BVS,6); return true; } if(d<0&&BVS>0){ BVS--; zzApply(".bv1",BVS,6); return true; } return false; }, after:function(el){ zzApply(".bv1",BVS,6); var w=el.querySelector(".bv1"); if(w) w.addEventListener("click",function(e){ if(e.target.closest("button")) return; if(BVS<6){ BVS++; zzApply(".bv1",BVS,6); } }); },
+       note:"Schritt für Schritt (Klick oder ›): 1) „Du wandelst brutto um – auf deinem Konto fehlt aber nur das hier.“ 2) „Das Finanzamt zahlt mit – du sparst Steuern.“ 3) „Die Sozialversicherung zahlt mit.“ 4) „Und dein Chef legt 15 % obendrauf.“ 5) Auf die große Zahl zeigen und schweigen. 6) Ehrlich: Im Alter wird versteuert und Kranken- und Pflegeversicherung fällt an.",
+       html:function(){ var x=st.bavx, tot=x.bc+x.ag, k=x.net>0?tot/x.net:0, bar=function(v0,c,lab,stp){ return v0>0.5?'<i class="zz-s" data-st="'+stp+'" style="flex:'+v0+';background:'+c+'"><span>'+lab+'</span><b>'+E(v0)+'</b></i>':''; };
+         return '<div class="gs-c bv1 zz"><div class="gs-eb">Schicht 2 · Betriebsrente</div><div class="gs-h">Aus dem Brutto – <span class="gold">und alle zahlen mit.</span></div>'+
+           '<div class="zz-g"><div class="zz-cols"><div class="zz-col me"><div class="zz-amt">'+E(x.net)+'</div><div class="zz-stk" style="height:'+(x.net/tot*100)+'%">'+bar(x.net,"#B8955A","du",1)+'</div><div class="zz-cl">Das zahlst du</div></div>'+
+           '<div class="zz-col"><div class="zz-amt g" data-st="5">'+E(tot)+'</div><div class="zz-stk" style="height:100%">'+bar(x.ag,"#2F5D45","dein Chef",4)+bar(x.sv,"#2E5E63","Sozialversicherung",3)+bar(x.tax,"#3F8A5B","Finanzamt",2)+bar(x.net,"#B8955A","du",1)+'</div><div class="zz-cl">Landet in deinem Topf</div></div></div>'+
+           '<div class="zz-t"><div class="zz-big" data-st="5"><small>Für jeden Euro von dir landen</small><b>'+fmtNum.format(Math.round(k*10)/10)+' €</b><span>in deiner Betriebsrente'+(v.pBav>0&&st.plan.bav>0?' · ergibt + '+E(st.plan.bav)+' im Monat lebenslang (heute)':'')+'</span></div>'+
+           '<div class="zz-ls"><div data-st="2"><i style="background:#3F8A5B"></i>Finanzamt<b>'+E(x.tax)+'</b></div><div data-st="3"><i style="background:#2E5E63"></i>Sozialversicherung<b>'+E(x.sv)+'</b></div><div data-st="4"><i style="background:#2F5D45"></i>dein Chef<b>'+E(x.ag)+'</b></div></div>'+
+           '<ul class="rg-pc zz-pc" data-st="6"><li class="p">Geschützt vor Jobcenter und Pfändung in der Ansparphase</li><li class="c">Im Alter steuer- sowie kranken- und pflegeversicherungspflichtig</li></ul></div></div>'+
+           '<div class="ai-cnt"><span class="zz-cnt"></span> · tippen oder › zum Aufdecken</div><p class="gs-fine">'+(x.ex?'Beispiel mit '+E(x.bc)+' Brutto-Umwandlung im Monat. ':'Deine Umwandlung: '+E(x.bc)+' brutto im Monat. ')+'Steuer- und Sozialabgaben-Ersparnis vereinfacht; Arbeitgeberzuschuss 15 % auf den sozialabgabenfreien Teil. Keine Steuerberatung.</p></div>'; }},
       {k:"avdinfo", show:function(){ return v.sel.avd; }, enter:function(d){ AIS=d<0?AIM:0; }, step:function(d){ if(d>0&&AIS<AIM){ AIS++; aiApply(); return true; } if(d<0&&AIS>0){ AIS--; aiApply(); return true; } return false; }, after:function(el){ aiApply(); var w=el.querySelector(".ai-wrap"); if(w) w.addEventListener("click",function(e){ if(e.target.closest("button")) return; if(AIS<AIM){ AIS++; aiApply(); } }); }, note:"Schritt für Schritt aufdecken (Klick auf die Folie oder ›): erst Du, dann Staat, dann Kinder, dann der Topf arbeitet, dann die Förderung. Erst das Prinzip, dann die Zahlen: „Ab 2027 gibt es einen neuen Topf vom Staat – den Nachfolger der Riester-Rente. Du zahlst ein, der Staat legt für jeden Euro etwas obendrauf, und das Geld arbeitet in Fonds.“ Topf erklären: drei Zuflüsse oben, Auszahlung unten ab 65. Dann die Förderung rechts – bei Kindern auf die Kinderzulage zeigen: „Schon ab 25 € im Monat gibt es die vollen 300 € pro Kind.“ Ehrlich: Auszahlung frühestens ab 65 und wird später versteuert. Für Partner: Altersvorsorgereformgesetz, Bundestag 27.03.2026, Bundesrat 08.05.2026, Start 01.01.2027.",
        html:function(){ var A=st.avd, kids=Math.max(0,Math.round(v.kids||0)), mine=v.pAvd>0, zm=A.z/12;
          var pot='<svg viewBox="0 0 420 380" class="ai-pot"><defs><linearGradient id="aiG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A35E"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs>'+
@@ -5706,6 +5770,7 @@ setTopic(topic);
       $("gsNote").innerHTML='<b>Sprechzettel</b> '+sc.note; $("gsPrev").style.visibility=GSI?"visible":"hidden"; $("gsNext").style.visibility=GSI<L.length-1?"visible":"hidden"; m.scrollTop=0; }
     function gsOpen(){ calc(); GSI=0; document.body.classList.add("gs-on"); $("gs").classList.remove("rules"); gsRender(); try{ var el=document.documentElement; if(el.requestFullscreen) el.requestFullscreen().catch(function(){}); }catch(e){} }
     function gsClose(){ document.body.classList.remove("gs-on"); try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} }
+    window.gsNav=function(d){ gsNav(d); };
     function gsNav(d){ var L=gsList(), cur=L[GSI]; if(cur&&cur.step&&cur.step(d)) return; if(GSI+d<0||GSI+d>L.length-1) return; GSI+=d; var nx=L[GSI]; if(nx&&nx.enter) nx.enter(d); gsRender(d); }
     function gsRules(){ var m=$("gsMain"); m.innerHTML='<div class="gs-scr gs-rules">'+$("rgCard").innerHTML.replace(/<div class="no-print"[\s\S]*$/,'').replace(/ data-init="1"/g,'').replace(/ rg-hid| rg-d| rg-on| rg-cur| rg-new/g,'').replace(/data-step="\d"/,'data-step="1"')+'<div class="gs-acts"><button type="button" class="btn" id="gsBack">Zurück zum Gespräch</button></div></div>'; $("gsBack").addEventListener("click",function(){ gsRender(); }); if(window.rgInit) window.rgInit(m); $("gsNote").innerHTML='<b>Sprechzettel</b> Nur wenn der Mandant es genau wissen will. Grundregel: Was beim Einzahlen gefördert wird, wird beim Auszahlen versteuert.'; }
     function printCert(){ fillCert(); document.body.classList.add("print-cert"); setTimeout(function(){ try{ window.print(); }catch(e){} },60); }
@@ -5905,9 +5970,9 @@ setTopic(topic);
         cap.style.animation='none'; void cap.offsetWidth; cap.style.animation='';
         el.querySelector(".rg-cnt").textContent=n+" / "+N;
         [].forEach.call(el.querySelectorAll(".rg-ctl [data-j]"),function(b){ var j=+b.dataset.j; b.classList.toggle("on", n>=j && n<j+3); });
-        el.querySelector(".rg-prev").style.visibility = n>0?"visible":"hidden"; el.querySelector(".rg-next").textContent = n<N ? "›" : "↺"; };
+        el.querySelector(".rg-prev").style.visibility = n>0?"visible":"hidden"; el.querySelector(".rg-next").textContent = "›"; if(n===N) cap.innerHTML+='<em class="rg-go">Weiter mit › – jetzt schauen wir uns deine Vorsorgelücke an.</em>'; };
       el.__set=set;
-      el.querySelector(".rg-next").addEventListener("click",function(){ var n=+el.dataset.step; set(n<N?n+1:0); });
+      el.querySelector(".rg-next").addEventListener("click",function(){ var n=+el.dataset.step; if(n<N) set(n+1); else if(window.rgDone) window.rgDone(el); else set(0); });
       var nt=el.querySelector(".rg-nt"); if(nt) nt.addEventListener("click",function(){ el.classList.toggle("notes"); });
       el.querySelector(".rg-prev").addEventListener("click",function(){ set(+el.dataset.step-1); });
       [].forEach.call(el.querySelectorAll(".rg-ctl [data-j]"),function(b){ b.addEventListener("click",function(){ set(+b.dataset.j); }); });
@@ -8614,12 +8679,13 @@ module.exports = QRCode;
 
     function rgFit(){ var m=$("rgModal"); if(!m.classList.contains("on")) return; var box=m.querySelector(".rg-box"), it=box.querySelector(".rg-int"); if(!it||!it.__set) return; box.style.zoom=""; if(window.innerWidth<801) return; box.classList.add("rg-meas"); var st=+it.dataset.step||0; it.__set(12); var h=box.scrollHeight; it.__set(st); box.offsetHeight; box.classList.remove("rg-meas"); var z=Math.min(1,(window.innerHeight-26)/h); box.style.zoom=z<0.99?z.toFixed(3):""; }
     window.addEventListener("resize",function(){ rgFit(); });
+    window.rgDone=function(el){ if(el.closest("#gsMain")&&window.gsNav){ window.gsNav(1); return; } if(el.closest("#rgModal")){ $("rgModal").classList.remove("on"); return; } if(el.closest("#rgCard")&&window.go){ window.go("rente"); } };
     function rgOpen(){ var el=$("rgModal").querySelector(".rg-int"); if(el&&el.__set) el.__set(0); $("rgModal").classList.add("on"); rgFit(); } function rgClose(){ $("rgModal").classList.remove("on"); }
     [].forEach.call(document.querySelectorAll(".rg-open"),function(b){ b.addEventListener("click",rgOpen); });
     $("rgClose").addEventListener("click",rgClose);
     document.addEventListener("keydown",function(e){ var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return; var el=null;
       if($("rgModal").classList.contains("on")) el=$("rgModal").querySelector(".rg-int"); else if(document.body.classList.contains("gs-on")) el=$("gsMain").querySelector(".rg-int"); else if(document.body.classList.contains("pg-regeln")) el=$("rgCard").querySelector(".rg-int");
-      if(!el||!el.__set) return; if(e.key==="ArrowRight"||e.key===" "){ e.preventDefault(); e.stopImmediatePropagation(); var n=+el.dataset.step; el.__set(n<12?n+1:0); } else if(e.key==="ArrowLeft"){ e.preventDefault(); e.stopImmediatePropagation(); el.__set(+el.dataset.step-1); } },true); $("rgModal").addEventListener("click",function(e){ if(e.target.id==="rgModal") rgClose(); });
+      if(!el||!el.__set) return; if(e.key==="ArrowRight"||e.key===" "){ e.preventDefault(); e.stopImmediatePropagation(); var n=+el.dataset.step; if(n<12) el.__set(n+1); else window.rgDone(el); } else if(e.key==="ArrowLeft"){ e.preventDefault(); e.stopImmediatePropagation(); el.__set(+el.dataset.step-1); } },true); $("rgModal").addEventListener("click",function(e){ if(e.target.id==="rgModal") rgClose(); });
     document.addEventListener("keydown",function(e){ if(e.key==="Escape" && $("rgModal").classList.contains("on")){ e.stopImmediatePropagation(); rgClose(); } },true);
     $("rgToRente").addEventListener("click",function(){ go("rente"); });
     window.addEventListener("hashchange",function(){ go(location.hash==="#start"?"start":location.hash==="#rente"?"rente":(location.hash==="#regeln"?"regeln":(location.hash==="#ak"?"ak":(location.hash==="#sach"?"sach":location.hash==="#fk"?"fk":location.hash==="#an"?"an":location.hash==="#fs"?"fs":location.hash==="#um"?"um":location.hash==="#wb"?"wb":(location.hash==="#kv"?"kv":(location.hash==="#py"?"py":location.hash==="#vasp"?"vasp":location.hash==="#lb"?"lb":location.hash==="#fp"?"fp":location.hash==="#kidz"?"kidz":location.hash==="#km"?"km":location.hash==="#bs"?"bs":location.hash==="#em"?"em":location.hash==="#vep"?"vep":location.hash==="#gmbh"?"gmbh":location.hash==="#pr"?"pr":(location.hash==="#wz"||!location.hash?"wz":"depot")))))),true); });
