@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 21:20";</script>
+window.TEA_VER="19.12. 21:30";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -2967,6 +2967,13 @@ body[class*="pg-"] .dp-early{display:none!important}.dp-early{margin-top:18px}
 .zz-set{margin-top:10px}.zz-set summary{cursor:pointer;font-size:13px;font-weight:700;color:#8E6C38}
 @media(max-width:700px){.zz-hero{flex-direction:column;text-align:center;padding:22px 18px}.zz-stats{grid-template-columns:1fr 1fr}.tl-b{max-width:92%}.tl-fork,.zz-two{grid-template-columns:1fr}.tl-steps span{display:none}.tl-steps button.on span{display:inline}.tl-steps .tl-all{margin-left:0}}
 .te-list{margin-top:6px}.te-list summary{cursor:pointer;font-size:13px;font-weight:700;color:#8E6C38;text-align:center;list-style:none}.te-list summary::-webkit-details-marker{display:none}
+
+.km-what{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:980px;margin:6px auto 0;text-align:left}
+.km-what>div{border-radius:16px;padding:12px 14px}.km-what .k1{background:#F7F0E2;border:1.5px solid #D9C39A}.km-what .k2{background:#F1EEE8;border:1.5px solid #A39C92}
+.km-what .hd b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;color:#1B1915}.km-what .hd small{font-size:12.5px;color:#6B6358}
+.km-what .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.km-what .ch span{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:700;color:#3F3A33;opacity:0;animation:vxPop .45s cubic-bezier(.3,1.5,.5,1) forwards}.km-what .ch i{font-style:normal;font-size:16px}
+.km-rule{max-width:980px;margin:10px auto 0;background:#EEF3EF;border:1.5px solid #4F6B5A;border-radius:14px;padding:10px 14px;font-size:14.5px;text-align:left;opacity:0;animation:vxIn .5s 3.6s forwards}
+@media(max-width:700px){.km-what{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -6288,7 +6295,13 @@ setTopic(topic);
         g.push(box(790,150,200,150,"#F1EEE8","#6B6358","Konto 2","Konsum variabel",v,0.7));
         g.push('<path class="fl" d="M500,300 L500,345" stroke="#4F6B5A" stroke-width="4" fill="none"/>');
         g.push(box(330,345,340,100,"#EEF3EF","#4F6B5A","Kontenmanager","bleibt automatisch übrig → Notgroschen",p,1.1));
-        return '<div class="km-flow"><svg viewBox="200 0 800 455" style="font-family:Inter,Arial,sans-serif">'+g.join("")+'</svg></div>'; }
+        var ch=function(a,d0){ return a.map(function(x,i){ return '<span style="animation-delay:'+(d0+i*0.12)+'s"><i>'+x[0]+'</i>'+x[1]+'</span>'; }).join(""); };
+        var k1=[["🏠","Miete / Kredit"],["⚡","Strom & Nebenkosten"],["📱","Handy & Internet"],["📺","Streaming & Abos"],["🏋","Fitnessstudio"],["🛡","Versicherungen"],["🌱","Sparpläne & Vorsorge"],["🚗","Auto-Rate & Kfz-Steuer"]];
+        var k2=[["🛒","Lebensmittel & Verpflegung"],["⛽","Tanken"],["🛍","Shoppen & Kleidung"],["💇","Friseur & Pflege"],["🍕","Essen gehen & Kaffee"],["🎉","Freizeit & Ausgehen"],["🎁","Geschenke"],["💊","Drogerie & Apotheke"]];
+        return '<div class="km-flow"><svg viewBox="200 0 800 455" style="font-family:Inter,Arial,sans-serif">'+g.join("")+'</svg></div>'+
+          '<div class="km-what"><div class="k1"><div class="hd"><b>Konto 1 · fest</b><small>jeden Monat gleich – läuft automatisch</small></div><div class="ch">'+ch(k1,1.4)+'</div></div>'+
+          '<div class="k2"><div class="hd"><b>Konto 2 · variabel</b><small>jeden Monat anders – dein Alltagsbudget</small></div><div class="ch">'+ch(k2,2.4)+'</div></div></div>'+
+          '<div class="km-rule"><b>Ganz einfach:</b> Kommt die Abbuchung jeden Monat gleich? → <b>Konto 1</b>. Zahlst du im Alltag mit Karte oder bar? → <b>Konto 2</b>. Ist Konto 2 leer, wird nicht nachgeschoben.</div>'; }
       function chart(){ var p=poss(), act=has("act")?V.act:0, ein=V.ein||0, M=60, W=960,H=300,L=70,R=900,T=30,B=250, ng=ein*3.5, mx=Math.max(p*M,ng*1.1,1);
         var X=function(m){ return L+m/M*(R-L); }, Y=function(v){ return B-v/mx*(B-T); }, g=[];
         g.push('<path class="ar-fill" d="M'+X(0)+','+B+' L'+X(M)+','+Y(p*M)+' L'+X(M)+','+B+' Z" fill="url(#kmG)"/><path class="ar-l" d="M'+X(0)+','+Y(0)+' L'+X(M)+','+Y(p*M)+'" stroke="#4F6B5A" stroke-width="5" fill="none"/>');
@@ -6320,7 +6333,7 @@ setTopic(topic);
            var pot=Math.max(0,0.3*e-sp), fv=function(m,y){ var r=0.05/12, n=y*12; return m*(Math.pow(1+r,n)-1)/r; };
            return '<div class="gs-h">Wie bist du aufgestellt – und was steckt drin?</div><div class="km-cols">'+cols+'</div>'+
              (pot>0?'<div class="km-potb"><span>Dein Potenzial</span><b>+'+Eu(pot)+' <i>im Monat</i></b><span class="sep"></span><span>in 10 Jahren</span><b>'+Eu(fv(pot,10))+'</b><span class="sep"></span><span>in 20 Jahren</span><b>'+Eu(fv(pot,20))+'</b></div><p class="gs-fine" style="margin-top:6px">Bei angenommen 5 % p. a. Wertentwicklung, keine Garantie.</p>':'<p class="gs-p" style="margin-top:14px"><b style="color:#4F6B5A">Du sparst bereits 30 % oder mehr – stark.</b></p>'); }},
-        {n:"„So lösen wir das: zwei Girokonten. Auf Konto 1 kommt das Gehalt, von dort gehen alle Fixkosten und Investments ab. Per Dauerauftrag geht dein Budget für den Alltag auf Konto 2 – davon lebst du. Was auf Konto 1 übrig bleibt, ist automatisch gespart: dein Kontenmanager.“",
+        {n:"„So lösen wir das: zwei Girokonten. Auf Konto 1 kommt das Gehalt, von dort gehen alle Fixkosten und Investments ab. Per Dauerauftrag geht dein Budget für den Alltag auf Konto 2 – davon lebst du. Was auf Konto 1 übrig bleibt, ist automatisch gespart: dein Kontenmanager.“ Dann die zwei Listen unten durchgehen und fragen: „Was davon zahlst du jeden Monat gleich – und was ist jeden Monat anders?“ Merksatz: Alles, was du im Alltag mit Karte oder bar zahlst, kommt von Konto 2.",
          h:function(){ return '<div class="gs-h">Das Zwei-Konten-Modell</div>'+flow(); }},
         {n:"Auf die Lücke zwischen grün und rot zeigen: „Das ist der Unterschied – nur durch zwei Konten.“ Dann den Notgroschen-Punkt zeigen: „Ab hier fließt alles in deinen Vermögensaufbau.“",
          h:function(){ return '<div class="gs-h">Was das in 5 Jahren ausmacht</div>'+(ready()?chart():'<p class="gs-p">Erst oben unter ⚙ die Zahlen aus der Analyse eintragen.</p>'); }},
