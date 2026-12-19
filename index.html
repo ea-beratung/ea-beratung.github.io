@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 11:45";</script>
+window.TEA_VER="19.12. 11:50";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -8079,12 +8079,12 @@ module.exports = QRCode;
     })();
     // ===== Pyramide =====
     (function(){
-      var N=[ "Bild aufbauen: „Ich zeige dir, wie man Vermögen richtig aufbaut – Schritt für Schritt, von unten nach oben.“",
-        "„Ganz unten das Fundament: Absicherung. Haftpflicht, Hausrat & Co. Wenn hier etwas passiert, wackelt alles darüber.“",
-        "„Daneben das zweite Fundament: Gesundheit. Krankenversicherung und deine Arbeitskraft – die bringt das Geld für alles andere.“",
-        "„Erst dann: Rücklagen – unser Kontenmodell. Kurzfristig, im Kontenmanager – als Notgroschen 3 bis 4 Monatsgehälter. Für Waschmaschine, Auto, Unvorhergesehenes.“",
-        "„Langfristig: Altersvorsorge und das eigene Haus – mit Förderung vom Staat.“",
-        "„Und ganz oben, mittelfristig: Investment. Depots, der Turbo für dein Vermögen.“ Frage: „Wo stehst du gerade?“ – Auf einen Baustein tippen öffnet das passende Thema." ];
+      var N=[ "„Schau mal: Vermögen wird aufgebaut wie ein Haus. Und beim Haus ist eine Sache wirklich essenziell: das Fundament.“",
+        "„Das Fundament ist im Vermögensaufbau zum einen die Absicherung: Haftpflicht, Hausrat, Kfz-Versicherung und Co.“",
+        "„Und zum anderen die Gesundheit: Krankenversicherung und Arbeitskraftabsicherung. Falls etwas Unerwartetes passiert, hast du trotzdem ein starkes Fundament und nichts wirft dich aus der Bahn.“",
+        "„Dann schauen wir uns die Rücklagen an. Die Faustformel: etwa 3 bis 4 Monatsgehälter als Notgroschen. Geht die Waschmaschine kaputt oder kostet die Inspektion vom Auto mehr als gedacht, zahlst du das ohne Probleme aus dem Notgroschen und musst nicht an Geld gehen, das für etwas anderes gedacht ist.“",
+        "„Dann geht es hoch zum langfristigen Bereich: Altersvorsorge und das eigene Haus.“",
+        "„Und als Letztes die mittelfristigen Wünsche und Ziele, also der Bereich Investment: Wie kommst du flexibel an deine Wünsche und Ziele?“ Dann fragen: „Hast du dazu Fragen?“ Auf einen Baustein tippen öffnet das passende Thema." ];
       var step=0, M=N.length-1, st=$("pyStage");
       function render(){ st.dataset.step=step; st.classList.toggle("done",step===M);
         [].forEach.call(st.querySelectorAll("[data-s]"),function(g){ var k=+g.dataset.s; g.classList.toggle("on",k<=step); g.classList.toggle("cur",k===step); });
