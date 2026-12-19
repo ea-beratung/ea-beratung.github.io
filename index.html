@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="19.12. 01:30";</script>
+window.TEA_VER="19.12. 01:45";</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -1485,6 +1485,7 @@ body.flow-on .ak-card.full{padding-bottom:80px}
 #tMode [data-m="wb"]{display:none!important}#tMode [data-m="serv"]{grid-column:1/-1!important}
 body.area-ta #tMode,body.area-ta #tselL,body.area-ta #tselP .tselh,body.area-ta #tselP [data-all],body.area-ta #tselP [data-reset],body.tm-wb #tMode{display:none!important}
 #areaSw{display:none!important}
+.ta-aka{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:2px dashed #C9A86A;border-radius:16px;padding:12px 16px;background:#FFFDF9;margin:10px 0 14px}.ta-aka small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}.ta-aka b{font-size:15px}.ta-aka .ta-act{margin-top:0}
 .ta-coach{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:-6px 0 8px}.ta-coach button{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#fff;background:#25D366;border-radius:999px;padding:8px 16px;box-shadow:0 2px 8px rgba(37,211,102,.3)}.ta-coach span{font-size:12px;color:var(--ink-faint)}
 .area-sw{display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:#EFE5D0;border:1.5px solid #D9C69E;margin-right:6px;flex:0 0 auto}
 .area-sw button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;color:var(--accent-deep);white-space:nowrap}
@@ -9108,7 +9109,7 @@ module.exports = QRCode;
     trBind(on); piBind(on); frBind(on); psBind(on); if(tab==="kt") ktBind(on,inp); if(tab==="gw") gwBind(on); if(tab==="ps"&&psMode==="typ") ftBind(on); if(tab==="px") pxBind(on,inp);
     if(window.teaNotesApply) window.teaNotesApply(); }
   function bfNext(){ if(quiz){ quiz.i++; if(quiz.i>=quiz.l.length){ quiz=null; view="grid"; render(); return; } cur=quiz.l[quiz.i]; } else cur=(cur+1)%P.length; sub=0; render(); }
-  window.wbOpen=function(t,o){ tab=t; o=o||{}; if(o.kt) ktMode=o.kt; if(o.ps){ psMode=o.ps; } render(); };
+  window.wbOpen=function(t,o){ tab=t; o=o||{}; if(o.kt) ktMode=o.kt; if(o.tel) telMode=o.tel; if(o.ps){ psMode=o.ps; } render(); };
   function nav(d){ if(tab==="gw"){ var gn=GW[gwS][3].length; gwI=(gwI+d+gn)%gn; gwOpen=false; render(); return; } if(tab==="ps"&&PS[psMode]){ var n=PS[psMode][1].length; psI=(psI+d+n)%n; render(); return; } if(tab==="fr"&&frMode==="typen"){ frI=(frI+d+FT.length)%FT.length; render(); return; } if(tab==="rh"&&rhMode==="cards"){ rhI=(rhI+d+R.RH.length)%R.RH.length; render(); return; } if(tab!=="bf"||view!=="card") return; var n=P[cur].b.length; if(d>0){ if(sub<n){ sub++; render(); } else bfNext(); } else { if(sub>0){ sub--; render(); } else if(!quiz){ cur=(cur-1+P.length)%P.length; sub=0; render(); } } }
   $("wbStage").addEventListener("click",function(e){ if(tab!=="bf"||view!=="card"||e.target.closest("button,input,textarea,a")) return; if(sub<P[cur].b.length){ sub++; render(); } });
   document.querySelector("#wbCard .ak-next").addEventListener("click",function(){ nav(1); });
@@ -11693,7 +11694,8 @@ var qrcode = function() {
       f("s2","Teil II","Welchen Nutzen haben deine Mandanten von deinen Stärken?","Versetz dich in die Perspektive des anderen: Wo gibt deine Zuverlässigkeit ihm ein Gefühl von Sicherheit?",5)+
       f("s3","Teil III","Formuliere dein individuelles Motto","Knapp, einprägsam, authentisch – deine Geschichte, die hängen bleibt.",3)+
       (mot?'<div class="ta-motto"><small>Mein Motto</small><b>„'+esc(mot)+'“</b></div>':'')+'<div class="ta-act"><button type="button" class="btn ghost" data-tprint="sk">🖨 Drucken / PDF</button></div>'; }
-  function kgView(){ var m=T.kg, h=chips("kg",[["mind","Mindset"],["erw","Erwartung"],["tel","Telefonstunde"],["dlg","Musterdialog"],["ein","Einwände"],["emp","Empfehlung anrufen"]],m);
+  function kgView(){ if(["mind","erw","dlg"].indexOf(T.kg)<0) T.kg="mind"; var m=T.kg, h=chips("kg",[["mind","Mindset"],["erw","Erwartung"],["dlg","Einladung ins Gespräch"]],m)+
+      '<div class="ta-aka"><div><small>Telefonieren üben</small><b>Leitfaden, Einwände und Telefon-Zähler findest du in der Akademie.</b></div><div class="ta-act">'+[["skript","📞 Leitfaden"],["einw","💬 Einwände"],["zz","🔢 Telefon-Zähler"]].map(function(x){ return '<button type="button" class="btn ghost" data-taka="'+x[0]+'">'+x[1]+' →</button>'; }).join("")+'</div></div>';
     if(m==="mind") h+='<div class="ta-2"><div class="ta-loop">'+["Gedanken","Gefühle","Handeln","Ergebnisse","Leben"].map(function(x,i){ return '<div style="animation-delay:'+(i*0.12)+'s">'+x+'</div>'; }).join('<span>▼</span>')+'</div><div class="ta-txt"><h3>Achte auf deine Gedanken</h3><p>Denn sie sind der Anfang all deiner Taten. Das richtige Mindset ist der erste Schritt zum erfolgreichen Telefonat.</p><div class="ta-so"><div class="ok"><small>So denkst du</small><b>„Ich schaffe das!“</b></div><div class="no"><small>Nicht so</small><b>„Das klappt ja eh nicht!“</b></div></div><h4>Meine Sätze, die mich stark machen</h4><textarea data-tst="mind" rows="5" placeholder="z. B. „Jedes Nein bringt mich dem nächsten Ja näher.“">'+esc(T.st.mind||"")+'</textarea></div></div>';
     else if(m==="erw") h+='<div class="ta-txt"><h3>6-mal „Nein“ und 1-mal „Ja“ – die 12W-4E-2T-1K-Regel</h3><p>Jedes Nein bringt dich dem nächsten Ja näher.</p></div><div class="ta-fun">'+[["12","Wählversuche","W"],["4","erreicht","E"],["2","Termine","T"],["1","Mandant","K"]].map(function(x,i){ return '<div style="width:'+(100-i*18)+'%"><b>'+x[0]+x[2]+'</b><span>'+x[1]+'</span></div>'; }).join("")+'</div>'+
       '<h3 class="ta-h3">Womit du am Telefon rechnen kannst</h3><div class="ta-bars">'+[["60 %","Ja oder Nein – offen","Hier entscheidet dein Gespräch.",60,"#B8955A"],["15 %","Ja","Sagen sofort zu.",15,"#4F6B5A"],["15 %","Noch nicht","Aktuell nicht – vielleicht später. Dranbleiben!",15,"#C9A86A"],["10 %","Nein","Gehört dazu – nimm es nicht persönlich.",10,"#C9776A"]].map(function(x){ return '<div><i style="width:'+x[3]+'%;background:'+x[4]+'"></i><b>'+x[0]+' '+x[1]+'</b><span>'+x[2]+'</span></div>'; }).join("")+'</div><p class="ta-fine">Erfahrungswerte aus der Praxis, keine Garantie.</p>'+
@@ -11731,6 +11733,7 @@ var qrcode = function() {
     on("[data-timp]",function(){ impSeed++; render(); var t=root.querySelector(".ta-imp"); if(t) t.scrollIntoView({block:"start"}); });
     on("[data-tmore]",function(b){ var k=b.dataset.tmore, step=k==="pot"?30:k==="top"?10:k==="fs"?7:8, cur=root.querySelectorAll('[data-tr="'+k+'"][data-j="0"]').length; if(!T.rows) T.rows={}; T.rows[k]=cur+step; save(); render(); });
     on("[data-tprint]",function(b){ taPrint(b.dataset.tprint); });
+    on("[data-taka]",function(b){ if(window.teaPick) window.teaPick("wb"); setTimeout(function(){ if(window.wbOpen) window.wbOpen("tel",{tel:b.dataset.taka}); },80); });
     on("[data-tcoach]",function(){ var t=coachText(), u="https://wa.me/?text="+encodeURIComponent(t), w=null; try{ w=window.open(u,"_blank"); }catch(e){} if(!w) location.href=u; });
     on("[data-tq]",quickAdd);
     var q=$("taQuick"); if(q) q.addEventListener("keydown",function(e){ e.stopPropagation(); if(e.key==="Enter") quickAdd(); });
@@ -11746,6 +11749,7 @@ var qrcode = function() {
     var fs=T.fs.filter(has).length, fsd=T.fs.filter(function(r){ return has(r)&&r[4]; }).length, top=T.top.filter(has).length;
     var all=0, dn=0, next=null; STEPS.forEach(function(st,i){ var d=0; st[4].forEach(function(t,k){ all++; if(T.todo[i+"-"+k]){ dn++; d++; } }); if(next===null&&st[4].length&&d<st[4].length) next=(i+1)+" · "+st[0]; });
     var tel=[0,0,0]; T.tel.forEach(function(r){ if(!r) return; tel[0]+=+r[1]||0; tel[1]+=+r[2]||0; tel[2]+=+r[3]||0; });
+    try{ var zz=(JSON.parse(localStorage.getItem("tea-wbt-v1"))||{}).zz||{}; Object.keys(zz).forEach(function(w){ var z=zz[w]||{}; tel[0]+=+z.a||0; tel[1]+=+z.e||0; tel[2]+=+z.t||0; }); }catch(e){}
     var ck={A:[0,0],B:[0,0]}; ["A","B"].forEach(function(L){ CK[L].forEach(function(g,gi){ g[1].forEach(function(t,ti){ ck[L][1]++; if(T.ck[L+gi+"-"+ti]) ck[L][0]++; }); }); });
     var nm=""; try{ nm=((JSON.parse(localStorage.getItem("tea-wbx-v1"))||{}).name||"").trim(); }catch(e){}
     var L=["📊 *Mein Stand – Teamaufbau*"+(nm?" ("+nm+")":"")+" · "+new Date().toLocaleDateString("de-DE"),"",
