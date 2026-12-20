@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="20.12. 21:15";</script>
+window.TEA_VER="20.12. 21:35";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3146,6 +3146,20 @@ body.gs-on .pa-badge .pa-lb,body.gs-on .pa-badge .pa-seg{display:none}
 @keyframes kmsDash{to{stroke-dashoffset:-26}}
 .kms-w{grid-template-columns:repeat(3,1fr)!important}.kms-w .k0{background:#EEF1F5;border:1.5px solid #8A9BB0}.kms-w .ch span{opacity:1;animation:none}
 @media(max-width:700px){.kms-w{grid-template-columns:1fr!important}}
+
+.km-in .g0{grid-column:1/-1;grid-template-columns:1fr 1fr;border:1.5px dashed #8A9BB0;border-radius:16px;padding:8px}.km-in .g0 small{color:#5E7690}
+@media(max-width:700px){.km-in .g0{grid-template-columns:1fr}}
+.ws{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1080px;margin:10px auto 0;text-align:left}
+.ws-c{border-radius:18px;padding:14px 16px}.ws-c.f{background:#EEF1F5;border:1.5px solid #8A9BB0}.ws-c.p{background:#F7F0E2;border:1.5px solid #D9C39A}
+.ws-h{font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:700;margin-bottom:6px}
+.ws-r{display:grid;grid-template-columns:150px 1fr 96px;gap:10px;align-items:center;margin:6px 0;opacity:0;animation:kiUp .4s forwards}.ws-l{font-size:13.5px;font-weight:700}
+.ws-t{height:22px;background:rgba(255,255,255,.7);border-radius:8px;overflow:hidden}.ws-t i{display:block;height:100%;border-radius:8px;transform-origin:left;animation:frGrow .7s both}
+.ws-t .u{background:#5E7690}.ws-t .m{background:#C9B8A0}.ws-t .s{background:#C9776A}.ws-t .l{background:linear-gradient(90deg,#D9B15C,#8E6C38)}.ws-t .v{background:#A39C92}
+.ws-r b{text-align:right;font-family:"Source Serif 4",Georgia,serif;font-size:17px}.ws-r b.s{color:#8E3B2F}
+.ws-res{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding:9px 12px;border-radius:12px;opacity:0;animation:kiUp .5s forwards}.ws-res span{font-weight:800;font-size:13.5px}.ws-res b{font-family:"Source Serif 4",Georgia,serif;font-size:24px}
+.ws-res.ok{background:#EEF3EF;border:2px solid #4F6B5A;color:#2E6B4F}.ws-res.no{background:#FBE9E5;border:2px solid #C9776A;color:#8E3B2F}
+.ws-ng{max-width:1080px;margin:12px auto 0;background:#fff;border:1.5px solid #E9D7B0;border-radius:14px;padding:10px 14px;font-size:15px;text-align:left;opacity:0;animation:kiUp .5s forwards}
+@media(max-width:760px){.ws{grid-template-columns:1fr}.ws-r{grid-template-columns:110px 1fr 80px}}
 </style>
 </head>
 <body>
@@ -6526,6 +6540,17 @@ setTopic(topic);
              (pot>0?'<div class="km-potb"><span>Dein Potenzial</span><b>+'+Eu(pot)+' <i>im Monat</i></b><span class="sep"></span><span>in 10 Jahren</span><b>'+Eu(fv(pot,10))+'</b><span class="sep"></span><span>in 20 Jahren</span><b>'+Eu(fv(pot,20))+'</b></div><p class="gs-fine" style="margin-top:6px">Bei angenommen 5 % p. a. Wertentwicklung, keine Garantie.</p>':'<p class="gs-p" style="margin-top:14px"><b style="color:#4F6B5A">Du sparst bereits 30 % oder mehr – stark.</b></p>'); }},
         {n:"„So lösen wir das: zwei Girokonten. Auf Konto 1 kommt das Gehalt, von dort gehen alle Fixkosten und Investments ab. Per Dauerauftrag geht dein Budget für den Alltag auf Konto 2 – davon lebst du. Was auf Konto 1 übrig bleibt, ist automatisch gespart: dein Kontenmanager.“ Dann die zwei Listen unten durchgehen und fragen: „Was davon zahlst du jeden Monat gleich – und was ist jeden Monat anders?“ Merksatz: Alles, was du im Alltag mit Karte oder bar zahlst, kommt von Konto 2. Bei Selbstständigen (⚙ Einstellungen): „Umsatz ist nicht dein Geld.“ Erst den Steueranteil aufs Steuerkonto, dann ein fester Unternehmerlohn aufs Privatkonto – Überschüsse bleiben als Puffer in der Firma. Notgroschen: 6 Monate Fixkosten.",
          h:function(){ return V.typ==="selb"?'<div class="gs-h">Zahl dir selbst ein Gehalt – <span class="gold">wie ein Angestellter.</span></div>'+flow():'<div class="gs-h">Das Zwei-Konten-Modell</div>'+flow(); }},
+        {only:"selb", t:"Dein Monat – durchgerechnet", n:"„Jetzt rechnen wir das mit deinen echten Zahlen durch.“ Oben die Firma: Umsatz – Betriebskosten – Steuer-Rücklage – dein fester Lohn = was im Firmen-Puffer bleibt. Unten privat wie bei jedem Angestellten. „Dein Lohn ist jeden Monat gleich – egal ob der Monat gut oder schlecht war. Den Unterschied fängt der Puffer auf.“ Ist der Puffer negativ: Lohn zu hoch angesetzt – gemeinsam anpassen.",
+         h:function(){ var um=V.um||0, bk=V.bk||0, sp=(has("steuer")?V.steuer:30)/100, stx=um*sp, ln=V.ein||0, puf=um-bk-stx-ln, fx=fixS(), va=V["var"]||0, km=ln-fx-va, ng=6*fx, mo=km>0?Math.ceil(ng/km):0;
+           if(!um||!ln) return '<div class="gs-h">Dein Monat – <span class="gold">durchgerechnet.</span></div><p class="gs-p">Trag unter ⚙ Einstellungen Umsatz, Betriebskosten und Unternehmerlohn ein – dann rechnet die Folie alles durch.</p>';
+           var mx=Math.max(um,1), bar=function(lbl,val,cls,d,neg){ return '<div class="ws-r" style="animation-delay:'+d+'s"><span class="ws-l">'+lbl+'</span><div class="ws-t"><i class="'+cls+'" style="width:'+Math.max(2,Math.abs(val)/mx*100)+'%;animation-delay:'+d+'s"></i></div><b class="'+cls+'">'+(neg?'− ':'')+fmtEUR.format(Math.round(Math.abs(val)))+'</b></div>'; };
+           return '<div class="gs-h">Dein Monat – <span class="gold">durchgerechnet.</span></div><div class="ws"><div class="ws-c f"><div class="ws-h">🏢 Firmenkonto</div>'+
+             bar("Umsatz",um,"u",.2)+bar("Betriebskosten",bk,"m",.5,true)+bar("Steuer-Rücklage "+fmtNum.format(Math.round(sp*100))+" %",stx,"s",.8,true)+bar("Dein fester Lohn",ln,"l",1.1,true)+
+             '<div class="ws-res '+(puf>=0?'ok':'no')+'" style="animation-delay:1.5s"><span>'+(puf>=0?'In den Firmen-Puffer':'Puffer schrumpft – Lohn zu hoch')+'</span><b>'+(puf<0?'− ':'')+fmtEUR.format(Math.round(Math.abs(puf)))+'</b></div></div>'+
+             '<div class="ws-c p"><div class="ws-h">🏠 Privat</div>'+bar("Dein Lohn",ln,"l",1.8)+bar("Konto 1 · Fixkosten",fx,"m",2.1,true)+bar("Konto 2 · Alltag",va,"v",2.4,true)+
+             '<div class="ws-res '+(km>=0?'ok':'no')+'" style="animation-delay:2.8s"><span>Kontenmanager – automatisch gespart</span><b>'+(km<0?'− ':'')+fmtEUR.format(Math.round(Math.abs(km)))+'</b></div></div></div>'+
+             '<div class="ws-ng" style="animation-delay:3.2s">🛟 Notgroschen-Ziel: <b>6 Monate Fixkosten = '+fmtEUR.format(Math.round(ng))+'</b>'+(mo?' · erreicht nach <b>'+mo+' Monaten</b>':'')+(puf>0?' · zusätzlich wächst der Firmen-Puffer um <b>'+fmtEUR.format(Math.round(puf*12))+' im Jahr</b>':'')+'</div>'+
+             '<p class="gs-fine">Durchschnittswerte aus der Analyse. Die Steuer-Rücklage ist eine Faustregel – die genaue Höhe legst du mit deinem Steuerberater fest.</p>'; }},
         {n:"Auf die Lücke zwischen grün und rot zeigen: „Das ist der Unterschied – nur durch zwei Konten.“ Dann den Notgroschen-Punkt zeigen: „Ab hier fließt alles in deinen Vermögensaufbau.“",
          h:function(){ return '<div class="gs-h">Was das in 5 Jahren ausmacht</div>'+(ready()?chart():'<p class="gs-p">Erst oben unter ⚙ die Zahlen aus der Analyse eintragen.</p>'); }},
         {n:"Wirken lassen. Nichts mehr erklären – auf die große Zahl zeigen und schweigen.",
@@ -6534,20 +6559,20 @@ setTopic(topic);
            return '<div class="gs-h">Gleiches Einkommen. Anderes Ergebnis.</div><div class="km-final"><div class="a"><small>So wie bisher – in 5 Jahren</small><b>'+Eu(act*60)+'</b></div><div class="arr">→</div><div class="b"><small>Mit zwei Konten – in 5 Jahren</small><b class="km-count" data-to="'+Math.round(p*60)+'">0 €</b></div></div>'+
              '<div class="km-chk"><span>✓ Notgroschen nach '+mN+' Monaten</span><span>✓ danach jeden Monat '+Eu(p)+' für deinen Vermögensaufbau</span><span>✓ ohne mehr zu verdienen</span></div>'; }}
       ];
-      var SA=S; function render(){ S=teaVis.filter("km",SA); if(step>=S.length) step=S.length-1; var st=$("kmStage"); st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
+      var SA=S; function render(){ S=teaVis.filter("km",SA).filter(function(o){ return !o.only||o.only===(V.typ||"ang"); }); if(step>=S.length) step=S.length-1; var st=$("kmStage"); st.innerHTML='<div class="ak-scr">'+S[step].h()+'</div>';
         $("kmDots").innerHTML=S.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===step?'on':(i<step?'done':''))+'" aria-label="Schritt '+(i+1)+'"></button>'; }).join("");
         $("kmNote").innerHTML='<b>Sprechzettel</b>'+S[step].n;
         document.querySelector("#kmCard .ak-prev").style.visibility=step>0?"visible":"hidden"; document.querySelector("#kmCard .ak-next").style.visibility=step<S.length-1?"visible":"hidden";
         [].forEach.call($("kmDots").querySelectorAll("[data-i]"),function(b){ b.addEventListener("click",function(){ step=+b.dataset.i; render(); }); });
         countUp();
         [].forEach.call(st.querySelectorAll("input[data-k]"),function(inp){ inp.addEventListener("keydown",function(e){ if(e.key==="Enter") inp.blur(); }); inp.addEventListener("change",function(){ var v=inp.value.trim(); V[inp.dataset.k]= v===""? "" : Math.max(0,parseDe(v)||0); render(); var nx=st.querySelector('input[data-k]:placeholder-shown'); if(nx) nx.focus(); }); }); }
-      function prep(){ var hv=$("kmIn"); hv.innerHTML='<div class="km-in"><div class="g1">'+inp("ein","Einnahmen netto","€")+'</div><div class="g2"><small>Fixkosten fix</small>'+inp("fk","Konsum","€")+inp("fs","Sparen","€")+inp("fh","Haus","€")+inp("fa","Absicherung","€")+'</div><div class="g3"><small>Fixkosten variabel</small>'+inp("var","Konsum variabel","€")+'</div><div class="g4">'+inp("act","Tatsächlich gespart","€")+'</div></div>';
+      function prep(){ var hv=$("kmIn"), sb=V.typ==="selb"; hv.innerHTML='<div class="km-in">'+(sb?'<div class="g0"><small>Firma · im Monat (Durchschnitt)</small>'+inp("um","Umsatz","€")+inp("bk","Betriebskosten","€")+'</div>':'')+'<div class="g1">'+inp("ein",sb?"Unternehmerlohn (fest)":"Einnahmen netto","€")+'</div><div class="g2"><small>Fixkosten fix</small>'+inp("fk","Konsum","€")+inp("fs","Sparen","€")+inp("fh","Haus","€")+inp("fa","Absicherung","€")+'</div><div class="g3"><small>Fixkosten variabel</small>'+inp("var","Konsum variabel","€")+'</div><div class="g4">'+inp("act","Tatsächlich gespart","€")+'</div></div>';
         [].forEach.call(hv.querySelectorAll("input[data-k]"),function(el){ el.addEventListener("keydown",function(e){ if(e.key==="Enter") el.blur(); }); el.addEventListener("change",function(){ var v=el.value.trim(); V[el.dataset.k]= v===""? "" : Math.max(0,parseDe(v)||0); if(v!=="") el.value=fmtNum.format(V[el.dataset.k]); try{ localStorage.setItem("tea-km-v1",JSON.stringify(V)); }catch(e){} render(); }); }); }
       prep();
       teaVis.panel("km","kmCard",function(){ return SA; },function(){ render(); },'<div class="tv-h">Der Mandant ist …</div><div class="km-typ"><button type="button" data-kmt="ang">👔 Angestellt</button><button type="button" data-kmt="selb">💼 Selbstständig</button></div><div class="km-st" id="kmSt"><label>Steuer-Rücklage vom Umsatz <input id="kmStIn" inputmode="decimal"> %</label><small>mit dem Steuerberater festlegen – Standard 30 %</small></div><div class="tv-h">Zahlen aus der Analyse</div><div id="kmPrepSlot"></div>',"⚙ Einstellungen");
       (function(){ var c=$("kmCard"), old=$("kmPrep"), inn=$("kmIn"); if(inn) $("kmPrepSlot").appendChild(inn); if(old) old.parentNode.removeChild(old);
         var syncT=function(){ [].forEach.call(c.querySelectorAll("[data-kmt]"),function(b){ b.classList.toggle("on",(V.typ||"ang")===b.dataset.kmt); }); $("kmSt").style.display=V.typ==="selb"?"":"none"; $("kmStIn").value=has("steuer")?fmtNum.format(V.steuer):""; $("kmStIn").placeholder="30"; };
-        [].forEach.call(c.querySelectorAll("[data-kmt]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); V.typ=b.dataset.kmt; try{ localStorage.setItem("tea-km-v1",JSON.stringify(V)); }catch(x){} syncT(); render(); }); });
+        [].forEach.call(c.querySelectorAll("[data-kmt]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); V.typ=b.dataset.kmt; try{ localStorage.setItem("tea-km-v1",JSON.stringify(V)); }catch(x){} syncT(); prep(); render(); }); });
         $("kmStIn").addEventListener("input",function(){ var n=parseDe(this.value); V.steuer=n>0?Math.min(60,n):""; try{ localStorage.setItem("tea-km-v1",JSON.stringify(V)); }catch(x){} render(); });
         $("kmStIn").addEventListener("click",function(e){ e.stopPropagation(); });
         syncT(); })();
