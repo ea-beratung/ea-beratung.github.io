@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="20.12. 23:45";</script>
+window.TEA_VER="20.12. 23:55";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3246,6 +3246,8 @@ body.tm-serv .pgtabs button[data-pg=wz],body.tm-serv .pgtabs button[data-pg=lb],
 @keyframes ugFall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
 .hero-ag{margin-top:18px;position:relative;z-index:2}.hero-ag-l{font-size:11px;letter-spacing:.2em;font-weight:700;color:#A88449;text-transform:uppercase;margin-bottom:9px}.hero-ag-c{display:flex;gap:10px;flex-wrap:wrap;max-width:640px}.hero-ag-c>div{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 9px;background:rgba(255,255,255,.88);border:1.5px solid #E2D3B5;border-radius:14px;box-shadow:0 6px 16px rgba(142,108,56,.12);font-weight:700;font-size:15px;color:#2A2318}.hero-ag-c span{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#C9A24E,#8E6C38);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}.hero-ag-c .more{padding:9px 14px;color:#8E6C38}
 @media(max-width:800px){.hero-ag-c>div{font-size:13.5px;padding:7px 12px 7px 7px}.hero-ag-c span{width:24px;height:24px}}
+
+body.tm-serv #tselL .tsr:has(input[data-t=wz]),body.tm-serv #tselL .tsr:has(input[data-t=lb]),body.tm-serv #tselL .tsr:has(input[data-t=py]),body:not(.tm-serv) #tselL .tsr:has(input[data-t=ug]){display:none!important}
 </style>
 </head>
 <body>
@@ -13275,5 +13277,6 @@ var qrcode = function() {
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initAg); else initAg();
 })();
 </script>
+<script>(function(){ function f(){ var sv=document.body.classList.contains("tm-serv"); [].forEach.call(document.querySelectorAll("#tselL .tsr"),function(r){ var i=r.querySelector("input[data-t]"); if(!i) return; var t=i.dataset.t; r.style.display=(sv&&(t==="wz"||t==="lb"||t==="py"))||(!sv&&t==="ug")?"none":""; }); } var L=document.getElementById("tselL"); if(L) new MutationObserver(f).observe(L,{childList:true}); new MutationObserver(f).observe(document.body,{attributes:true,attributeFilter:["class"]}); f(); })();</script>
 </body>
 </html>
