@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="20.12. 22:05";</script>
+window.TEA_VER="20.12. 22:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3167,6 +3167,40 @@ body.gs-on .pa-badge .pa-lb,body.gs-on .pa-badge .pa-seg{display:none}
 body.area-ta #mpOpen,body.tm-wb #mpOpen,body.area-ta .pa-box,body.tm-wb .pa-box{display:none!important}body.area-ta .pa-badge,body.tm-wb .pa-badge{display:none!important}
 
 body.area-ta #teaFormsBtn,body.tm-wb #teaFormsBtn{display:none!important}
+
+/* Menü neu: Schritte */
+@media(min-width:700px){#tselP.tselp{width:440px!important;padding:20px 22px 16px!important}}
+#tselP{position:fixed}
+#tselP .tsx{position:sticky;top:-6px;float:right;margin:-6px -6px 0 0;width:32px;height:32px;border-radius:50%;border:1px solid #E2D3B5;background:#fff;color:#8E6C38;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;z-index:2}
+#tselP .tsq{display:flex;align-items:center;gap:9px;margin:16px 0 9px;font-weight:700;font-size:14.5px;color:var(--ink);letter-spacing:0;text-transform:none}
+#tselP .tsq.q1{margin-top:2px}
+#tselP .tsq i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#8E6C38;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#tselP .tarea{margin-bottom:0}
+#tselP>.tselh:not(.tsl-tg){display:none!important}
+#tselP .tmode{display:flex!important;flex-wrap:wrap;gap:7px;border:0;padding:0;background:none;backdrop-filter:none;margin-top:0}
+#tselP .tmode [data-m]{flex:0 0 auto;min-height:0!important;padding:8px 14px;border:1px solid #E2D3B5;border-radius:999px;background:#fff;text-align:center}
+#tselP .tmode [data-m] b{font-size:13.5px}
+#tselP .tmode [data-m] small{display:none!important}
+#tselP .tmode>div{flex:0 0 100%}
+#tselP .tmode [data-m].on{border-color:#C9A96E}
+#tselP .tsflow{margin-top:10px;font-size:12.5px;line-height:1.45;color:#7A6E5E;background:#FAF7F1;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#tselP .tsflow b{color:#8E6C38;font-weight:700;white-space:nowrap;cursor:pointer}
+#tselP .tsl-tg{display:none!important}
+#tselP .pa-box{margin:0;padding:0;border:0;background:none;box-shadow:none}
+#tselP .tsq.q3{display:none}
+body.tm-erst:not(.area-ta) #tselP .tsq.q3,body.tm-serv:not(.area-ta) #tselP .tsq.q3{display:flex}
+body.area-ta #tselP .tsq.q2,body.area-ta #tselP .tsflow,body.tm-wb #tselP .tsq.q2,body.tm-wb #tselP .tsflow{display:none!important}
+#tselP .mp-open,#tselP .tsform,#tselP .tshelp{display:none!important}
+#tselP .tself .ok{display:none!important}
+#tselP:not(.tsl-open) .tself{display:none}
+#tselP .tstools{border-top:1px solid #EADFCB;margin-top:18px;padding-top:12px}
+#tselP .tstools small{display:block;font-size:10.5px;letter-spacing:.16em;color:#B09A72;font-weight:700;margin-bottom:8px}
+#tselP .tstools div{display:flex;gap:7px}
+#tselP .tstools span{flex:1;text-align:center;padding:9px 6px;border:1px solid #EADFCB;border-radius:12px;font-size:13px;font-weight:600;color:#5E4520;background:#FBF8F2;cursor:pointer;white-space:nowrap}
+#tselP .tstools span:hover{border-color:#C9A96E}
+body.area-ta #tselP .tstools [data-t=mp],body.area-ta #tselP .tstools [data-t=fo],body.tm-wb #tselP .tstools [data-t=mp],body.tm-wb #tselP .tstools [data-t=fo]{display:none}
+
+#tselP #tTaList span.on{background:#8E6C38!important;color:#fff!important;border-color:#8E6C38!important}
 </style>
 </head>
 <body>
@@ -13030,6 +13064,38 @@ var qrcode = function() {
   norm(document);
   var tm=null; new MutationObserver(function(){ clearTimeout(tm); tm=setTimeout(function(){ norm(document); [].forEach.call(document.querySelectorAll("iframe"),function(f){ try{ norm(f.contentDocument); }catch(e){} }); },150); }).observe(document.body,{childList:true,subtree:true});
   [].forEach.call(document.querySelectorAll("iframe"),function(f){ f.addEventListener("load",function(){ try{ var d=f.contentDocument; norm(d); new MutationObserver(function(){ norm(d); }).observe(d.body,{childList:true,subtree:true}); }catch(e){} }); });
+})();</script>
+<script>(function(){
+  var P=document.getElementById("tselP"); if(!P) return;
+  function el(h){ var d=document.createElement("div"); d.innerHTML=h; return d.firstChild; }
+  var ar=document.getElementById("tArea"), tm=document.getElementById("tMode"), pa=document.getElementById("paBox"), tg=P.querySelector(".tsl-tg"), L=document.getElementById("tselL"), F=P.querySelector(".tself");
+  var ok=P.querySelector(".tself .ok");
+  function close(){ if(ok) ok.click(); }
+  var x=el('<span class="tsx" role="button" aria-label="Schließen" title="Schließen">✕</span>'); P.insertBefore(x,P.firstChild); x.onclick=close;
+  ar.parentNode.insertBefore(el('<div class="tsq q1"><i>1</i>Wo bist du?</div>'),ar);
+  var tl=document.getElementById("tTaList"); if(tl&&tl.previousElementSibling!==ar){} 
+  var q2=el('<div class="tsq q2"><i>2</i>Welcher Termin steht an?</div>'); tm.parentNode.insertBefore(q2,tm);
+  var fl=el('<div class="tsflow"><span class="tsft"></span><b role="button">Seiten anpassen ▾</b></div>');
+  tm.parentNode.insertBefore(fl,tm.nextSibling);
+  fl.querySelector("b").onclick=function(){ tg&&tg.click(); setTimeout(upd,60); };
+  if(L){ fl.parentNode.insertBefore(L,fl.nextSibling); if(F) L.parentNode.insertBefore(F,L.nextSibling); }
+  var q3=el('<div class="tsq q3"><i>3</i>Mit wem?</div>'); var after=F||L||fl; after.parentNode.insertBefore(q3,after.nextSibling); if(pa) q3.parentNode.insertBefore(pa,q3.nextSibling);
+  var tools=el('<div class="tstools"><small>WERKZEUGE</small><div><span role="button" data-t="mp">📁 Mappen</span><span role="button" data-t="fo">📄 Formulare</span><span role="button" data-t="hi">❓ Hilfe</span></div></div>');
+  P.appendChild(tools);
+  tools.addEventListener("click",function(e){ var t=e.target.closest("[data-t]"); if(!t) return; var id={mp:"mpOpen",fo:"teaFormsBtn",hi:"teaHelp"}[t.dataset.t]; var b=document.getElementById(id); if(b) b.click(); });
+  function upd(){
+    var names=[].slice.call(document.querySelectorAll(".wrap > button")).filter(function(b){ return b.offsetParent!==null && !b.classList.contains("tab-home") && !b.classList.contains("tab-gold"); }).map(function(b){ return b.textContent.trim(); });
+    var t=names.slice(0,4).join(" → ")+(names.length>4?" → …":""); fl.querySelector(".tsft").textContent=t||"–";
+    fl.querySelector("b").textContent=P.classList.contains("tsl-open")?"Schließen ▴":"Seiten anpassen ▾";
+  }
+  P.addEventListener("click",function(e){
+    setTimeout(upd,80);
+    var m=e.target.closest("#tMode [data-m]");
+    if(m){ var v=m.getAttribute("data-m"); if(v==="fs"){ setTimeout(close,250); } }
+    });
+  document.addEventListener("click",function(e){ var p=e.target.closest&&e.target.closest("#tselP .pa-sw [data-pa]"); if(p&&p.getAttribute("data-pa")==="0") setTimeout(close,250); },true);
+  var btn=document.getElementById("tselBtn"); if(btn) btn.addEventListener("click",function(){ setTimeout(upd,60); });
+  upd();
 })();</script>
 </body>
 </html>
