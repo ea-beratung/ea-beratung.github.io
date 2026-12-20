@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="20.12. 00:20";</script>
+window.TEA_VER="20.12. 19:55";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3093,6 +3093,22 @@ body.area-ta.ta-home #taStage{width:100%;position:relative}
 body.area-ta.ta-home .tah-t button{background:rgba(255,255,255,.85)}
 
 body.area-ta.ta-home #taTabs{display:none!important}
+
+.fr-rows{max-width:900px;margin:16px auto 8px;display:flex;flex-direction:column;gap:12px}
+.fr-r{display:grid;grid-template-columns:150px 1fr 120px;gap:14px;align-items:center;text-align:left}.fr-l b{display:block;font-size:16px}.fr-l small{font-size:12px;color:#6B6358}
+.fr-bar{display:flex;height:46px;border-radius:12px;background:#F3EADA;overflow:hidden}.fr-bar i{display:flex;align-items:center;justify-content:center;font-style:normal;height:100%;animation:frGrow .9s cubic-bezier(.3,1,.4,1) both;transform-origin:left}
+.fr-bar .g{background:linear-gradient(90deg,#D9B15C,#B8955A)}.fr-bar .g2{background:linear-gradient(90deg,#D9B15C,#B8955A);animation-delay:.5s}
+.fr-bar .ry{background:repeating-linear-gradient(135deg,#F2C9C0 0 8px,#E8B4AE 8px 16px);animation-delay:1.1s}.fr-bar .ra{background:#C9776A;animation-delay:1.6s}
+.fr-bar span{font-size:12px;font-weight:800;color:#5A2620;white-space:nowrap;overflow:hidden}.fr-bar .ra span{color:#fff}
+.fr-v{font-family:"Source Serif 4",Georgia,serif;font-size:26px;text-align:right}.fr-v b{color:#8E3B2F}
+.fr-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:900px;margin:10px auto 0}.fr-k>div{background:#FBE9E5;border:1.5px solid #E8B4AE;border-radius:14px;padding:10px 12px;text-align:left;opacity:0;animation:kiUp .5s 2s forwards}
+.fr-k>div:nth-child(2){animation-delay:2.2s}.fr-k .t{background:#fff;border:2.5px solid #C9776A;animation-delay:2.5s!important}
+.fr-k small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8E3B2F}.fr-k b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:28px;color:#8E3B2F}.fr-k span{font-size:13px;color:#6B6358}
+.fr-w{max-width:900px;margin:10px auto 0;background:#FFF7E0;border:1.5px solid #F2D27A;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;text-align:left}
+@keyframes frGrow{from{transform:scaleX(0)}to{transform:none}}
+@media(max-width:700px){.fr-r{grid-template-columns:1fr}.fr-v{text-align:left}.fr-k{grid-template-columns:1fr}}
+
+#gsRulesBtn{display:none!important}
 </style>
 </head>
 <body>
@@ -4582,7 +4598,7 @@ setTopic(topic);
     <p class="sub">Vier Zahlen genügen. Danach siehst du, was im Alter fehlt und was es kostet, die Lücke zu schließen.</p>
     <div class="rl-in">
       <div class="vr-f"><label for="rlAge">Alter heute</label><div class="pin2"><input id="rlAge" inputmode="decimal"><span>Jahre</span></div></div>
-      <div class="vr-f"><label for="rlRet">Ruhestand mit</label><div class="pin2"><input id="rlRet" inputmode="decimal"><span>Jahren</span></div><div class="vr-chips" data-for="rlRet"><button data-v="63">63</button><button data-v="65">65</button><button data-v="67">67</button></div></div>
+      <div class="vr-f"><label for="rlRet">Ruhestand mit</label><div class="pin2"><input id="rlRet" inputmode="decimal"><span>Jahren</span></div><div class="vr-chips" data-for="rlRet"><button data-v="62">62</button><button data-v="63">63</button><button data-v="64">64</button><button data-v="65">65</button><button data-v="66">66</button><button data-v="67">67</button></div></div>
       <div class="vr-f"><label for="rlBrutto">Brutto / Monat</label><div class="pin2"><input id="rlBrutto" inputmode="decimal"><span>€</span></div></div>
       <div class="vr-f"><label for="rlNetto">Netto / Monat</label><div class="pin2"><input id="rlNetto" inputmode="decimal"><span>€</span></div></div>
       <div class="vr-f"><label for="rlWishE">Wunscheinkommen</label><div class="pin2"><input id="rlWishE" inputmode="decimal" placeholder="z. B. 2.200"><span>€ / Monat</span></div><div class="vr-chips" data-for="rlWish"><button data-v="70">70 %</button><button data-v="80">80 %</button><button data-v="90">90 %</button></div><div class="vr-day" id="rlWishH"></div></div>
@@ -5628,7 +5644,12 @@ setTopic(topic);
     window.teaRL=function(){ try{ if(!st||!st.a) calc(); }catch(e){} return st; };
     function calc(){
       var a=vr(), n=Math.max(0,v.ret-v.age), yrs=Math.max(0,Math.min(50,v.ret-22));
-      var gross = v.info>0 ? v.info : (v.status==="selb" ? 0 : Math.min(v.brutto,BBG)*12/DE*yrs*RW);
+      var RAG=67, est=function(y){ return v.status==="selb" ? 0 : Math.min(v.brutto,BBG)*12/DE*y*RW; };
+      var g67 = v.info>0 ? v.info : est(Math.max(0,Math.min(50,RAG-22)));
+      var gYrs = v.info>0 ? (v.ret<RAG ? v.info*Math.max(0,Math.min(1,(v.ret-22)/(RAG-22))) : v.info) : est(yrs);
+      var absQ = v.ret<RAG ? Math.min(0.144,Math.round((RAG-v.ret)*12)*0.003) : 0;
+      var gross = gYrs*(1-absQ);
+      var early = {on:v.ret<RAG, ret:v.ret, g67:g67, lossYrs:Math.max(0,g67-gYrs), lossAbs:gYrs*absQ, abs:absQ, before63:v.ret<63, f:NETF*(v.niv/48)};
       var ges0 = gross*NETF*(v.niv/48), realF=function(ii){ return Math.pow((1+v.adj/100)/(1+ii),n); }, ges = ges0*realF(a.i);
       var df = v.conv ? Math.pow(1+a.i,n) : 1;
       var have={ges:ges,basis:v.basis/df,bav:v.bav/df,riester:v.riester/df,privat:v.privat/df};
@@ -5664,7 +5685,7 @@ setTopic(topic);
       var rateAt=function(ii){ var d2=v.conv?Math.pow(1+ii,n):1, hs=ges0*realF(ii)+(v.basis+v.bav+v.riester+v.privat)/d2, gp=Math.max(0,wish-hs); return needRate(gp*capPerEuro()*Math.pow(1+ii,n),n,a.z); };
       var gapAt=function(ii){ var d2=v.conv?Math.pow(1+ii,n):1; return Math.max(0,wish-(ges0*realF(ii)+(v.basis+v.bav+v.riester+v.privat)/d2)); };
       var infx={g1:gapAt(a.i+0.01),r0:rateAt(0), r1:rateAt(a.i+0.01), wishNom:wish*Math.pow(1+a.i,n)};
-      st={avd:avd,ges0:ges0,gapNom:Math.max(0,wish-haveSum)*Math.pow(1+a.i,n),ang:ang,dfA:dfA,modB:modB,leibPlan:leibPlan,vermPlan:vermPlan,infx:infx,bav:bav,bavx:bavx,basx:basx,tax:tax,a:a,n:n,gross:gross,have:have,plan:plan,wish:wish,haveSum:haveSum,planSum:planSum,gap:gap,rest:rest,capToday:capToday,capNom:capNom,rate:rate,rate5:rate5,restRate:restRate};
+      st={early:early,avd:avd,ges0:ges0,gapNom:Math.max(0,wish-haveSum)*Math.pow(1+a.i,n),ang:ang,dfA:dfA,modB:modB,leibPlan:leibPlan,vermPlan:vermPlan,infx:infx,bav:bav,bavx:bavx,basx:basx,tax:tax,a:a,n:n,gross:gross,have:have,plan:plan,wish:wish,haveSum:haveSum,planSum:planSum,gap:gap,rest:rest,capToday:capToday,capNom:capNom,rate:rate,rate5:rate5,restRate:restRate};
       draw(); save();
     }
     function draw(){
@@ -5959,7 +5980,15 @@ setTopic(topic);
            '<div class="aw">'+rows+'</div>'+
            '<div class="aw-st"><div style="--d:3.4s"><b>Jeder 5.</b><span>ab 65 ist heute armutsgefährdet</span><small>19,7 % · Statistisches Bundesamt 2025</small></div><div style="--d:3.8s"><b>764.000</b><span>Menschen brauchen Grundsicherung im Alter – so viele wie nie</span><small>Ende 2025 · Statistisches Bundesamt</small></div></div>'+
            '<div class="aw-claim" style="--d:4.3s">Die gute Nachricht: <b>Du hast es heute noch selbst in der Hand.</b></div><p class="gs-fine">Rentenniveau vor Steuern (Standardrente, 45 Jahre Durchschnittsverdienst). 2040 nach Rentenversicherungsbericht 2026 (46,4 %) – Modellrechnung nach geltendem Recht. Die Rente steigt weiter in Euro, hält aber mit den Löhnen nicht Schritt.</p></div>'; }},
-      {k:"regeln", show:function(){ return v.rgOn!==false; }, note:"Grundregel erklären: „Was beim Einzahlen gefördert wird, wird beim Auszahlen versteuert – das regelt das Alterseinkünftegesetz.“ Schritt für Schritt durchklicken. Nur so tief, wie der Mandant es wissen will.",
+      {k:"frueh", show:function(){ return st.early&&st.early.on&&st.early.g67>0; }, note:"Nur sichtbar, wenn der Mandant früher als mit 67 in Rente will. „Du willst mit "+(st.early?st.early.ret:"")+" aufhören – super Ziel. Aber schau, was das bei der gesetzlichen Rente bedeutet.“ Erst den goldenen Balken (67), dann die zwei roten Stücke: weniger Beitragsjahre und der Abschlag – und der gilt lebenslang. „Genau diese Lücke planen wir jetzt mit ein.“ Für Partner: Abschlag 0,3 % je Monat vor 67, max. 14,4 %; Altersrente für langjährig Versicherte ab 63 mit 35 Jahren; besonders langjährig Versicherte (45 Jahre) ab 65 ohne Abschlag; vor 63 nur bei Schwerbehinderung. Werte sind Schätzungen – maßgeblich ist die Rentenauskunft.",
+         html:function(){ var e=st.early, f=e.f, a67=e.g67*f, ly=e.lossYrs*f, la=e.lossAbs*f, now=Math.max(0,a67-ly-la), tot=ly+la, W=function(x){ return Math.max(0,x/a67*100); }, yrs=Math.round((67-e.ret)*10)/10;
+           return '<div class="gs-c fr"><div class="gs-eb">Früher in Rente?</div><div class="gs-h">Mit '+e.ret+' statt 67 –<br><span class="gold">was kostet dich das?</span></div>'+
+             '<div class="fr-rows"><div class="fr-r"><div class="fr-l"><b>Rente mit 67</b><small>gesetzlich, netto</small></div><div class="fr-bar"><i class="g" style="width:100%"></i></div><div class="fr-v">'+fmtEUR.format(Math.round(a67))+'</div></div>'+
+             '<div class="fr-r"><div class="fr-l"><b>Rente mit '+e.ret+'</b><small>gesetzlich, netto</small></div><div class="fr-bar"><i class="g2" style="width:'+W(now)+'%"></i><i class="ry" style="width:'+W(ly)+'%"></i><i class="ra" style="width:'+W(la)+'%"></i></div><div class="fr-v"><b>'+fmtEUR.format(Math.round(now))+'</b></div></div></div>'+
+             '<div class="fr-k"><div><small>Weniger Beitragsjahre</small><b>− '+fmtEUR.format(Math.round(ly))+'</b><span>'+yrs+' Jahre weniger einzahlen</span></div><div><small>Abschlag '+fmtNum.format(Math.round(e.abs*1000)/10)+' %</small><b>− '+fmtEUR.format(Math.round(la))+'</b><span>jeden Monat – lebenslang</span></div><div class="t"><small>Zusammen</small><b>− '+fmtEUR.format(Math.round(tot))+'</b><span>pro Monat weniger</span></div></div>'+
+             (e.before63?'<p class="fr-w">⚠ Vor 63 gibt es in der Regel noch keine gesetzliche Altersrente (Ausnahme: Schwerbehinderung). Die Jahre bis 63 musst du komplett selbst finanzieren.</p>':'')+
+             '<p class="gs-fine">Schätzung in heutigem Geld: 0,3 % Abschlag je Monat vor 67 (max. 14,4 %), weniger Beitragsjahre anteilig. Besonders langjährig Versicherte (45 Jahre) können ab 65 ohne Abschlag gehen. Maßgeblich ist deine Rentenauskunft.</p></div>'; }},
+        {k:"regeln", show:function(){ return v.rgOn!==false; }, note:"Grundregel erklären: „Was beim Einzahlen gefördert wird, wird beim Auszahlen versteuert – das regelt das Alterseinkünftegesetz.“ Schritt für Schritt durchklicken. Nur so tief, wie der Mandant es wissen will.",
        html:function(){ return '<div class="gs-c gs-rules">'+$("rgCard").innerHTML.replace(/<div class="no-print"[\s\S]*$/,'').replace(/ data-init="1"/g,'').replace(/ rg-hid| rg-d| rg-on| rg-cur| rg-new/g,'').replace(/data-step="\d"/,'data-step="1"')+'</div>'; },
        after:function(el){ if(window.rgInit) window.rgInit(el); }},
       {k:"life", note:"Wunsch aus der Analyse bestätigen: „Das hattest du dir gewünscht – passt das noch?“ Kurz nicken lassen, dann weiter.",
@@ -12795,7 +12824,7 @@ var qrcode = function() {
   var F=function(id,label,unit,hint,opt){ return {t:"in",id:id,l:label,u:unit,h:hint,opt:opt}; }, C=function(f,label,opts,hint){ return {t:"ch",f:f,l:label,o:opts,h:hint}; };
   function steps(){ var selb=chipOn("rlStat")==="selb";
     var st=[
-      {n:"Der Mandant",d:"Aus dem Finanzinterview.",f:[F("rlAge","Alter heute","Jahre"),C("rlRet","Ruhestand mit",[["63","63"],["65","65"],["67","67"]]),C("rlStat","Beruflich",[["ang","Angestellt"],["selb","Selbstständig"]]),
+      {n:"Der Mandant",d:"Aus dem Finanzinterview.",f:[F("rlAge","Alter heute","Jahre"),C("rlRet","Ruhestand mit",[["62","62"],["63","63"],["64","64"],["65","65"],["66","66"],["67","67"]],"Früher als 67? Das Tool rechnet die Einbußen bei der gesetzlichen Rente automatisch mit."),C("rlStat","Beruflich",[["ang","Angestellt"],["selb","Selbstständig"]]),
         selb?F("rlZve","Zu versteuerndes Einkommen","€ / Jahr","steht im letzten Steuerbescheid"):F("rlBrutto","Brutto im Monat","€","steht auf der Gehaltsabrechnung"),F("rlNetto","Netto im Monat","€","was auf dem Konto ankommt"),C("rlFam","Familienstand",[["ledig","Ledig"],["verh","Verheiratet"]],"für den Steuervorteil"),C("rlKi","Kirchensteuer",[["0","Nein"],["9","Ja"]]),C("rlInf","Inflation",[["2","2 %"],["3","3 %"],["4","4 %"]],"Standard: 2 %"),C("rlZins","Rendite",[["4","4 %"],["6","6 %"],["8","8 %"]],"Standard: 6 %")],
        ok:function(){ return val("rlAge")>0 && (selb?val("rlZve")>0:val("rlBrutto")>0) && val("rlNetto")>0; }},
       {n:"Gesetzliche Rente & was schon da ist",d:"Renteninformation der Deutschen Rentenversicherung bzw. Versorgungswerk – und Verträge, die er schon hat (Rente laut Standmitteilung).",f:[F("rlInfo","Gesetzliche Rente laut Renteninfo","€ / Monat","Zeile „Höhe Ihrer künftigen Regelaltersrente“ – leer lassen = das Tool schätzt",true),F("rlBasis","Hat schon: Basisrente","€ / Monat","",true),F("rlBav","Hat schon: Betriebsrente","€ / Monat","",true),F("rlRiester","Hat schon: Riester","€ / Monat","",true),F("rlPrivat","Hat schon: Private Rente","€ / Monat","",true)],ok:function(){ return true; }},
