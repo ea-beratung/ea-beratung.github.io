@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="20.12. 21:35";</script>
+window.TEA_VER="20.12. 21:55";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3160,6 +3160,11 @@ body.gs-on .pa-badge .pa-lb,body.gs-on .pa-badge .pa-seg{display:none}
 .ws-res.ok{background:#EEF3EF;border:2px solid #4F6B5A;color:#2E6B4F}.ws-res.no{background:#FBE9E5;border:2px solid #C9776A;color:#8E3B2F}
 .ws-ng{max-width:1080px;margin:12px auto 0;background:#fff;border:1.5px solid #E9D7B0;border-radius:14px;padding:10px 14px;font-size:15px;text-align:left;opacity:0;animation:kiUp .5s forwards}
 @media(max-width:760px){.ws{grid-template-columns:1fr}.ws-r{grid-template-columns:110px 1fr 80px}}
+
+.pa-box{display:none}body.tm-erst .pa-box,body.tm-serv .pa-box{display:block}
+.lb-set .lb-in{padding:8px 4px}.lb-set label.lb-g{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+
+body.area-ta #mpOpen,body.tm-wb #mpOpen,body.area-ta .pa-box,body.tm-wb .pa-box{display:none!important}body.area-ta .pa-badge,body.tm-wb .pa-badge{display:none!important}
 </style>
 </head>
 <body>
@@ -13002,7 +13007,7 @@ var qrcode = function() {
       (t==="all"?'':'<button type="button" class="pr-all" data-prall="1">Gesamtübersicht aller Themen ›</button>')+'<p class="pr-f">Werte laut Vorbereitung und Empfehlung. Maßgeblich sind Antrag und Bedingungen.</p></div>';
     M.innerHTML=h; M.classList.add("on"); }
   function ui(){ var B=document.getElementById("paBox"); if(B){ [].forEach.call(B.querySelectorAll("[data-pa]"),function(x){ x.classList.toggle("on",(x.dataset.pa==="1")===!!P.on); }); B.classList.toggle("on",!!P.on); var a=document.getElementById("paN1"), b=document.getElementById("paN2"); if(a&&document.activeElement!==a) a.value=P.n1||""; if(b&&document.activeElement!==b) b.value=P.n2||""; }
-    var G=document.getElementById("paBadge"); if(!G) return; var p=pg(), show=P.on&&PG.indexOf(p)>=0; G.classList.toggle("on",show); if(!show) return;
+    var G=document.getElementById("paBadge"); if(!G) return; var p=pg(), bc=document.body.classList, show=P.on&&PG.indexOf(p)>=0&&(bc.contains("tm-erst")||bc.contains("tm-serv")); G.classList.toggle("on",show); if(!show) return;
     G.innerHTML='<span class="pa-lb">✎ Zahlen von</span><span class="pa-seg"><button type="button" data-pgo="1" class="'+(P.cur===1?'on':'')+'">'+esc(nm(1))+'</button><button type="button" data-pgo="2" class="'+(P.cur===2?'on':'')+'">'+esc(nm(2))+'</button></span><button type="button" class="pa-r" data-pres="1">👥 Ergebnis</button>'; }
   document.addEventListener("click",function(e){ var t=e.target.closest&&e.target.closest("[data-pa],[data-pgo],[data-pres],[data-prx],[data-prall]"); if(!t) return; e.stopPropagation();
     if(t.dataset.pgo){ swap(+t.dataset.pgo); return; }
@@ -13012,6 +13017,17 @@ var qrcode = function() {
   new MutationObserver(ui).observe(document.body,{attributes:true,attributeFilter:["class"]}); ui();
   window.teaPaarRes=openRes;
   try{ sessionStorage.removeItem("tea-pa-deck"); }catch(e){}
+})();</script>
+<script>(function(){
+  /* Lebensstrahl: Gesetzlich hinter ⚙ */
+  (function(){ var c=document.getElementById("lbCard"), g=c&&c.querySelector("label.lb-g"), h=c&&c.querySelector(".ak-head"); if(!g||!h) return; var d=document.createElement("details"); d.className="ak-prep no-print lb-set"; d.innerHTML='<summary>⚙ Einstellungen</summary><div class="lb-in"></div>'; d.querySelector(".lb-in").appendChild(g); h.parentNode.insertBefore(d,h.nextSibling); })();
+  /* Einheitlich: nur ⚙ */
+  var CSS='.gear-only{font-size:0!important;letter-spacing:0!important;color:transparent!important}.gear-only::after{content:"⚙";font-size:22px;color:#8E6C38;letter-spacing:0;line-height:1}summary.gear-only{list-style:none;display:inline-flex!important;align-items:center;justify-content:center;width:46px;height:42px;padding:0!important;border-radius:12px;cursor:pointer}summary.gear-only::-webkit-details-marker{display:none}summary.gear-only::marker{content:""}details[open]>summary.gear-only{background:#F7F0E2}button.gear-only{min-width:46px;min-height:40px}';
+  function norm(doc){ if(!doc||!doc.body) return; if(!doc.getElementById("gearCss")){ var st=doc.createElement("style"); st.id="gearCss"; st.textContent=CSS; (doc.head||doc.body).appendChild(st); }
+    [].forEach.call(doc.querySelectorAll("summary,button,.selbar>span,.selbar span"),function(e){ if(e.classList.contains("gear-only")) return; if(e.closest(".wb-scr,#taSec,#wbCard,.pa-res")) return; var t=(e.textContent||"").trim(); if(t.charAt(0)!=="⚙"||t.length>70) return; if(/Tagesziel/.test(t)) return; e.classList.add("gear-only"); e.setAttribute("title",t.replace(/^⚙\uFE0F?\s*/,"")); e.setAttribute("aria-label",e.getAttribute("title")); }); }
+  norm(document);
+  var tm=null; new MutationObserver(function(){ clearTimeout(tm); tm=setTimeout(function(){ norm(document); [].forEach.call(document.querySelectorAll("iframe"),function(f){ try{ norm(f.contentDocument); }catch(e){} }); },150); }).observe(document.body,{childList:true,subtree:true});
+  [].forEach.call(document.querySelectorAll("iframe"),function(f){ f.addEventListener("load",function(){ try{ var d=f.contentDocument; norm(d); new MutationObserver(function(){ norm(d); }).observe(d.body,{childList:true,subtree:true}); }catch(e){} }); });
 })();</script>
 </body>
 </html>
