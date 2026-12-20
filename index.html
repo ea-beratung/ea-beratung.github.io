@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="20.12. 23:30";</script>
+window.TEA_VER="20.12. 23:45";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3230,7 +3230,7 @@ body.tm-serv .pgtabs button[data-pg=wz],body.tm-serv .pgtabs button[data-pg=lb],
 .ug-row .r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
 .ug-row.on{border-color:#C9A96E;background:#FFF8E8}
 .ug-chips{display:flex;gap:8px}.ug-chips span{cursor:pointer;padding:7px 14px;border:1.5px solid #E2D3B5;border-radius:999px;font-weight:700;background:#fff}.ug-chips span.on{background:#8E6C38;color:#fff;border-color:#8E6C38}
-.ug-rd small{display:block;margin-top:6px;color:var(--ink-soft);font-size:12px}
+.ug-hint{display:block;font-size:11px;color:var(--ink-soft);margin-top:3px}.ug-rd small{display:block;margin-top:6px;color:var(--ink-soft);font-size:12px}
 @media(max-width:800px){.ug-rows{grid-template-columns:1fr 1fr}}
 @keyframes ugUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes ugCoin{from{opacity:0;transform:translateY(-60px)}to{opacity:1;transform:none}}
@@ -3427,7 +3427,7 @@ body.tm-serv .pgtabs button[data-pg=wz],body.tm-serv .pgtabs button[data-pg=lb],
       <div class="ug-g"><div class="ug-h">Fundament – was ist abgesichert?</div><div class="ug-chk" id="ugF"></div></div>
       <div class="ug-g"><div class="ug-h">Vermögen – was spart er/sie schon? <small>leer lassen = noch offen</small></div>
         <div class="ug-rows" id="ugR"></div></div>
-      <div class="ug-g ug-rd"><div class="ug-h">Rendite für Depot &amp; Vorsorge</div><div class="ug-chips" id="ugRd"></div><small>Bausparen und Kontenmanager werden ohne Zins gerechnet.</small></div>
+      <div class="ug-g ug-rd"><div class="ug-h">Rendite fürs Depot</div><div class="ug-chips" id="ugRd"></div><small>Bausparen und Kontenmanager werden ohne Zins gerechnet.</small></div>
     </div>
   </details>
   <div class="ug-note ak-note">Erst das Fundament zeigen („Das ist schon sicher“), dann wachsen die Stapel – kurz, mittel, lang. Pause bei der Gesamtsumme. Dann auf die gestrichelten Felder zeigen: „Genau da machen wir heute weiter.“</div>
@@ -13159,26 +13159,30 @@ var qrcode = function() {
 <script>(function(){ var b=document.getElementById("ctBtn"), d=document.getElementById("rlSet"); if(!b||!d) return; var w=document.createElement("div"); w.className="rl-ctw"; w.appendChild(b); d.appendChild(w); })();</script>
 <script>(function(){
   var K="tea-ug-v1", $=function(i){ return document.getElementById(i); };
-  var D={f:{vsp:0,kv:0,bu:0},km:{r:"",j:2},dp:{r:"",j:12},bs:{r:"",j:7},vo:{r:"",j:30},rd:6};
+  var D={f:{vsp:0,kv:0,bu:0},km:{r:"",j:2},dp:{r:"",e:"",j:12},bs:{r:"",j:7},vo:{k:"",j:30},rd:6};
   var V; try{ V=JSON.parse(localStorage.getItem(K))||{}; }catch(e){ V={}; }
   function m(a,b){ for(var k in b){ if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])){ a[k]=a[k]||{}; m(a[k],b[k]); } else if(!(k in a)) a[k]=b[k]; } return a; }
-  V=m(V,D);
+  V=m(V,D); if(V.vo&&("r" in V.vo)) delete V.vo.r;
   function save(){ try{ localStorage.setItem(K,JSON.stringify(V)); }catch(e){} }
   var FL=[["vsp","Absicherung","VSP"],["kv","Gesundheit","KV"],["bu","Arbeitskraft","BU"]];
   var RL=[["km","Kontenmanager","Kurzfristig"],["dp","Depot","Mittelfristig"],["bs","Bausparen","Mittelfristig"],["vo","Vorsorge","Langfristig"]];
   function num(x){ x=String(x||"").replace(/\./g,"").replace(",","."); var n=parseFloat(x); return isFinite(n)&&n>0?n:0; }
   function fmt(n){ return Math.round(n).toLocaleString("de-DE")+" €"; }
-  function fv(k){ var o=V[k], r=num(o.r), j=num(o.j); if(!r||!j) return 0; if(k==="bs"||k==="km") return r*12*j; var i=(V.rd||6)/1200, n=12*j; return r*((Math.pow(1+i,n)-1)/i); }
+  function fv(k){ var o=V[k], r=num(o.r), j=num(o.j); if(k==="vo") return num(o.k); if(k==="dp"){ var e=num(o.e); if((!r&&!e)||!j) return 0; var i=(V.rd||6)/1200, n=12*j; return (r?r*((Math.pow(1+i,n)-1)/i):0)+e*Math.pow(1+i,n); } if(!r||!j) return 0; return r*12*j; }
   function form(){
     $("ugF").innerHTML=FL.map(function(f){ return '<span data-f="'+f[0]+'" class="'+(V.f[f[0]]?"on":"")+'">'+f[1]+' <small style="opacity:.6">'+f[2]+'</small></span>'; }).join("");
-    $("ugR").innerHTML=RL.map(function(r){ var o=V[r[0]]; return '<div class="ug-row'+(num(o.r)?" on":"")+'" data-k="'+r[0]+'"><em>'+r[2]+'</em><b>'+r[1]+'</b><label class="r"><input inputmode="decimal" data-i="r" value="'+(o.r||"")+'" placeholder="–"><span>€ / Monat</span></label><label class="r"><input inputmode="decimal" data-i="j" value="'+(o.j||"")+'"><span>Jahre</span></label></div>'; }).join("");
+    $("ugR").innerHTML=RL.map(function(r){ var k=r[0], o=V[k], f=function(i,u,ph){ return '<label class="r"><input inputmode="decimal" data-i="'+i+'" value="'+(o[i]||"")+'" placeholder="'+(ph===undefined?"–":ph)+'"><span>'+u+'</span></label>'; };
+      var body=k==="vo"? f("k","€ zum Rentenbeginn")+'<small class="ug-hint">laut Hochrechnung des Angebots</small>'+f("j","Jahre bis Rente","")
+        : k==="dp"? f("r","€ / Monat")+f("e","€ einmalig")+f("j","Jahre","")
+        : f("r","€ / Monat")+f("j","Jahre","");
+      return '<div class="ug-row'+(fv(k)>0?" on":"")+'" data-k="'+k+'"><em>'+r[2]+'</em><b>'+r[1]+'</b>'+body+'</div>'; }).join("");
     $("ugRd").innerHTML=[4,6,8].map(function(x){ return '<span data-rd="'+x+'" class="'+(V.rd==x?"on":"")+'">'+x+' %</span>'; }).join("");
   }
   var T=null;
   function bind(){
     $("ugF").addEventListener("click",function(e){ var t=e.target.closest("[data-f]"); if(!t) return; V.f[t.dataset.f]=V.f[t.dataset.f]?0:1; t.classList.toggle("on"); save(); draw(false); });
     $("ugRd").addEventListener("click",function(e){ var t=e.target.closest("[data-rd]"); if(!t) return; V.rd=+t.dataset.rd; save(); form(); draw(false); });
-    $("ugR").addEventListener("input",function(e){ var t=e.target, row=t.closest("[data-k]"); if(!row) return; V[row.dataset.k][t.dataset.i]=t.value; row.classList.toggle("on",!!num(V[row.dataset.k].r)); save(); clearTimeout(T); T=setTimeout(function(){ draw(false); },250); });
+    $("ugR").addEventListener("input",function(e){ var t=e.target, row=t.closest("[data-k]"); if(!row) return; V[row.dataset.k][t.dataset.i]=t.value; row.classList.toggle("on",fv(row.dataset.k)>0); save(); clearTimeout(T); T=setTimeout(function(){ draw(false); },250); });
   }
   function coin(x,y,r,cl,dl){ return '<g class="'+cl+'" style="animation-delay:'+dl+'s"><ellipse cx="'+x+'" cy="'+(y+7)+'" rx="'+r+'" ry="'+(r*.32)+'" fill="#8A6629"/><rect x="'+(x-r)+'" y="'+y+'" width="'+(2*r)+'" height="7" fill="url(#ugCv)"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*.32)+'" fill="url(#ugCt)" stroke="#B58C42" stroke-width=".8"/></g>'; }
   function ghost(x,base,n,r,dl){ var t=base-n*8; return '<g class="ug-f" style="animation-delay:'+dl+'s"><path d="M'+(x-r)+' '+t+' V'+(base+4)+' A'+r+' '+(r*.32)+' 0 0 0 '+(x+r)+' '+(base+4)+' V'+t+'" fill="#fff" fill-opacity=".4" stroke="#C9B48A" stroke-width="1.8" stroke-dasharray="6 6"/><ellipse cx="'+x+'" cy="'+t+'" rx="'+r+'" ry="'+(r*.32)+'" fill="#fff" fill-opacity=".6" stroke="#C9B48A" stroke-width="1.8" stroke-dasharray="6 6"/></g>'; }
@@ -13227,13 +13231,13 @@ var qrcode = function() {
       if(on) h+='<text x="'+x+'" y="'+(ty+62)+'" text-anchor="middle" font-size="32" font-weight="700" font-family="\'Source Serif 4\',Georgia,serif" fill="#5E4318">'+fmt(cv)+'</text>';
       else h+='<text x="'+x+'" y="'+(ty+60)+'" text-anchor="middle" font-family="Inter,Arial" font-size="20" font-weight="700" fill="#B5A587">noch offen</text>';
       var nm=c.n; if(c.ks.length===2&&on&&(!val.dp||!val.bs)) nm=(val.dp?"Depot ✓ · Bausparen offen":"Bausparen ✓ · Depot offen");
-      var yrs=""; if(on){ var js=c.ks.filter(function(k){ return val[k]>0; }).map(function(k){ return num(V[k].j); }); yrs="in "+Math.max.apply(null,js)+" Jahren"; }
+      var yrs=""; if(on){ var js=c.ks.filter(function(k){ return val[k]>0; }).map(function(k){ return num(V[k].j); }); yrs=c.ks[0]==="vo"?(num(V.vo.j)?"zum Rentenbeginn · in "+num(V.vo.j)+" Jahren":"zum Rentenbeginn"):"in "+Math.max.apply(null,js)+" Jahren"; }
       h+='<text x="'+x+'" y="'+(ty+84)+'" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="'+(on?"#1B1915":"#A8977A")+'">'+nm+'</text><text x="'+x+'" y="'+(ty+101)+'" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#7A6E5E">'+yrs+'</text>';
       if(on) h+='<circle cx="'+(x+104)+'" cy="'+(ty+14)+'" r="13" fill="#2F7A4F" stroke="#fff" stroke-width="2.5"/><text x="'+(x+104)+'" y="'+(ty+19)+'" text-anchor="middle" font-size="13" fill="#fff" font-weight="800" font-family="Inter,Arial">✓</text>';
       h+='</g>';
     });
     [[160,330],[1290,300],[470,420],[960,330],[1330,600],[110,600]].forEach(function(p,i){ h+=star(p[0],p[1],8+i%3*6); });
-    h+='<text x="720" y="884" text-anchor="middle" font-family="Inter,Arial" font-size="11" fill="#9A8C74">Modellrechnung mit '+(V.rd||6)+' % p. a. für Depot und Vorsorge, Bausparen und Kontenmanager ohne Zins gerechnet. Keine Garantie – Werte können schwanken, Kapitalverlust ist möglich. Maßgeblich sind die Produktinformationen.</text>';
+    h+='<text x="720" y="884" text-anchor="middle" font-family="Inter,Arial" font-size="11" fill="#9A8C74">Modellrechnung: Depot mit '+(V.rd||6)+' % p. a., Vorsorge laut Hochrechnung des Angebots, Bausparen und Kontenmanager ohne Zins. Keine Garantie – Werte können schwanken, Kapitalverlust ist möglich. Maßgeblich sind die Produktinformationen.</text>';
     svg.innerHTML=h; svg.classList.toggle("ug-a",!!anim);
     clearInterval(cntT);
     if(anim&&tot>0){ var el=svg.querySelector("#ugTot"), t1=Date.now()+3600, dur=1400;
