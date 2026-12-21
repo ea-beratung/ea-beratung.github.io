@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="21.12. 19:10";</script>
+window.TEA_VER="21.12. 19:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3277,6 +3277,12 @@ body:not(.fp-on) .tea-fp{display:none!important}
 @media(max-width:700px){.py-badge{top:6px;right:6px;padding:8px 12px}.py-badge b{font-size:20px}}
 
 .ak-hq{display:none}.ak-hq.on{display:block;animation:kiUp .5s cubic-bezier(.2,.9,.25,1.15) both}
+
+.ak-vaspw{display:flex;justify-content:center;margin:22px 0 4px}
+.ak-vaspbtn{border:0;cursor:pointer;padding:16px 30px;border-radius:999px;font:700 17px/1.2 Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#C9A24E,#8E6C38);box-shadow:0 12px 30px rgba(142,108,56,.35),inset 0 1px 0 rgba(255,255,255,.35);animation:vxPop .6s .4s cubic-bezier(.3,1.4,.5,1) both;position:relative;overflow:hidden}
+.ak-vaspbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:akShine 2.8s 1.2s infinite}
+@keyframes akShine{0%{left:-60%}60%,100%{left:130%}}
+.ak-vaspbtn small{display:block;font-weight:500;font-size:12.5px;opacity:.9;margin-top:2px}
 </style>
 </head>
 <body>
@@ -4732,7 +4738,7 @@ setTopic(topic);
 </html></script>
 
 <section class="wrap ak-sec"><section class="card ak-card" id="akCard">
-  <div class="ak-set no-print"><label title="Zwei Folien für einen bestehenden Vertrag ein-/ausblenden"><input type="checkbox" id="akQc"><i></i>Quick-Check Bestand: zwei Folien für einen bestehenden Vertrag zeigen</label></div>
+  <div class="ak-set no-print"><label title="Zwei Folien für einen bestehenden Vertrag ein-/ausblenden"><input type="checkbox" id="akQc"><i></i>Quick-Check Bestand: zwei Folien für einen bestehenden Vertrag zeigen</label><label title="Goldener Button auf der letzten Folie"><input type="checkbox" id="akVasp"><i></i>Letzte Folie: goldener Button „Beitragsvorteil mit VASP“</label></div>
   <div class="ak-head"><div><div class="eyebrow" id="akEb">Arbeitskraftabsicherung</div><h2>Dein wertvollstes Kapital: deine Arbeitskraft</h2></div>
     <div class="ak-hbtn no-print"><div class="ak-prod" id="akProd"><button type="button" data-akp="bu">Berufsunfähigkeit</button><button type="button" data-akp="gf">Grundfähigkeit</button></div><button class="btn ghost" type="button" id="akNotes">Sprechzettel</button><button class="btn" type="button" id="akFull">▶ Vollbild</button></div></div>
   <details class="ak-prep no-print"><summary>Vorbereitung · Zahlen des Mandanten</summary>
@@ -13368,6 +13374,19 @@ var qrcode = function() {
   var nx=card.querySelector(".ak-next"); if(nx) nx.addEventListener("click",function(e){ rev(e); },true);
   document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-ak")) return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return; if(e.key==="ArrowRight"||e.key===" ") rev(e); },true);
   var st=document.getElementById("akStage"); if(st) st.addEventListener("click",function(e){ if(e.target.closest("button,input,textarea,a,label,select")) return; rev(); });
+})();</script>
+<script>(function(){ var K="tea-ak-vasp", cb=document.getElementById("akVasp"), st=document.getElementById("akStage"), card=document.getElementById("akCard"); if(!cb||!st) return;
+  function on(){ try{ return localStorage.getItem(K)!=="0"; }catch(e){ return true; } }
+  cb.checked=on();
+  function put(){ var nx=card.querySelector(".ak-next"), last=nx&&nx.style.visibility==="hidden", sc=st.querySelector(".ak-scr")||st, ex=st.querySelector(".ak-vaspw");
+    if(!(last&&on())){ if(ex) ex.remove(); return; } if(ex) return;
+    var gf=document.querySelector('#akProd [data-akp="gf"].on'), w=document.createElement("div"); w.className="ak-vaspw no-print";
+    w.innerHTML='<button type="button" class="ak-vaspbtn">✦ Beitragsvorteil mit VASP ansehen →<small>'+(gf?'Grundfähigkeit':'BU')+' im Vermögens- &amp; Sicherheitsplan</small></button>';
+    w.firstChild.addEventListener("click",function(e){ e.stopPropagation(); if(card.classList.contains("full")){ var f=document.getElementById("akFull"); if(f) f.click(); } if(window.teaGo) window.teaGo("vasp"); });
+    sc.appendChild(w); }
+  cb.addEventListener("change",function(){ try{ localStorage.setItem(K,cb.checked?"1":"0"); }catch(e){} put(); });
+  var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(put,30); }).observe(st,{childList:true});
+  put();
 })();</script>
 </body>
 </html>
