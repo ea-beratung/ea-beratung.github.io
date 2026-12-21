@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="21.12. 19:20";</script>
+window.TEA_VER="21.12. 19:30";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3283,6 +3283,9 @@ body:not(.fp-on) .tea-fp{display:none!important}
 .ak-vaspbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:akShine 2.8s 1.2s infinite}
 @keyframes akShine{0%{left:-60%}60%,100%{left:130%}}
 .ak-vaspbtn small{display:block;font-weight:500;font-size:12.5px;opacity:.9;margin-top:2px}
+
+.va-edh{font-size:11px;letter-spacing:.18em;font-weight:700;color:#A88449;text-transform:uppercase;margin:16px 0 8px}#vaEd .va-in3{margin:0}
+.va-hint{display:none}body.notes-on .va-hint{display:block}
 </style>
 </head>
 <body>
@@ -3581,12 +3584,11 @@ body:not(.fp-on) .tea-fp{display:none!important}
     <div class="va-det" id="vaDet"></div>
   </div>
   <div class="va-h">Meine Empfehlung</div>
-  <details class="va-ed no-print" id="vaEd"><summary>✎ Zahlen eintragen</summary><div class="va-off" id="vaOff"></div></details>
+  <details class="va-ed no-print" id="vaEd"><summary>⚙ Zahlen eintragen</summary><div class="va-off" id="vaOff"></div><div class="va-edh">Vermögensaufbau</div><div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div></details>
   <div class="va-show" id="vaShow"></div>
   <div class="va-only">
   <div class="va-h">Wenn nichts passiert: Vermögensaufbau</div>
-  <div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div>
-  <p class="va-hint" id="vaSpHint">Trag ein, wie viel in den Vermögensaufbau fließen soll. Dann siehst du, was daraus werden kann.</p>
+  <p class="va-hint" id="vaSpHint">Unter ⚙ den Betrag für den Vermögensaufbau eintragen.</p>
   <div class="va-spres" id="vaSpRes">
   <div class="kz-rate va-rate"><span>Mögliche Rendite (angenommen):</span><button type="button" data-r="3">3 %</button><button type="button" data-r="5" class="on">5 %</button><button type="button" data-r="7">7 %</button></div>
   <div class="va-mix" id="vaMix"></div>
@@ -8941,7 +8943,7 @@ module.exports = QRCode;
           var lst='<ul class="va-ck">'+ks.map(function(k){ return '<li><i>✓</i><span><b>'+B0[k].t+'</b>'+(+QV[k].l?' · '+E(+QV[k].l)+(LU[k][1]==="€/Monat"?' im Monat':''):'')+'</span></li>'; }).join("")+'</ul>';
           h+='<div class="va-cmpw"><div class="va-cols">'+colN+colV+'</div><div class="va-cmpt">'+(d>=0?'<div class="va-big"><b>'+E(d)+' weniger</b><span>im Monat · '+E(d*12)+' im Jahr</span></div><p>Und dafür hast du nicht nur die BU, sondern '+(extra.length?extra.join(" und ")+' gleich mit abgesichert.':'den gleichen Schutz.')+'</p>':'<div class="va-big n"><b>'+E(-d)+' mehr</b><span>im Monat</span></div><p>Dafür hast du zusätzlich '+(extra.join(" und ")||'mehr')+' abgesichert.</p>')+lst+badge+'</div></div>';
         } else {
-          h+='<div class="va-sum"><div><small>Dein Beitrag für den Schutz</small><b>'+(tot?E(tot)+' / Monat':'–')+'</b></div>'+badge+'</div>'+(on.ak&&!cmp?'<p class="va-hint">Tipp: Unter ✎ „Normale BU zum Vergleich“ eintragen, dann siehst du den Unterschied als Grafik.</p>':'');
+          h+='<div class="va-sum"><div><small>Dein Beitrag für den Schutz</small><b>'+(tot?E(tot)+' / Monat':'–')+'</b></div>'+badge+'</div>'+(on.ak&&!cmp?'<p class="va-hint">Tipp: Unter ⚙ „Normale BU zum Vergleich“ eintragen, dann siehst du den Unterschied als Grafik.</p>':'');
         }
         $("vaShow").innerHTML=h; }
       function calcV(){ var E=function(n){ return fmtEUR.format(Math.round(n)); }, num=function(id){ return Math.max(0,parseDe($(id).value)||0); };
