@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="21.12. 18:50";</script>
+window.TEA_VER="21.12. 19:00";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3275,6 +3275,8 @@ body:not(.fp-on) .tea-fp{display:none!important}
 .py-badge i{font-style:normal;font-size:12.5px;color:#6B5E4B}
 #pyStage{position:relative}
 @media(max-width:700px){.py-badge{top:6px;right:6px;padding:8px 12px}.py-badge b{font-size:20px}}
+
+.ak-hq{display:none}.ak-hq.on{display:block;animation:kiUp .5s cubic-bezier(.2,.9,.25,1.15) both}
 </style>
 </head>
 <body>
@@ -9212,10 +9214,10 @@ module.exports = QRCode;
          h:function(x){ return '<div class="gs-h">Was ist deine Arbeitskraft wert?</div><div class="ak-ask sm">'+akIn("netto","Dein Netto","€")+akIn("ret","Arbeiten bis","Jahre")+akIn("g","Gehaltserhöhung pro Jahr","%")+'</div><div class="ak-calc"><span class="rv" style="animation-delay:.1s">'+(LV.netto?Eu(x.N):'? €')+'</span><span class="op">dein Netto</span><span class="rv" style="animation-delay:.4s">× 12</span><span class="op">Monate</span><span class="rv" style="animation-delay:.7s">× '+(LV.ret?x.yrs:'?')+'</span><span class="op">Jahre'+(LV.ret?' bis '+a.ret:'')+'</span>'+resCell("erg",x.life,LV.netto&&LV.ret)+'<span class="op ln">Summe</span></div>'+
            (LV.netto&&LV.ret&&ok("erg",x.life)?'<div class="ak-aha rv">Das ist dein größtes Vermögen.</div>':'')+
            (LV.netto&&LV.ret&&LV.g>0&&ok("erg",x.life)?'<div class="rv" style="animation-delay:2.6s"><p class="gs-p">Mit '+fmtNum.format(a.g)+' % Gehaltserhöhung bzw. Inflationsausgleich pro Jahr:</p><div class="ak-big">'+Eu(x.lifeG)+'</div></div>':''); }},
-        {t:"Das Mehrfamilienhaus", note:"„Stell dir vor, du hättest ein Mehrfamilienhaus mit 6 Parteien – und davon lebst du.“ Miete eintragen. „Würdest du das Haus gegen Feuer, Wasser, Sturm absichern?“ – Antwort abwarten. „Warum?“ – Mandant soll selbst sagen: weil es mein Einkommen ist.",
+        {t:"Das Mehrfamilienhaus", note:"„Stell dir vor, du hättest ein Mehrfamilienhaus mit 6 Parteien – und davon lebst du.“ Miete eintragen. Dann klicken (› oder auf die Folie) – erst jetzt erscheint die Frage: „Würdest du das Haus gegen Feuer, Wasser, Sturm absichern?“ – Antwort abwarten. „Warum?“ – Mandant soll selbst sagen: weil es mein Einkommen ist.",
          h:function(x){ return '<div class="ak-q">Stell dir vor …</div><div class="gs-h">Du hättest ein Mehrfamilienhaus mit 6 Parteien.</div><div class="ak-ask sm one">'+akIn("rent","Was kostet eine Wohnung bei dir in der Gegend kalt?","€ / Monat")+'</div><div class="ak-two"><div class="ak-house">'+house(x)+'</div><div><div class="ak-calc" style="margin:0"><span>6 × '+(LV.rent?Eu(a.rent):'? €')+'</span><span class="op">Miete</span><span>× 12</span><span class="op">Monate</span>'+resCell("ergH",x.rentY,LV.rent)+'<span class="op ln">im Jahr</span></div>'+
-           '<p class="gs-p" style="text-align:left;margin-left:0">Würdest du das Haus gegen Feuer, Wasser und Elementar absichern?</p><div class="ak-yn" style="justify-content:flex-start"><button type="button" data-a="haus" data-v="1" class="'+(ans.haus===1?'on':'')+'">Ja</button><button type="button" data-a="haus" data-v="0" class="'+(ans.haus===0?'on':'')+'">Nein</button></div>'+
-           '<div class="ak-reveal'+(ans.haus!==null?' on':'')+'"><p class="gs-p" style="text-align:left;margin-left:0"><b>Warum?</b> – Weil es dein Einkommen bringt. Ohne Haus keine Miete.</p></div></div></div>'; }},
+           '<div class="ak-hq'+(ans.haus!==null?' on':'')+'"><p class="gs-p" style="text-align:left;margin-left:0">Würdest du das Haus gegen Feuer, Wasser und Elementar absichern?</p><div class="ak-yn" style="justify-content:flex-start"><button type="button" data-a="haus" data-v="1" class="'+(ans.haus===1?'on':'')+'">Ja</button><button type="button" data-a="haus" data-v="0" class="'+(ans.haus===0?'on':'')+'">Nein</button></div>'+
+           '<div class="ak-reveal'+(ans.haus!==null?' on':'')+'"><p class="gs-p" style="text-align:left;margin-left:0"><b>Warum?</b> – Weil es dein Einkommen bringt. Ohne Haus keine Miete.</p></div></div></div></div>'; }},
         {t:"Du bist das Haus", note:"„Aktuell hast du aber kein Mehrfamilienhaus. Aktuell bist DU das Haus – deine Arbeitskraft bringt das Geld.“ Auf das grüne Schild zeigen: „Das Haus würdest du sofort versichern.“ Dann auf das rote Fragezeichen: „Und dich?“ Auf die rote Zahl zeigen und schweigen. Erst wenn der Mandant reagiert, weiterklicken.",
          h:function(x){ var lv=a.g>0?x.lifeG:x.life, hy=LV.rent?Eu(x.rentY):'? €', py=Eu(x.N*12);
            var house='<svg viewBox="0 0 200 170" class="dh-svg"><path d="M30 80 L100 22 L170 80 V150 H30 Z" fill="#EEF3EF" stroke="#4F6B5A" stroke-width="5" stroke-linejoin="round"/>'+[0,1,2].map(function(r){ return [0,1].map(function(c){ return '<rect x="'+(55+c*58)+'" y="'+(70+r*24)+'" width="32" height="16" rx="3" fill="#F2D27A" opacity=".85"/>'; }).join(""); }).join("")+'<g class="dh-shield"><path d="M150 18 L184 30 V62 C184 84 168 96 150 104 C132 96 116 84 116 62 V30 Z" fill="#4F6B5A" stroke="#fff" stroke-width="4"/><path d="M134 60 L146 72 L168 48" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
@@ -13358,6 +13360,14 @@ var qrcode = function() {
   i.addEventListener("input",function(){ try{ localStorage.setItem(K,i.value); }catch(e){} draw(); });
   i.addEventListener("keydown",function(e){ e.stopPropagation(); });
   draw();
+})();</script>
+<script>(function(){ var card=document.getElementById("akCard"); if(!card) return;
+  function hq(){ var q=card.querySelector("#akStage .ak-hq:not(.on)"); return q&&q.offsetParent!==null?null:q; }
+  function pend(){ var q=card.querySelector("#akStage .ak-hq"); return q&&!q.classList.contains("on")?q:null; }
+  function rev(e){ var q=pend(); if(!q) return false; q.classList.add("on"); if(e){ e.preventDefault(); e.stopImmediatePropagation(); } return true; }
+  var nx=card.querySelector(".ak-next"); if(nx) nx.addEventListener("click",function(e){ rev(e); },true);
+  document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-ak")) return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return; if(e.key==="ArrowRight"||e.key===" ") rev(e); },true);
+  var st=document.getElementById("akStage"); if(st) st.addEventListener("click",function(e){ if(e.target.closest("button,input,textarea,a,label,select")) return; rev(); });
 })();</script>
 </body>
 </html>
