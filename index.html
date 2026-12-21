@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="21.12. 19:40";</script>
+window.TEA_VER="21.12. 19:50";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3303,6 +3303,19 @@ body:not(.fp-on) .tea-fp{display:none!important}
 .va-cmpw .va-cols{height:320px}.va-cmpw .va-col{width:150px}.va-cmpw .va-amt{font-size:30px}
 
 .va-hero-l b.va-hero-n{background:linear-gradient(100deg,#6E4F1E 0%,#B8892F 35%,#E9C46A 50%,#B8892F 65%,#6E4F1E 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vaShine 4s linear infinite}@keyframes vaShine{0%{background-position:100% 0}100%{background-position:-120% 0}}
+
+.rl-selbar .rl-rowq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #EFE3C8}
+.rl-selbar .rl-sq{flex:0 0 100%;display:grid!important;grid-template-columns:28px 1fr;column-gap:10px;align-items:center;margin-bottom:6px;text-transform:none!important;letter-spacing:0!important;width:auto!important}
+.rl-sq i,.rl-fold summary i{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:#8E6C38;color:#fff;font-style:normal;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.rl-sq b,.rl-fold summary b{font-size:15px;color:var(--ink)}.rl-sq small,.rl-fold summary small{font-size:12.5px;color:var(--ink-soft);font-weight:500}
+.rl-selbar .rl-rowq button{font-size:15px!important;padding:10px 16px!important}
+.rl-fold{padding:12px 0 4px}.rl-fold summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;column-gap:10px;align-items:center}.rl-fold summary::-webkit-details-marker{display:none}
+.rl-fold summary::after{content:"▾";grid-row:1/span 2;grid-column:3;color:#8E6C38;font-size:14px}.rl-fold[open] summary::after{content:"▴"}
+.rl-fold summary i{background:#E8DCC4;color:#8E6C38}
+.rl-fold .row{margin-top:10px}
+.rl-allon{margin-top:10px;border:1.5px solid #E2D3B5;background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif;color:#8E6C38;cursor:pointer}
+
+.rl-selbar .rl-allon::before,.rl-selbar .rl-allon::after{display:none!important;content:none!important}
 </style>
 </head>
 <body>
@@ -13407,6 +13420,15 @@ var qrcode = function() {
   cb.addEventListener("change",function(){ try{ localStorage.setItem(K,cb.checked?"1":"0"); }catch(e){} put(); });
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(put,30); }).observe(st,{childList:true});
   put();
+})();</script>
+<script>(function(){ var bar=document.querySelector(".rl-selbar"); if(!bar) return;
+  var rows=bar.querySelectorAll(":scope>.row"); if(rows.length<3) return;
+  var L=[["1","Was empfiehlst du?","Antippen, was in die Empfehlung kommt."],["2","Was willst du zusätzlich zeigen?","Optionale Themen im Gespräch."]];
+  [0,1].forEach(function(i){ var sp=rows[i].querySelector(":scope>span"); if(sp){ sp.className="rl-sq"; sp.innerHTML='<i>'+L[i][0]+'</i><b>'+L[i][1]+'</b><small>'+L[i][2]+'</small>'; } rows[i].classList.add("rl-rowq"); });
+  var fr=rows[2], d=document.createElement("details"); d.className="rl-fold"; d.innerHTML='<summary><i>3</i><b>Einzelne Folien an/aus</b><small>nur wenn du etwas überspringen willst</small></summary>'; fr.parentNode.insertBefore(d,fr); d.appendChild(fr);
+  var sp=fr.querySelector(":scope>span"); if(sp) sp.style.display="none";
+  var all=document.createElement("button"); all.type="button"; all.className="rl-allon"; all.textContent="↺ Alle Folien wieder an";
+  all.addEventListener("click",function(e){ e.preventDefault(); [].forEach.call(fr.querySelectorAll("#rlSkip [data-sk]:not(.on)"),function(b){ b.click(); }); }); d.appendChild(all);
 })();</script>
 </body>
 </html>
