@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="21.12. 10:25";</script>
+window.TEA_VER="21.12. 17:30";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3251,6 +3251,11 @@ body.tm-serv .pgtabs button[data-pg=wz],body.tm-serv .pgtabs button[data-pg=lb],
 body.tm-serv #tselL .tsr:has(input[data-t=wz]),body.tm-serv #tselL .tsr:has(input[data-t=lb]),body.tm-serv #tselL .tsr:has(input[data-t=py]),body:not(.tm-serv) #tselL .tsr:has(input[data-t=ug]){display:none!important}
 
 #ugSvg .ug-rays{display:none}#ugSvg>ellipse{opacity:.25!important}
+
+.um-sh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.um-sh b{font-size:14px}.um-sh span{display:flex;gap:6px}.um-sh .btn{padding:6px 12px;font-size:13px}
+.um-sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}
+.um-sl label{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1.5px solid #EADFCB;border-radius:10px;background:#fff;font-size:13.5px;cursor:pointer;line-height:1.35}
+.um-sl label.on{border-color:#C9A96E;background:#FFF8E8}.um-sl input{margin-top:2px;accent-color:#8E6C38;flex:none}.um-sl small{display:block;color:var(--ink-soft);font-size:11px}
 </style>
 </head>
 <body>
@@ -3388,6 +3393,7 @@ body.tm-serv #tselL .tsr:has(input[data-t=wz]),body.tm-serv #tselL .tsr:has(inpu
 <section class="wrap um-sec"><section class="card ak-card" id="umCard">
   <div class="ak-head"><div><div class="eyebrow">Umfrage</div><h2>Finanzwissen</h2></div>
     <div class="ak-hbtn no-print"><button class="btn" type="button" id="umFull">▶ Vollbild</button></div></div>
+  <details class="ak-prep no-print um-set" id="umSet"><summary>⚙ Fragen auswählen</summary><div class="um-sh"><b id="umSelN"></b><span><button type="button" class="btn ghost" id="umSelDef">Standard (20)</button><button type="button" class="btn ghost" id="umSelAll">Alle</button></span></div><div class="um-sl" id="umSelL"></div></details>
   <div class="ak-nav"><button type="button" class="ak-prev" aria-label="Zurück">‹</button><div class="ak-dots"></div><button type="button" class="ak-next" aria-label="Weiter">›</button></div>
   <div class="ak-stage" id="umStage"></div>
   <div class="ak-note" id="umNote"></div>
@@ -9701,7 +9707,12 @@ module.exports = QRCode;
   ];
   function pick(x){ var w=vr(); return (x&&typeof x==="object"&&!Array.isArray(x))?(x[w]!==undefined?x[w]:x.ang):x; }
   var KC=["intro","alter","leben","wichtig","info","q_niveau","q_bu","q_psy","q_avd","q_wer","vorsorge","ruecklage","invest","sorge","ziele","themen","fragen","ende","sum"];
-  function list(){ var w=vr(); if(w==="kar") return Q.filter(function(q){ return (q.v&&q.v.indexOf("kar")>=0)||KC.indexOf(q.id)>=0; }); return Q.filter(function(q){ return !q.v||q.v.indexOf(w)>=0; }); }
+  function base(){ var w=vr(); if(w==="kar") return Q.filter(function(q){ return (q.v&&q.v.indexOf("kar")>=0)||KC.indexOf(q.id)>=0; }); return Q.filter(function(q){ return !q.v||q.v.indexOf(w)>=0; }); }
+  var OFF0={ang:["q_neu","q_psy","markt","kk","infos","freiheit","bremse","ap_was","wunsch"],sel:["seit","q_fix","q_psy","markt","infos","freiheit","traum","bremse","ap_was","wunsch"],fra:["q_tz","q_psy","q_zahn","markt","kk","infos","freiheit","bremse","ap_was","wunsch"],kar:["k_seit","k_tsatz","wichtig","info","q_bu","q_psy","q_avd","q_wer","ruecklage","sorge","themen","fragen"]};
+  var FIX=["intro","ende","sum"];
+  function offs(){ var w=vr(), o=null; try{ o=JSON.parse(localStorage.getItem("tea-um-off")); }catch(e){} return (o&&o[w])||OFF0[w]||[]; }
+  function list(){ var off=offs(); return base().filter(function(q){ return FIX.indexOf(q.id)>=0||off.indexOf(q.id)<0; }); }
+  window.umSel={all:function(){ return base().filter(function(q){ return FIX.indexOf(q.id)<0; }).map(function(q){ return {id:q.id,q:pick(q.q)||q.id,sec:q.sec||"",t:q.t}; }); },off:offs,def:function(){ return (OFF0[vr()]||[]).slice(); },set:function(arr){ var o=null; try{ o=JSON.parse(localStorage.getItem("tea-um-off")); }catch(e){} o=o||{}; o[vr()]=arr; try{ localStorage.setItem("tea-um-off",JSON.stringify(o)); }catch(e){} step=0; render(); }};
   var step=0;
   function ans(id){ return V.a[id]; }
   function setA(id,val){ V.a[id]=val; save(); }
@@ -13281,5 +13292,17 @@ var qrcode = function() {
 })();
 </script>
 <script>(function(){ function f(){ var sv=document.body.classList.contains("tm-serv"); [].forEach.call(document.querySelectorAll("#tselL .tsr"),function(r){ var i=r.querySelector("input[data-t]"); if(!i) return; var t=i.dataset.t; r.style.display=(sv&&(t==="wz"||t==="lb"||t==="py"))||(!sv&&t==="ug")?"none":""; }); } var L=document.getElementById("tselL"); if(L) new MutationObserver(f).observe(L,{childList:true}); new MutationObserver(f).observe(document.body,{attributes:true,attributeFilter:["class"]}); f(); })();</script>
+<script>(function(){ var $=function(i){ return document.getElementById(i); }; if(!$("umSet")||!window.umSel) return;
+  var KIND={quiz:"Quiz",single:"Auswahl",multi:"Mehrfach",scale:"Skala",text:"Freitext"};
+  function draw(){ var all=umSel.all(), off=umSel.off(), n=all.filter(function(q){ return off.indexOf(q.id)<0; }).length;
+    $("umSelN").textContent=n+" von "+all.length+" Fragen ausgewählt";
+    $("umSelL").innerHTML=all.map(function(q,i){ var on=off.indexOf(q.id)<0; return '<label class="'+(on?"on":"")+'"><input type="checkbox" data-q="'+q.id+'"'+(on?" checked":"")+'><span>'+String(q.q).replace(/</g,"&lt;")+'<small>'+(KIND[q.t]||"")+'</small></span></label>'; }).join(""); }
+  $("umSelL").addEventListener("change",function(e){ var c=e.target; if(!c.dataset.q) return; var off=umSel.off().slice(), i=off.indexOf(c.dataset.q); if(c.checked&&i>=0) off.splice(i,1); if(!c.checked&&i<0) off.push(c.dataset.q); umSel.set(off); draw(); });
+  $("umSelDef").onclick=function(){ umSel.set(umSel.def()); draw(); };
+  $("umSelAll").onclick=function(){ umSel.set([]); draw(); };
+  $("umSet").addEventListener("toggle",draw);
+  var sv=window.umSetVar; if(sv) window.umSetVar=function(x){ sv(x); draw(); };
+  draw();
+})();</script>
 </body>
 </html>
