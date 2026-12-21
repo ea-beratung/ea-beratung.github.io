@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Analyse brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="21.12. 17:45";</script>
+window.TEA_VER="21.12. 17:55";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3256,6 +3256,8 @@ body.tm-serv #tselL .tsr:has(input[data-t=wz]),body.tm-serv #tselL .tsr:has(inpu
 .um-sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}
 .um-sl label{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1.5px solid #EADFCB;border-radius:10px;background:#fff;font-size:13.5px;cursor:pointer;line-height:1.35}
 .um-sl label.on{border-color:#C9A96E;background:#FFF8E8}.um-sl input{margin-top:2px;accent-color:#8E6C38;flex:none}.um-sl small{display:block;color:var(--ink-soft);font-size:11px}
+
+.rl-convw{margin:14px 0 0;padding:12px 14px;border:1.5px solid #EADFCB;border-radius:12px;background:#fff}.rl-convw label{margin-top:0!important}.rl-convw input{accent-color:#8E6C38;width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -13304,5 +13306,6 @@ var qrcode = function() {
   var sv=window.umSetVar; if(sv) window.umSetVar=function(x){ sv(x); draw(); };
   draw();
 })();</script>
+<script>(function(){ var c=document.getElementById("rlConv"), d=document.getElementById("rlSet"); if(!c||!d) return; var l=c.closest("label"); var w=document.createElement("div"); w.className="rl-convw"; w.appendChild(l); l.lastChild.textContent=" Werte aus Renteninfo & Empfehlung in heutige Kaufkraft umrechnen (empfohlen)"; var p=d.querySelector(".rl-ctw"); if(p) d.insertBefore(w,p); else d.appendChild(w); })();</script>
 </body>
 </html>
