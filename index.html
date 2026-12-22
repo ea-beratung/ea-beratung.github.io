@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 09:05";</script>
+window.TEA_VER="23.12. 09:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3804,6 +3804,12 @@ body.flow-on .ak-card.full{padding-bottom:28px!important}
 .fr-tinfo{margin-top:10px;background:#fff;border:1.5px solid #D9BC7E;border-radius:12px;padding:10px 14px;font-size:13.5px}.fr-tinfo b{font-family:"Source Serif 4",Georgia,serif;font-size:16px}.fr-tinfo p{font-size:12.5px;color:#6B6358;margin:4px 0 0}
 #rlFrSet button.fr-ti{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:19px;height:19px;margin-left:8px;border-radius:50%;background:#8E6C38;color:#fff;font:italic 800 12.5px/1 Georgia,serif;cursor:pointer;vertical-align:1px}#rlFrSet button.fr-ti:hover{background:#6E5229}
 #rlFrSet .fr-ti2{display:inline-grid;place-items:center;width:19px;height:19px;margin-left:8px;border-radius:50%;background:#8E6C38;color:#fff;font:italic 800 12.5px/1 Georgia,serif;cursor:pointer;vertical-align:1px}#rlFrSet .fr-ti2:hover{background:#6E5229}
+.fo-in{font-size:15px;color:#5E574C;margin:0 0 6px}
+.fo-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0 6px}
+.fo-c{background:#fff;border:1px solid #E6D9C0;border-radius:14px;padding:12px 14px}.fo-t{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8E6C38;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.fo-t em{font-style:normal;font-size:10.5px;letter-spacing:.04em;background:#F6EEDD;color:#6E5229;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.fo-b{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:700;margin:4px 0 4px;color:#2A241C}.fo-c p{font-size:13.5px;color:#5E574C;margin:0;line-height:1.45}
+.ta-t.fo-tl td:last-child,.ta-t.fo-tl th:last-child{text-align:left}.ta-t.fo-tl td:nth-child(2){white-space:nowrap}
 </style>
 </head>
 <body>
@@ -13584,7 +13590,7 @@ var qrcode = function() {
           B:[["Erlaubnisse & Nachweise",["Sachkunde je Bereich: § 34d Versicherungen, § 34f Investment, § 34i Immobiliardarlehen, ggf. § 34c Immobilien","Führungszeugnis – nicht älter als drei Monate","Insolvenz- und Schuldnerverzeichnis – Auskunft des Vollstreckungsgerichts","Unbedenklichkeitsbescheinigung des Finanzamts","Berufshaftpflicht abgeschlossen","Eintragung im Vermittlerregister"]],["Wirtschaftlich",["Rücklage von 3–6 Monatsausgaben steht","Einkommen trägt über mehrere Monate stabil","Steuerrücklagen-Konto läuft","Eigene Absicherung geprüft: KV, BU, Vorsorge","Kündigungsfrist notiert"]]]};
   var LP=[["P7",13.60,5400,15000],["P6",13.20,4800,12000],["P5",12.60,4200,8400],["P4",12.00,3600,7200],["P3",11.00,3000,6000],["P2",10.00,2400,4800]];
   var LT=[["D","Direktion",14.00,"68.000","9.000","–","8.000"],["RD2","Regionaldirektion 2",13.20,"48.000","5.000","–","6.000"],["RD1","Regionaldirektion 1",12.60,"32.000","4.000","–","5.000"],["HGS","Hauptgeschäftsstelle",12.00,"16.000","3.500","1.800","4.000"],["GS","Geschäftsstelle",11.00,"8.000","3.000","1.800","4.000"],["RGS","Regionalgeschäftsstelle",10.00,"4.000","1.600","1.800","2.400"],["AL","Agenturleiter",9.00,"600 in 3 Mon.","–","–","–"]];
-  var TABS=[["home","⌂"],["fp","Fahrplan"],["nw","Netzwerk"],["sk","Stärken"],["kg","Kontaktgespräch"],["kr","Karriere"],["ck","Checkliste"]];
+  var TABS=[["home","⌂"],["fp","Fahrplan"],["nw","Netzwerk"],["sk","Stärken"],["kg","Kontaktgespräch"],["kr","Karriere"],["fo","Förderung"],["ck","Checkliste"]];
   var openStep=-1, showImp=false, impSeed=0;
   function nf(n,d){ return Number(n).toLocaleString("de-DE",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
   function chips(key,list,cur){ return '<div class="ta-chips">'+list.map(function(x){ return '<button type="button" data-tc="'+key+'" data-v="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("")+'</div>'; }
@@ -13641,6 +13647,45 @@ var qrcode = function() {
     else if(m==="ein") h+='<div class="ta-ein">'+EINW.map(function(x){ return '<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'; }).join("")+'</div><h4>Weitere Einwände & meine Antwort</h4><textarea data-tst="ein" rows="4" placeholder="Einwand – meine Antwort">'+esc(T.st.ein||"")+'</textarea>';
     else h+='<div class="ta-dlg"><div><small>Einstieg & Verweis auf die Empfehlung</small><p>„Hi, hier ist [dein Name] aus [Ort]. Spreche ich mit [Empfehlung]? … Ich rufe mit liebem Gruß von [Empfehlungsgeber] an. Hat er/sie meinen Anruf schon angekündigt?“</p></div></div><div class="ta-2"><div class="ta-br"><b>Antwort: Ja</b><div><small>Nachfragen</small><p>„Prima. Was hat er/sie dir denn über mich erzählt?“</p></div><div><small>Terminieren</small><p>„Super. Dann geht’s jetzt nur noch darum, einen gemeinsamen Termin abzustimmen.“</p></div></div><div class="ta-br"><b>Antwort: Nein</b><div><small>Licht ins Dunkle</small><p>„Darf ich mal Licht ins Dunkle bringen, warum ich dich anrufe?“</p></div><div><small>Vorstellung</small><p>„Ich bin selbstständig im Bereich Finanzen. Eine Frage: Wie wichtig ist dir das Thema Geld?“</p></div><div><small>Vertiefen</small><p>„Warum? – Mal angenommen, ich würde es schaffen, dass auch du finanziell besser aufgestellt bist – wäre das grundsätzlich interessant?“</p></div><div><small>Terminieren</small><p>„Super. Dann geht’s nur noch darum, einen gemeinsamen Termin zu finden!“</p></div></div></div><h4>Meine eigene Formulierung</h4><textarea data-tst="emp" rows="4">'+esc(T.st.emp||"")+'</textarea>';
     return h; }
+function foView(){ var card=function(t,big,txt,tag){ return '<div class="fo-c"><div class="fo-t">'+t+(tag?'<em>'+tag+'</em>':'')+'</div><div class="fo-b">'+big+'</div><p>'+txt+'</p></div>'; };
+    return '<p class="fo-in">Zusätzlich zur Vergütung je Einheit gibt es Starthilfen, Boni und Extras. Hier das Wichtigste aus „Leistung lohnt sich 2026“ – kurz zusammengefasst.</p>'+
+      '<h3 class="ta-h3">Schon im Nebenberuf</h3><div class="ta-tw"><table class="ta-t ro fo-tl"><thead><tr><th>Stufe</th><th>€ je Einheit*</th><th>Bedingung</th></tr></thead><tbody>'+
+        '<tr><td><b>VBAK</b> <small>Assistent Karriere</small></td><td>6,00 €</td><td>450 Einheiten eingereicht – oder 300 Einheiten und 2 Vertrauensmitarbeiter</td></tr>'+
+        '<tr><td><b>VBAS</b> <small>Assistent Service</small></td><td>4,00 €</td><td>erfolgreich als Vertrauensmitarbeiter tätig</td></tr>'+
+        '<tr><td><b>VM</b> <small>Vertrauensmitarbeiter</small></td><td>1,00 – 3,00 €</td><td>als Tippgeber, nach bestandener VM-Prüfung</td></tr></tbody></table></div>'+
+      '<h3 class="ta-h3">Starthilfe im Hauptberuf – die ersten 4 Jahre</h3><div class="fo-g">'+
+        card("Existenzgründer-Bonus","500 € im Monat","36 Monate lang ab dem Start im Hauptberuf. Dafür eigene Einheiten (Summe der letzten 3 Monate): ab Monat 3 mindestens 300, steigend bis 600 ab Monat 27. Stornoquote (EQF) höchstens 20.","bis 18.000 €")+
+        card("Existenzgründer-Bonus PLUS","bis 1.500 € im Quartal","Von der Generali in den ersten 36 Monaten – wenn du den Existenzgründer-Bonus bekommst und im Quartal je 20 Einheiten in Leben, Kranken und Sach schreibst.","bis 18.000 €")+
+        card("KV-Förderbonus","200 € im Monat","24 Monate lang, wenn du selbst eine Krankheitskostenvollversicherung bei der Generali abschließt.","bis 4.800 €")+
+        card("Karrierebonus","250 – 1.000 € im Monat","In den ersten 36 Monaten je nach Stufe: AL/P2 250 € · RGS/P3 500 € · GS/P4 750 € · HGS 1.000 € – solange du die Bedingungen deiner Stufe erfüllst.")+
+        card("Beförderungsbonus","1.200 – 12.000 €","Für jede Beförderung in den ersten 36 Monaten: P2 1.200 € · P3 1.500 € · P4 1.800 € · RGS 3.000 € · GS 6.000 € · HGS 12.000 €. Im 42. Monat noch einmal der Betrag deiner höchsten Stufe, wenn du sie zwischen Monat 37 und 42 mindestens zweimal bestätigst.")+
+        card("Kundenbestandsbonus","bis 15.000 €","Im 4. Jahr (Monat 37–48): 75 Neukunden im Bestand = 9.000 € · 100 = 12.000 € · 125 = 15.000 €. Ein Neukunde zählt mit mindestens 2 Verträgen aus 2 Sparten und 50 Einheiten. Stornoquote (EQF) höchstens 12.")+
+        card("Neukundenbonus PLUS","bis 250 € je Neukunde","Für alle Hauptberufler bis Dezember 2027: ab dem 6. Neukunden im Jahr 100 € plus je 50 € für Leben, Kranken und Sach – höchstens 10.000 € im Jahr.","bis 10.000 €/Jahr")+
+      '</div><p class="ta-fine">Karrierebonus, Beförderungsbonus und Kundenbestandsbonus gelten für neue Hauptberufler seit dem 05.12.2024 in den ersten Jahren.</p>'+
+      '<h3 class="ta-h3">Für dich als Coach</h3><div class="fo-g">'+
+        card("Ausbilder-Bonus","4,00 € je Einheit","Für jede eigene Einheit deines neuen Hauptberuflers – 36 Monate lang. Weitere 4,00 € je Einheit gehen an die übergeordnete Struktur. Ab 600 Einheiten deines Partners.")+
+        card("Zukunftspaket für Coaches","bis 7.500 € + mtl. Bonus","Kundenbestandsbonus 4.500 – 7.500 € je neuem Hauptberufler · Karrierebonus 250 – 1.000 € im Monat (als Elite-Club-Mitglied) · Beförderungsbonus in gleicher Höhe wie beim Partner.")+
+        card("Elite-Club-Bonus","1,50 – 2,00 € je Einheit","Auf die Einheiten deiner neuen Partner – für Elite-, Kapitäns- und Admirals-Club-Mitglieder.")+
+        card("Förderprovision","0,45 / 0,90 € je Einheit","Auf die Gruppeneinheiten – ab 6.000 bzw. 12.000 Einheiten Netto Gruppe in 12 Monaten.")+
+      '</div>'+
+      '<h3 class="ta-h3">Für Praxis-Profis</h3><div class="fo-g">'+
+        card("Erfolgsprovision","+ 3,25 € je Einheit","Im Hauptberuf ab AL bei starkem Eigengeschäft: je nach Dauer im Schnitt 150 – 300 eigene Einheiten im Monat. Im Nebenberuf als VBAK +2,00 €.")+
+        card("Leistungs-Bonus Praxis","+ 0,40 / 0,80 € je Einheit","Ab P5 bzw. RD1 mit 3.000 bzw. 4.800 eigenen Einheiten in 12 Monaten.")+
+        card("Kundenleistungs-Bonus","200 – 8.500 € im Monat","Je nach Bestandsvolumen – ab 500.000 €.")+
+      '</div>'+
+      '<h3 class="ta-h3">Abgesichert & belohnt</h3><div class="ta-tw"><table class="ta-t ro"><thead><tr><th>Versorgung</th><th>ab AL</th><th>ab RGS/P2</th><th>ab GS/P3</th><th>ab RD1/P5</th><th>ab D/P7</th></tr></thead><tbody>'+
+        '<tr><td><b>Familien-Absicherungsplan</b></td><td>Unfall 25.000 €</td><td>Risiko + Unfall 50.000 €</td><td>100.000 €</td><td>150.000 €</td><td>200.000 €</td></tr>'+
+        '<tr><td><b>VASP Grundversorgung</b></td><td>–</td><td>1.500 € Einzahlung</td><td>✓</td><td>✓ + weitere 1.500 €</td><td>✓ + weitere 1.500 €</td></tr>'+
+        '<tr><td><b>Aufbauversorgung</b> <small>VA oder Investmentdepot</small></td><td>–</td><td>–</td><td>500 – 3.000 €</td><td>500 – 3.000 €</td><td>500 – 3.000 €</td></tr>'+
+        '<tr><td><b>Krankenhaus-Tagegeld</b></td><td>–</td><td>25 € täglich</td><td>✓</td><td>✓</td><td>✓</td></tr>'+
+        '<tr><td><b>Freiwillige Versicherung VBG</b></td><td>–</td><td>30.000 – 120.000 €</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div>'+
+      '<div class="fo-g">'+
+        card("Zuschuss Gewerbezulassung","Kosten über 1.000 €","Für die Zulassung nach §§ 34c/34f/34i GewO inklusive IHK-Prüfungsgebühren – gegen Nachweis.")+
+        card("Unterstützungskasse","Hilfe in Notlagen","Wenn du als Hauptberufler unverschuldet länger als 2 Monate nicht arbeiten kannst – etwa durch Krankheit oder Unfall.")+
+        card("Gesundheits-Check","2 Tage in Marburg","Für Direktionsleiter, Club-Mitglieder und bei Beförderung zum HGS, RD1, RD2, P6 oder P7.")+
+        card("Leistung punktet","Reisen gegen Punkte","Punkte für deine Erfolge, einlösbar in den VILA-VITA-Anlagen. Extra bei Beförderung: AL 1.000 · RGS 4.000 · GS 8.000 Punkte. 2026 zusätzlich 4.000 Pannonia-Punkte für neue Hauptberufler bei RGS oder GS innerhalb von 36 Monaten.")+
+      '</div>'+
+      '<p class="ta-fine">Freiwillige Leistungen der Gesellschaft – ein Rechtsanspruch besteht nicht. Vereinfachte Zusammenfassung von „Leistung lohnt sich 2026“. Maßgeblich sind der Vermögensberater-Vertrag, die Bedingungen unter www.dvag-vertrag.de und die VB-Welt („Karriere & Vergütung“). Alle Beträge sind Möglichkeiten bei erfüllten Bedingungen – keine Einkommenszusage.</p>'; }
   function krView(){ var ein=+(T.st.ein_ziel||3600)||0, man=ein/100;
     return '<div class="ta-3c st">'+[["VBA","Vermögensberater-Assistent · nebenberuflich","Basics absolviert, erste eigene Mandanten. VBA-Prüfung ab Monat 2 online über die DBBV."],["AL","Agenturleiter · hauptberuflich","Eigene Zulassung, eigener Mandantenstamm, volle Beratungsverantwortung. Prüfung online über die DBBV."],["Unternehmer","mit Team · nach dem Wechsel","Menschen einstellen, ausbilden und führen – bis zur eigenen Regionalgeschäftsstelle."]].map(function(x){ return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small><span>'+x[2]+'</span></div>'; }).join("")+'</div>'+
       '<div class="ta-cond"><h3 class="ta-h3">Die vier Bedingungen für den Wechsel in den Hauptberuf</h3>'+[["💶","Einkommen","Deine Vergütung trägt über mehrere Monate stabil deine Lebenshaltung – im Durchschnitt, nicht in einem guten Monat."],["🛟","Rücklage","Die Reserve steht und ist nicht schon verplant."],["🎓","Können","Sachkunde läuft oder ist abgeschlossen, du führst Termine allein und sicher."],["📈","Stufen","10 Erst- bzw. Fürsprecher-Gespräche → VBA. 600 Einheiten im 3-Monats-Schnitt → AL."]].map(function(x){ return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b><em>'+x[2]+'</em></div>'; }).join("")+'</div>'+
@@ -13651,7 +13696,7 @@ var qrcode = function() {
       '<p class="ta-fine">Unverbindlichkeitshinweis: Alle Angaben zu Vergütung, Einheiten und Zielwerten sind unverbindliche Beispiel- und Planungsgrößen. Es besteht kein Anspruch auf ein bestimmtes Einkommen. Die tatsächliche Vergütung hängt vom persönlichen Einsatz, den Ergebnissen, der gültigen Vergütungsregelung und den vertraglichen Vereinbarungen ab.</p>'; }
   function ckView(){ var all=0, dn=0; ["A","B"].forEach(function(L){ CK[L].forEach(function(g,gi){ g[1].forEach(function(t,ti){ all++; if(T.ck[L+gi+"-"+ti]) dn++; }); }); });
     return '<div class="ta-prog"><b>'+dn+' / '+all+'</b> erledigt<div class="ta-pb"><i style="width:'+(dn/all*100)+'%"></i></div></div><div class="ta-2">'+[["A","Start nebenberuflich"],["B","Wechsel in den Hauptberuf"]].map(function(x){ return '<div class="ta-ckl"><h3><span>'+x[0]+'</span>'+x[1]+'</h3>'+CK[x[0]].map(function(g,gi){ return '<h4>'+g[0]+'</h4>'+g[1].map(function(t,ti){ var k=x[0]+gi+"-"+ti; return '<label class="ta-ck"><input type="checkbox" data-tck="'+k+'"'+(T.ck[k]?' checked':'')+'><span>'+t+'</span></label>'; }).join(""); }).join("")+'</div>'; }).join("")+'</div><p class="ta-fine">Führungszeugnis, Insolvenz- und Schuldnerauskunft sowie die Unbedenklichkeitsbescheinigung belegen Zuverlässigkeit und geordnete Vermögensverhältnisse – verlangt für die Erlaubnisse nach § 34c, § 34d, § 34f und § 34i GewO. Früh beantragen spart Wochen. Was in deinem Fall nötig ist, klärst du mit deinem Coach; maßgeblich sind IHK und Gewerbeamt.</p>'; }
-  function hoView(){ var TL=[["fp","🧭","Fahrplan","Dein Weg Schritt für Schritt"],["nw","🕸","Netzwerk","Wen kennst du? Potenzial & Fürsprecher"],["sk","💪","Stärken","Was du gut kannst – und gern machst"],["kg","🤝","Kontaktgespräch","So sprichst du Menschen an"],["kr","📈","Karriere","Stufen, Einheiten, Einkommen"],["ck","✅","Checkliste","Alles für deinen Start"]];
+  function hoView(){ var TL=[["fp","🧭","Fahrplan","Dein Weg Schritt für Schritt"],["nw","🕸","Netzwerk","Wen kennst du? Potenzial & Fürsprecher"],["sk","💪","Stärken","Was du gut kannst – und gern machst"],["kg","🤝","Kontaktgespräch","So sprichst du Menschen an"],["kr","📈","Karriere","Stufen, Einheiten, Einkommen"],["fo","🎁","Förderung","Starthilfen, Boni & Extras 2026"],["ck","✅","Checkliste","Alles für deinen Start"]];
     var M=[[70,350,"🚀","Start","Monat 1",110,346,"start"],[200,250,"🤝","Erste Mandanten","die ersten Termine",200,196,"middle"],[330,300,"📈","Nebenberuf läuft","Routine aufbauen",330,352,"middle"],[450,150,"💼","Hauptberuf","dein Wechsel",412,150,"end"],[360,55,"👑","Königsklasse","dein Ziel",318,51,"end"]];
     var path="M70 350 C 130 330, 150 260, 200 250 S 300 330, 330 300 S 430 200, 450 150 S 420 60, 360 55";
     var lb=function(x,y,a,t,sz,fill,w){ return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="'+sz+'" font-weight="'+w+'" fill="'+fill+'" stroke="#F7F0E2" stroke-width="6" stroke-linejoin="round" paint-order="stroke">'+t+'</text>'; };
@@ -13662,8 +13707,8 @@ var qrcode = function() {
       '<div class="tah-t">'+TL.map(function(t,i){ return '<button type="button" data-ttab="'+t[0]+'" style="animation-delay:'+(0.2+i*0.08)+'s"><i>'+t[1]+'</i><b>'+t[2]+'</b></button>'; }).join("")+'</div></div><div class="tah-r">'+svg+'</div></div>'; }
   function render(){ var sec=$("taStage"); if(!sec) return; document.body.classList.toggle("ta-home",T.tab==="home");
     $("taTabs").innerHTML=TABS.map(function(x){ return '<button type="button" data-ttab="'+x[0]+'" class="'+(T.tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("");
-    var v=T.tab==="home"?hoView():T.tab==="nw"?nwView():T.tab==="sk"?skView():T.tab==="kg"?kgView():T.tab==="kr"?krView():T.tab==="ck"?ckView():fpView();
-    var tl={fp:"Dein Fahrplan",nw:"Netzwerkanalyse",sk:"Deine Stärken",kg:"Das Kontaktgespräch",kr:"Karriere & Einkommen",ck:"Checkliste für den Start"}[T.tab];
+    var v=T.tab==="home"?hoView():T.tab==="nw"?nwView():T.tab==="sk"?skView():T.tab==="kg"?kgView():T.tab==="kr"?krView():T.tab==="fo"?foView():T.tab==="ck"?ckView():fpView();
+    var tl={fp:"Dein Fahrplan",nw:"Netzwerkanalyse",sk:"Deine Stärken",kg:"Das Kontaktgespräch",kr:"Karriere & Einkommen",fo:"Förderung & Extras 2026",ck:"Checkliste für den Start"}[T.tab];
     sec.innerHTML=(T.tab==="home"?'':'<div class="ta-coach no-print"><button type="button" data-tcoach="1">📤 Stand an meinen Coach</button><span>per WhatsApp · nur Zahlen, keine Namen</span></div>')+(T.tab==="fp"||T.tab==="home"?'':'<div class="ta-head"><small>Fahrplan · Starter</small><h2>'+tl+'</h2></div>')+v;
     [].forEach.call($("taTabs").querySelectorAll("[data-ttab]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); T.tab=b.dataset.ttab; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); }); });
     bind(); }
