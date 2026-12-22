@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 21:50";</script>
+window.TEA_VER="22.12. 22:10";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3500,6 +3500,27 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
 .kz-zr .seg{display:flex;border:1.5px solid #D9C39A;border-radius:999px;overflow:hidden;font-size:12.5px}.kz-zr .seg i{flex:1;text-align:center;padding:5px 6px;font-style:normal;cursor:pointer;white-space:nowrap}.kz-zr .seg i.on{background:#F6EEDD;color:#8E6C38;font-weight:700}.kz-zr .seg small{opacity:.7}
 .kz-zrest{margin-top:6px;padding:9px 12px;border-radius:10px;background:#F6EEDD;font-size:13.5px;color:#6B5E4B}.kz-zrest b.g{color:#3F7F55}
 @media(max-width:900px){.kz-zr{grid-template-columns:1fr 1fr}.kz-zr label.w{grid-column:auto}}
+#rlSkip{display:grid!important;gap:4px;flex:1}
+.rl-fr{display:grid;grid-template-columns:18px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border:1.5px solid #E6DCC8;border-radius:12px;background:#fff;cursor:pointer;user-select:none}
+.rl-fr:hover{border-color:#C9A96E;background:#FFFBF2}
+.rl-fr .h{color:#C9B48A;cursor:grab;font-size:14px;letter-spacing:-2px;text-align:center}
+.rl-fr [data-sk]{all:unset;box-sizing:border-box;width:24px;height:24px;border-radius:7px;border:2px solid #C9B48A;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;cursor:pointer}
+.rl-fr [data-sk].on{background:#8E6C38;border-color:#8E6C38}
+.rl-fr .t b{display:block;font-size:14px;color:var(--ink)}.rl-fr .t small{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:1px}
+.rl-fr.off .t{opacity:.45}.rl-fr.off .t b{text-decoration:line-through}
+.rl-fr .mv{display:flex;gap:4px}.rl-fr .mv button{all:unset;width:26px;height:24px;border:1px solid #E2D3B5;border-radius:7px;text-align:center;font-size:10px;color:#8E6C38;cursor:pointer;background:#fff}.rl-fr .mv button:disabled{opacity:.25;cursor:default}
+.rl-fr.drag{opacity:.4}.rl-fr.ins-b{box-shadow:0 -3px 0 #B8955A}.rl-fr.ins-a{box-shadow:0 3px 0 #B8955A}
+.rl-pv{position:fixed;z-index:99999;width:440px;pointer-events:none;background:#FFFDF8;border:1.5px solid #D9C39A;border-radius:16px;box-shadow:0 16px 44px rgba(27,25,21,.18);padding:10px 12px 12px;animation:kiUp .2s ease both}
+.rl-pv-l{font:800 10.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8E6C38;margin-bottom:6px}
+.rl-pv-f{width:100%;height:250px;overflow:hidden;border-radius:10px;background:#FBF8F2;position:relative}
+.rl-pv-in{width:1100px;transform:scale(.378);transform-origin:0 0;padding:30px 20px;opacity:.9}
+.rl-pv-in .gs-scr{animation:none!important}.rl-pv-in *{animation-delay:0s!important;animation-duration:.01s!important}
+.rl-fr button::before,.rl-fr button::after{display:none!important;content:none!important}
+.rl-fr [data-sk]{width:24px!important;height:24px!important;padding:0!important;margin:0!important;border-radius:7px!important;border:2px solid #C9B48A!important;background:#fff!important;color:#fff!important;font-size:13px!important;line-height:1!important;min-width:0!important}
+.rl-fr [data-sk].on{background:#8E6C38!important;border-color:#8E6C38!important}
+.rl-fr .mv button{width:26px!important;height:24px!important;padding:0!important;margin:0!important;border:1px solid #E2D3B5!important;border-radius:7px!important;background:#fff!important;color:#8E6C38!important;font-size:10px!important;line-height:22px!important;min-width:0!important}
+.rl-fr{padding:5px 10px!important}
+#wbResetAll.sure{background:#B5443A!important;color:#fff!important;border-color:#B5443A!important}
 </style>
 </head>
 <body>
@@ -3628,7 +3649,7 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
 </section></section>
 <section class="wrap wb-sec"><section class="card ak-card" id="wbCard">
   <div class="ak-head"><div><div class="eyebrow">#TeamErfolgsakademie · intern</div><h2>Akademie</h2></div>
-    <div class="ak-hbtn no-print"><button class="btn" type="button" id="wbFull">▶ Vollbild</button></div></div>
+    <div class="ak-hbtn no-print"><button class="btn ghost" type="button" id="wbResetAll">↺ Alles zurücksetzen</button><button class="btn" type="button" id="wbFull">▶ Vollbild</button></div></div>
   <div class="ak-nav"><button type="button" class="ak-prev" aria-label="Zurück">‹</button><div class="ak-dots"></div><button type="button" class="ak-next" aria-label="Weiter">›</button></div>
   <div class="ak-stage" id="wbStage"></div>
   <div class="ak-note" id="wbNote" style="display:block!important"></div>
@@ -6613,7 +6634,7 @@ setTopic(topic);
     ];
     window.rlInfo=function(){ try{ calc(); var pi=planInfo(); return {v:v,st:st,pi:pi}; }catch(e){ return null; } };
     function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
-    function gsList(){ var sk=v.skip||{}; return GS.filter(function(x){ return !sk[x.k] && (!x.show||x.show()); }); }
+    function gsList(){ var sk=v.skip||{}; return gsOrdered().filter(function(x){ return !sk[x.k] && (!x.show||x.show()); }); }
     function gsRender(dir){ var L=gsList(); GSI=Math.max(0,Math.min(L.length-1,GSI)); var sc=L[GSI], m=$("gsMain");
       m.innerHTML='<div class="gs-scr '+(dir<0?'back':'')+'">'+sc.html()+'</div>'; if(sc.after) sc.after(m); grow(m);
       $("gsDots").innerHTML=L.map(function(x,i){ return '<i class="'+(i===GSI?'on':(i<GSI?'done':''))+'"></i>'; }).join("");
@@ -6771,8 +6792,22 @@ setTopic(topic);
       else { v.sel[k]=1; var st0=v.stash[k]||{}; PK[k].forEach(function(f){ if(st0[f]) v[f]=st0[f]; }); }
       fill(); calc(); }); });
     var SKL=[["intro","Start"],["demo","Wer zahlt deine Rente?"],["armut","Früher & heute"],["regeln","Spielregeln"],["life","Dein Wunsch"],["staat","Mit 67 kommt der Cut"],["luecke","Deine Lücke"],["inflation","Inflation"],["prinzip","Erst Einkommen – dann Vermögen"],["bavtopf","bAV: Staat & Chef zahlen mit"],["avdinfo","AVD: So funktioniert der Topf"],["avdtopf","AVD: Chart"],["avx","AVD: Auszahlungsplan oder lebenslang"],["avdopt","AVD: Auszahlungs-Optionen"],["priv","Schicht 3: Freiheits-Schicht"],["entn","Entnahmeplan"],["loesung","So schließen wir die Lücke"],["bbq","Frage: Was kündigst du?"],["bu","Dein Plan braucht dich (BU)"],["bbef","Beitragsbefreiung"],["dyn","Dynamik"],["staatzahlt","Der Staat zahlt mit"],["toepfe","Zwei Töpfe"],["zahl","Dein Betrag am Tag"],["warum","Wofür machst du das?"]];
-    function drawSkip(){ var el=$("rlSkip"); if(!el) return; var sk=v.skip||{}; el.innerHTML=SKL.map(function(q){ return '<button type="button" data-sk="'+q[0]+'" class="'+(sk[q[0]]?'':'on')+'">'+q[1]+'</button>'; }).join(""); }
-    (function(){ var el=$("rlSkip"); if(!el) return; el.addEventListener("click",function(e){ var b=e.target.closest("[data-sk]"); if(!b) return; v.skip=v.skip||{}; v.skip[b.dataset.sk]=!v.skip[b.dataset.sk]; save(); drawSkip(); }); setTimeout(drawSkip,0); })();
+    var SKD={intro:["Start","Titelfolie: Dein Ruhestand. Dein Plan."],demo:["Wer zahlt die Rente?","Generationenvertrag: früher 6 Zahler, heute 2"],armut:["Früher & heute","Früher hat die Rente gereicht – heute nicht mehr"],regeln:["Spielregeln","Wie die Rente später versteuert wird"],life:["Dein Wunsch","Wie viel möchtest du im Ruhestand haben?"],staat:["Was der Staat zahlt","Mit Rentenbeginn kommt der Einkommens-Cut"],luecke:["Deine Lücke","So viel fehlt dir jeden Monat"],inflation:["Inflation","Was dein Geld später noch wert ist"],prinzip:["Unser Prinzip","Erst lebenslanges Einkommen – dann Vermögen"],bavtopf:["Betriebsrente","Staat und Chef zahlen mit"],avdinfo:["Altersvorsorgedepot erklärt","So funktioniert der neue Topf"],avdtopf:["Altersvorsorgedepot Grafik","Du zahlst ein – der Staat zahlt mit"],avx:["AVD: bis 85 oder lebenslang?","Auszahlungsplan im Vergleich"],avdopt:["AVD: Auszahlung wählen","Welche Auszahlung passt zu dir"],priv:["Private Vorsorge","Freiheits-Schicht mit Steuervorteil"],entn:["Entnahmeplan","So lange reicht das Geld bei Entnahme"],loesung:["Die Lösung","So schließen wir die Lücke"],bbq:["Frage: Was kündigst du?","Wenn du berufsunfähig wirst …"],bu:["Dein Plan braucht dich","Nur wer einzahlen kann, kommt ans Ziel (BU)"],bbef:["Beitragsbefreiung","Bei BU zahlt die Versicherung weiter"],dyn:["Dynamik","Dein Beitrag wächst mit dir"],staatzahlt:["Förderung gesamt","So viel legt der Staat dazu"],toepfe:["Zwei Töpfe","Aus einem Beitrag werden zwei"],zahl:["Dein Betrag am Tag","Was das pro Tag ausmacht"],warum:["Wofür machst du das?","Persönliches Ziel aufschreiben"]};
+    function skOrd(){ var keys=SKL.map(function(q){ return q[0]; }), o=(v.ord||[]).filter(function(k){ return keys.indexOf(k)>=0; }); keys.forEach(function(k){ if(o.indexOf(k)<0) o.splice(Math.min(o.length,keys.indexOf(k)),0,k); }); return o; }
+    function gsOrdered(){ var o=skOrd(), slots=[]; GS.forEach(function(x,i){ if(o.indexOf(x.k)>=0) slots.push(i); }); var R=GS.slice(); slots.forEach(function(si,n){ R[si]=GS.filter(function(x){ return x.k===o[n]; })[0]; }); return R; }
+    window.rlSlideHtml=function(k){ try{ calc(); var x=GS.filter(function(g){ return g.k===k; })[0]; return x?x.html():""; }catch(e){ return ""; } };
+    function drawSkip(){ var el=$("rlSkip"); if(!el) return; var sk=v.skip||{}, o=skOrd(), n=0; el.innerHTML=o.map(function(k,i){ var d=SKD[k]||[k,""], on=!sk[k]; if(on) n++; return '<div class="rl-fr'+(on?'':' off')+'" draggable="true" data-fk="'+k+'"><span class="h" title="Ziehen zum Verschieben">⋮⋮</span><button type="button" data-sk="'+k+'" class="'+(on?'on':'')+'" aria-label="an/aus">'+(on?'✓':'')+'</button><span class="t"><b>'+(on?n+'. ':'')+esc(d[0])+'</b><small>'+esc(d[1])+'</small></span><span class="mv"><button type="button" data-fm="-1" aria-label="nach oben"'+(i?'':' disabled')+'>▲</button><button type="button" data-fm="1" aria-label="nach unten"'+(i<o.length-1?'':' disabled')+'>▼</button></span></div>'; }).join(""); }
+    function skMove(k,to){ var o=skOrd(), i=o.indexOf(k); if(i<0) return; o.splice(i,1); o.splice(Math.max(0,Math.min(o.length,to)),0,k); v.ord=o; save(); drawSkip(); }
+    (function(){ var el=$("rlSkip"); if(!el) return; var dk=null, pv=null;
+      function pvHide(){ if(pv){ pv.remove(); pv=null; } }
+      el.addEventListener("click",function(e){ var r=e.target.closest("[data-fk]"); if(!r) return; e.preventDefault(); var m=e.target.closest("[data-fm]"); if(m){ var o=skOrd(); skMove(r.dataset.fk,o.indexOf(r.dataset.fk)+(+m.dataset.fm)); return; } if(e.target.closest(".h")) return; var k=r.dataset.fk; v.skip=v.skip||{}; v.skip[k]=!v.skip[k]; save(); drawSkip(); pvHide(); });
+      el.addEventListener("dragstart",function(e){ var r=e.target.closest("[data-fk]"); if(!r) return; dk=r.dataset.fk; r.classList.add("drag"); pvHide(); try{ e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData("text/plain",dk); }catch(x){} });
+      el.addEventListener("dragover",function(e){ if(!dk) return; var r=e.target.closest("[data-fk]"); if(!r) return; e.preventDefault(); [].forEach.call(el.querySelectorAll(".ins-a,.ins-b"),function(x){ x.classList.remove("ins-a","ins-b"); }); var bb=r.getBoundingClientRect(); r.classList.add(e.clientY<bb.top+bb.height/2?"ins-b":"ins-a"); });
+      el.addEventListener("drop",function(e){ if(!dk) return; var r=e.target.closest("[data-fk]"); e.preventDefault(); if(r&&r.dataset.fk!==dk){ var o=skOrd(), bb=r.getBoundingClientRect(), after=e.clientY>bb.top+bb.height/2; o.splice(o.indexOf(dk),1); var t=o.indexOf(r.dataset.fk)+(after?1:0); v.ord=o; skMove(dk,t); } dk=null; drawSkip(); });
+      el.addEventListener("dragend",function(){ dk=null; drawSkip(); });
+      el.addEventListener("mouseover",function(e){ if(dk||window.matchMedia("(hover:none)").matches) return; var r=e.target.closest("[data-fk]"); if(!r||(pv&&pv.dataset.k===r.dataset.fk)) return; pvHide(); var h=window.rlSlideHtml(r.dataset.fk); if(!h) return; pv=document.createElement("div"); pv.className="rl-pv"; pv.dataset.k=r.dataset.fk; pv.innerHTML='<div class="rl-pv-l">So sieht die Folie aus</div><div class="rl-pv-f"><div class="rl-pv-in"><div class="gs-scr">'+h+'</div></div></div>'; document.body.appendChild(pv); var bb=r.getBoundingClientRect(), W=440, x=bb.right+14; if(x+W>window.innerWidth-10) x=Math.max(10,bb.left-W-14); var y=Math.max(10,Math.min(window.innerHeight-300,bb.top-90)); pv.style.left=x+"px"; pv.style.top=y+"px"; });
+      el.addEventListener("mouseleave",pvHide); window.addEventListener("scroll",pvHide,true);
+      setTimeout(drawSkip,0); })();
     function drawXt(){ $("rlEnOn").classList.toggle("on",v.enOn===true); $("rlDwOn").classList.toggle("on",v.dwOn!==false); $("rlRgOn").classList.toggle("on",v.rgOn!==false); $("rlBbOn").classList.toggle("on",v.bbOn!==false); $("rlDyOn").classList.toggle("on",v.dyOn!==false); }
     $("rlEnOn").addEventListener("click",function(){ v.enOn=!(v.enOn===true); save(); drawXt(); }); $("rlDwOn").addEventListener("click",function(){ v.dwOn=(v.dwOn===false); save(); drawXt(); }); $("rlRgOn").addEventListener("click",function(){ v.rgOn=(v.rgOn===false); save(); drawXt(); }); $("rlBbOn").addEventListener("click",function(){ v.bbOn=(v.bbOn===false); save(); drawXt(); }); $("rlDyOn").addEventListener("click",function(){ v.dyOn=(v.dyOn===false); save(); drawXt(); }); drawXt();
     $("avdEx").addEventListener("click",function(){ v.pAvd=50; fill(); calc(); });
@@ -10628,6 +10663,8 @@ module.exports = QRCode;
   document.querySelector("#wbCard .ak-next").addEventListener("click",function(){ nav(1); });
   document.querySelector("#wbCard .ak-prev").addEventListener("click",function(){ nav(-1); });
   $("wbFull").addEventListener("click",function(){ var on=$("wbCard").classList.toggle("full"); this.textContent=on?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=on?"hidden":""; });
+  (function(){ var b=$("wbResetAll"); if(!b) return; var t=null; b.addEventListener("click",function(e){ e.stopPropagation(); if(!b.classList.contains("sure")){ b.classList.add("sure"); b.textContent="Wirklich alles löschen? Nochmal tippen"; clearTimeout(t); t=setTimeout(function(){ b.classList.remove("sure"); b.textContent="↺ Alles zurücksetzen"; },4000); return; }
+    ["tea-wb-v1","tea-wbq-v1","tea-wbt-v1","tea-wbx-v1","tea-wbx-cur","tea-wb-path"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(x){} }); try{ sessionStorage.setItem("tea-wb-reset","1"); }catch(x){} location.reload(); }); })();
   $("wbReset").addEventListener("click",function(){ S={ok:{}}; QS={ok:{},err:{}}; sv("tea-wb-v1",S); sv("tea-wbq-v1",QS); render(); });
   document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-wb")) return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return; if(e.key==="ArrowRight"){ e.preventDefault(); nav(1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); nav(-1); } else if(e.key==="Escape"&&$("wbCard").classList.contains("full")) $("wbFull").click(); });
   window.wbRender=function(){ view="grid"; quiz=null; render(); };
