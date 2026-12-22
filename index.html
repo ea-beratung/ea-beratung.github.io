@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 04:20";</script>
+window.TEA_VER="23.12. 04:35";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3679,6 +3679,10 @@ body:not(.dp-sp) .dp-sttr{display:none}
 .va-nbin{margin:0}
 #vaCard.va-cv #vaEd{margin:0 0 4px}
 #vaCard.full.va-cv #vaEd{display:none!important}
+.va-bs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.va-bs button{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:1.5px solid #E6D9C0;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit}
+.va-bs button i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F6EEDD;color:#8E6C38;font-style:normal;font-weight:800;flex:none}.va-bs b{display:block;font-size:14px}.va-bs small{font-size:12px;color:#7A7266}
+.va-bs button.on{border-color:#8E6C38;background:#FFF8EA}.va-bs button.on i{background:#8E6C38;color:#fff}.va-bs button.va{border-style:dashed}
+.va-bsn{grid-column:1/-1;font-size:13px;font-weight:700;color:#7A7266;padding:2px 2px}.va-bsn.ok{color:#2F7A4F}.va-bsh{font-size:12.5px;color:#7A7266;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -3986,9 +3990,10 @@ body:not(.dp-sp) .dp-sttr{display:none}
 </div></div>
 <div class="va-ps"><div class="va-pn"><b>2</b>Beispiel normale BU</div>
 <div class="va-nbin">Beitrag <input type="number" id="vaNbB" min="5" step="5"> € im Monat ab Alter <input type="number" id="vaNbA" min="15" max="60"> bis 67</div></div>
-<div class="va-ps"><div class="va-pn"><b>3</b>Zahlen aus der Empfehlung</div>
+<div class="va-ps"><div class="va-pn"><b>3</b>Bausteine für die Empfehlung</div><div class="va-bs" id="vaBs"></div><p class="va-bsh">Mindestens 3 Absicherungen = +15 % Kundenbonus. Auf der Seite kann der Mandant weiterhin selbst antippen.</p></div>
+<div class="va-ps"><div class="va-pn"><b>4</b>Zahlen aus der Empfehlung</div>
 <div class="va-off" id="vaOff"></div></div>
-<div class="va-ps"><div class="va-pn"><b>4</b>Vermögensaufbau</div><div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div></div>
+<div class="va-ps"><div class="va-pn"><b>5</b>Vermögensaufbau</div><div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div></div>
 </details>
     <div class="va-cover" id="vaCover" data-cs="0">
 <div class="vcs vcs1"><div class="vn">
@@ -9477,7 +9482,8 @@ module.exports = QRCode;
         var b=B[cur]; $("vaDet").innerHTML='<div class="eyebrow">'+(cur==="va"?"Zuwählbar":"Baustein")+'</div><h3>'+b.t+'</h3><p>'+b.d+'</p><ul>'+b.l.map(function(x){ return '<li><i>✓</i><span>'+x[0]+(x[1]?'<em>neu</em>':'')+'</span></li>'; }).join("")+'</ul>'+(b.go?'<button type="button" class="btn ghost no-print" data-go="'+b.go[0]+'">'+b.go[1]+'</button>':'');
         $("vaDet").style.animation="none"; $("vaDet").offsetHeight; $("vaDet").style.animation="";
         [].forEach.call($("vaRisk").querySelectorAll("[data-k]"),function(el){ el.addEventListener("click",function(){ var k=el.dataset.k; if(cur===k||!on[k]) on[k]=!on[k]; cur=k; draw(); }); });
-        var g=$("vaDet").querySelector("[data-go]"); if(g) g.addEventListener("click",function(){ go(g.dataset.go); }); }
+        var g=$("vaDet").querySelector("[data-go]"); if(g) g.addEventListener("click",function(){ go(g.dataset.go); }); if(window.vaSetSync) window.vaSetSync(); }
+      window.vaDraw=function(){ draw(); };
       document.querySelector("#vaCard .va-core").addEventListener("click",function(){ if(cur==="va"||!on.va) on.va=!on.va; cur="va"; draw(); });
       $("vaNotes").addEventListener("click",function(){ $("vaCard").classList.toggle("notes"); });
       draw();
@@ -14219,5 +14225,12 @@ var qrcode = function() {
     if(e.key==="ArrowRight"||e.key===" "||e.key==="Enter"){ e.preventDefault(); e.stopImmediatePropagation(); adv(); }
     else if(e.key==="ArrowLeft"){ e.preventDefault(); e.stopImmediatePropagation(); back(); } },true);
 })();</script>
+<script>(function(){ var box=document.getElementById("vaBs"); if(!box||!window.vaOn) return;
+  var L=[["ak","⚡","Arbeitskraft","BU oder Grundfähigkeit"],["hb","♥","Hinterbliebene","Todesfallabsicherung"],["sk","✚","Schwere Krankheiten","Geld bei Diagnose"],["pf","☂","Pflege","Pflegeoption"],["va","€","Vermögensaufbau","zuwählbar"]];
+  function sync(){ var on=window.vaOn, n=["ak","hb","sk","pf"].filter(function(k){ return on[k]; }).length;
+    box.innerHTML=L.map(function(x){ return '<button type="button" data-bk="'+x[0]+'" class="'+(on[x[0]]?'on':'')+(x[0]==="va"?' va':'')+'"><i>'+(on[x[0]]?'✓':x[1])+'</i><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span></button>'; }).join("")+'<div class="va-bsn'+(n>=3?' ok':'')+'">'+Math.min(n,3)+' von 3 Absicherungen'+(n>=3?' · +15 % Kundenbonus ✓':'')+'</div>'; }
+  window.vaSetSync=sync;
+  box.addEventListener("click",function(e){ var b=e.target.closest("[data-bk]"); if(!b) return; var k=b.dataset.bk; window.vaOn[k]=!window.vaOn[k]; try{ localStorage.setItem("tea-va-on",JSON.stringify(window.vaOn)); }catch(x){} window.vaDraw(); });
+  sync(); })();</script>
 </body>
 </html>
