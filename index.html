@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="21.12. 19:50";</script>
+window.TEA_VER="22.12. 16:00";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3316,6 +3316,71 @@ body:not(.fp-on) .tea-fp{display:none!important}
 .rl-allon{margin-top:10px;border:1.5px solid #E2D3B5;background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif;color:#8E6C38;cursor:pointer}
 
 .rl-selbar .rl-allon::before,.rl-selbar .rl-allon::after{display:none!important;content:none!important}
+
+/* Monatsende mit Analyse */
+.kmb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.kmb>div{opacity:0;animation:kiUp .5s forwards;background:#fff;border:1.5px solid #EADFCB;border-radius:16px;padding:14px 16px;text-align:center}
+.kmb small{display:block;font-size:11px;letter-spacing:.16em;font-weight:800;color:#A88449;text-transform:uppercase}
+.kmb b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;margin:4px 0 2px;color:#1B1915}
+.kmb span{font-size:12.5px;color:var(--ink-soft)}
+.kmb .g{background:#EEF7F0;border-color:#8DBB9C}.kmb .g b{color:#2F7A4F}
+.kmb .r{background:#FBEFEC;border-color:#E3B3A8}.kmb .r b{color:#8E3B2F}
+.kmb-lost{opacity:0;animation:kiUp .5s forwards;margin-top:12px;text-align:center;font-size:17px;color:#5E4318;background:linear-gradient(135deg,#FFF8E8,#F7EBCF);border:1.5px solid #E3CC9A;border-radius:14px;padding:12px 16px}
+.kmb-lost b{color:#8E3B2F}
+/* Zwei-Konten interaktiv */
+.k2m{position:relative;margin-top:6px;cursor:pointer;user-select:none}
+.k2m-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.k2m-steps span{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;border:1.5px solid #EADFCB;background:#fff;font-size:13px;font-weight:700;color:#B5A587;transition:.35s}
+.k2m-steps i{width:24px;height:24px;border-radius:50%;background:#EFE3C8;color:#8E6C38;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center;transition:.35s}
+.k2m[data-st="1"] [data-s="1"],.k2m[data-st="2"] [data-s="2"],.k2m[data-st="3"] [data-s="3"],.k2m[data-st="4"] [data-s="4"]{color:#1B1915;border-color:#C9A96E;background:#FFF8E8;box-shadow:0 6px 16px rgba(142,108,56,.18)}
+.k2m[data-st="1"] [data-s="1"] i,.k2m[data-st="2"] [data-s="2"] i,.k2m[data-st="3"] [data-s="3"] i,.k2m[data-st="4"] [data-s="4"] i{background:#8E6C38;color:#fff}
+.k2m[data-st="2"] [data-s="1"] i,.k2m[data-st="3"] [data-s="1"] i,.k2m[data-st="3"] [data-s="2"] i,.k2m[data-st="4"] [data-s="1"] i,.k2m[data-st="4"] [data-s="2"] i,.k2m[data-st="4"] [data-s="3"] i{background:#2F7A4F;color:#fff}
+.k2m-g{display:grid;grid-template-columns:150px minmax(0,1.35fr) 120px minmax(0,1fr);gap:14px;align-items:stretch}
+.k2m-sal{position:relative;align-self:center;text-align:center;padding:18px 10px;border-radius:20px;background:linear-gradient(160deg,#FFFDF7,#F7EBCF);box-shadow:0 10px 26px rgba(142,108,56,.2),inset 0 0 0 1.5px #E3CC9A}
+.k2m-sal small{display:block;font-size:11px;letter-spacing:.16em;font-weight:800;color:#A88449;text-transform:uppercase;margin-top:8px}
+.k2m-sal b{font-family:"Source Serif 4",Georgia,serif;font-size:26px;color:#5E4318}
+.k2m-coin{width:54px;height:54px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3CF,#D8B464 55%,#9C7631);color:#6E4F1E;font:800 24px/54px Georgia,serif;box-shadow:0 6px 14px rgba(110,79,30,.35);animation:k2Bob 2.4s ease-in-out infinite}
+@keyframes k2Bob{50%{transform:translateY(-5px)}}
+.k2m-a{border-radius:22px;padding:18px 18px 16px;background:#fff;box-shadow:0 12px 30px rgba(142,108,56,.14);transition:opacity .5s,transform .5s,filter .5s;display:flex;flex-direction:column;gap:12px}
+.k2m-a.a1{box-shadow:0 14px 36px rgba(142,108,56,.22),inset 0 0 0 2px #C9A96E}
+.k2m-a.a2{background:#FBF8F2;box-shadow:0 10px 24px rgba(0,0,0,.06),inset 0 0 0 2px #D8D0C2}
+.k2m-h small{display:block;font-size:11px;letter-spacing:.18em;font-weight:800;color:#A88449;text-transform:uppercase}
+.k2m-h b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:24px;color:#1B1915;line-height:1.15}
+.k2m-h span{font-size:12.5px;color:var(--ink-soft)}
+.k2m-bal{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#FBF6EA}
+.k2m-bal small{font-size:12px;color:var(--ink-soft);font-weight:600}
+.k2m-bal b{font-family:"Source Serif 4",Georgia,serif;font-size:28px;color:#5E4318;transition:color .4s}
+.k2m-out{display:flex;flex-wrap:wrap;gap:6px}
+.k2m-out span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:#F6F1E7;font-size:12.5px;font-weight:600;color:#4A3B22;transition:.4s}
+.k2m-out span b{color:#8E3B2F;font-weight:700}
+.k2m-out i{font-style:normal}
+.k2m-keep{border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,#EEF7F0,#DDEFE2);box-shadow:inset 0 0 0 1.5px #8DBB9C;transition:.5s}
+.k2m-keep small{display:block;font-size:11px;letter-spacing:.14em;font-weight:800;color:#2F7A4F;text-transform:uppercase}
+.k2m-keep b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:34px;color:#2F7A4F;line-height:1.1}
+.k2m-keep span{font-size:13px;color:#2F5A40;font-weight:600}
+.k2m-arr{align-self:center;text-align:center;transition:.5s}
+.k2m-arr svg{width:100%;height:36px}
+.k2m-arr small{display:block;font-size:11px;letter-spacing:.12em;font-weight:800;color:#8E6C38;text-transform:uppercase}
+.k2m-arr b{font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:#5E4318}
+.k2m-arr path:first-child{animation:k2Dash 1.2s linear infinite}
+@keyframes k2Dash{to{stroke-dashoffset:-30}}
+.k2m-tap{text-align:center;margin-top:12px;font-size:12.5px;color:#B09A72;font-weight:600}
+.k2m[data-st="4"] .k2m-tap{visibility:hidden}
+/* Zustände */
+.k2m .k2m-out,.k2m .k2m-keep,.k2m .k2m-arr,.k2m .a2{opacity:0;transform:translateY(14px)}
+.k2m[data-st="1"] .k2m-out,.k2m[data-st="1"] .k2m-keep{max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;margin:0}
+.k2m[data-st="2"] .k2m-out,.k2m[data-st="3"] .k2m-out,.k2m[data-st="4"] .k2m-out{opacity:1;transform:none}
+.k2m[data-st="2"] .k2m-keep,.k2m[data-st="3"] .k2m-keep{max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;margin:0}
+.k2m[data-st="3"] .k2m-arr,.k2m[data-st="4"] .k2m-arr,.k2m[data-st="3"] .a2,.k2m[data-st="4"] .a2{opacity:1;transform:none}
+.k2m[data-st="4"] .k2m-keep{opacity:1;transform:none;animation:vxPop .6s cubic-bezier(.3,1.4,.5,1) both}
+.k2m[data-st="4"] .a1 .k2m-bal b{color:#2F7A4F}
+.k2m[data-st="4"] .k2m-out span{opacity:.55}
+.k2m[data-st="1"] .k2m-sal .k2m-coin{animation:k2Fly 1s cubic-bezier(.3,.8,.3,1) both,k2Bob 2.4s 1s ease-in-out infinite}
+@keyframes k2Fly{0%{transform:translate(0,-30px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@media(max-width:900px){.k2m-g{grid-template-columns:1fr}.k2m-arr svg{transform:rotate(90deg);height:50px}}
+
+.k2m[data-st="1"] .k2m-out,.k2m[data-st="1"] .k2m-keep,.k2m[data-st="2"] .k2m-keep,.k2m[data-st="3"] .k2m-keep{display:none}
+@media(max-width:900px){.k2m-arr svg{width:70px;height:70px;display:block;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -6649,12 +6714,12 @@ setTopic(topic);
       function fixS(){ return (V.fk||0)+(V.fs||0)+(V.fh||0)+(V.fa||0); }
       function ready(){ return has("ein")&&has("fk")&&has("fs")&&has("fh")&&has("fa")&&has("var"); }
       function poss(){ return Math.max(0,(V.ein||0)-fixS()-(V["var"]||0)); }
-      function saw(){ var W=960,H=220,L=40,R=930,T=30,B=180, g=[], X=function(d){ return L+d/90*(R-L); }, Y=function(v){ return B-v/100*(B-T); };
-        for(var m=0;m<3;m++){ var x0=m*30, d="M"+X(x0)+","+Y(0)+" L"+X(x0)+","+Y(100); for(var k=1;k<=30;k++){ var v=100*Math.pow(1-k/30,0.75); d+=" L"+X(x0+k)+","+Y(v); }
+      function saw(endV,endL){ endV=Math.max(0,Math.min(60,endV||0)); var W=960,H=220,L=40,R=930,T=30,B=180, g=[], X=function(d){ return L+d/90*(R-L); }, Y=function(v){ return B-v/100*(B-T); };
+        for(var m=0;m<3;m++){ var x0=m*30, d="M"+X(x0)+","+Y(0)+" L"+X(x0)+","+Y(100); for(var k=1;k<=30;k++){ var v=endV+(100-endV)*Math.pow(1-k/30,0.75); d+=" L"+X(x0+k)+","+Y(v); }
           var dl=0.4+m*2.2;
           g.push('<text class="km-pop" style="animation-delay:'+dl+'s" x="'+X(x0+2)+'" y="'+(Y(100)-8)+'" font-size="13" font-weight="700" fill="#6E5229">Gehalt</text>');
           g.push('<path class="km-saw" style="animation-delay:'+dl+'s" d="'+d+'" fill="none" stroke="#8E6C38" stroke-width="4" stroke-linejoin="round"/>');
-          g.push('<g class="km-pop" style="animation-delay:'+(dl+1.9)+'s"><circle cx="'+X(x0+29.6)+'" cy="'+Y(0)+'" r="9" fill="#C9776A"/><text x="'+X(x0+29.6)+'" y="'+(B+24)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#8E3B2F">0 €</text></g>'); }
+          g.push('<g class="km-pop" style="animation-delay:'+(dl+1.9)+'s"><circle cx="'+X(x0+29.6)+'" cy="'+Y(endV)+'" r="9" fill="#C9776A"/><text x="'+X(x0+29.6)+'" y="'+(B+24)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#8E3B2F">'+(endL||'0 €')+'</text></g>'); }
         g.push('<line x1="'+L+'" x2="'+R+'" y1="'+B+'" y2="'+B+'" stroke="#1B1915"/>');
         return '<svg class="ak-tl" viewBox="0 0 '+W+' '+(H+10)+'">'+g.join("")+'</svg>'; }
       function flowS(){ var st=fmtNum.format(has("steuer")?V.steuer:30), ul=has("ein")?" · "+Eu(V.ein):"", ng=(has("fk")&&has("fs")&&has("fh")&&has("fa"))?" · ca. "+Eu(6*fixS()):"";
@@ -6663,7 +6728,19 @@ setTopic(topic);
           '<div class="k1"><div class="hd"><b>Privat fest · Konto 1</b><small>jeden Monat gleich</small></div><div class="ch"><span>🏠 Miete</span><span>⚡ Strom</span><span>📱 Handy</span><span>🛡 Versicherungen</span><span>🌱 Sparpläne & Vorsorge</span></div></div>'+
           '<div class="k2"><div class="hd"><b>Privat variabel · Konto 2</b><small>jeden Monat anders</small></div><div class="ch"><span>🛒 Lebensmittel</span><span>⛽ Tanken</span><span>🛍 Shoppen</span><span>💇 Friseur</span><span>🍕 Essen gehen</span></div></div></div>'+
           '<div class="km-rule"><b>Ganz einfach:</b> Umsatz ist nicht dein Geld. Erst Steuern zur Seite, dann zahlst du dir ein festes Gehalt – gute Monate füllen den Puffer, schlechte Monate bezahlt der Puffer.</div>'; }
-      function flow(){ if(V.typ==="selb") return flowS(); var e=has("ein")?Eu(V.ein):"? €", f=(has("fk")&&has("fs")&&has("fh")&&has("fa"))?Eu(fixS()):"? €", v=has("var")?Eu(V["var"]):"? €", p=ready()?Eu(poss()):"? €", g=[];
+      function flow(){ if(V.typ==="selb") return flowS(); return k2m(); }
+      function k2m(){ var rd=ready(), e=rd?V.ein:0, f=rd?fixS():0, va=rd?V["var"]:0, p=rd?poss():0, M=function(x){ return rd?Eu(x):"? €"; };
+        var fx=[["🛍","Konsum fix",V.fk],["🌱","Sparen & Vorsorge",V.fs],["🏠","Haus / Miete",V.fh],["🛡","Absicherung",V.fa]];
+        var chip=function(a){ return '<span><i>'+a[0]+'</i>'+a[1]+(rd&&a[2]?' <b>'+Eu(a[2])+'</b>':'')+'</span>'; };
+        return '<div class="k2m" data-st="1" data-e="'+e+'" data-f="'+f+'" data-v="'+va+'" data-p="'+p+'">'+
+          '<div class="k2m-steps"><span data-s="1"><i>1</i>Gehalt kommt</span><span data-s="2"><i>2</i>Fixkosten &amp; Sparen gehen ab</span><span data-s="3"><i>3</i>Alltagsbudget per Dauerauftrag</span><span data-s="4"><i>4</i>Der Rest bleibt – Vermögen</span></div>'+
+          '<div class="k2m-g"><div class="k2m-sal"><div class="k2m-coin">€</div><small>Gehalt</small><b>'+M(e)+'</b><em class="k2m-fly"></em></div>'+
+          '<div class="k2m-a a1"><div class="k2m-h"><small>Konto 1</small><b>Vermögensaufbaukonto</b><span>hier kommt alles rein – hier bleibt dein Vermögen</span></div><div class="k2m-bal"><small>Kontostand</small><b class="k2m-n">'+M(e)+'</b></div><div class="k2m-out">'+fx.map(chip).join("")+'</div><div class="k2m-keep"><small>Bleibt jeden Monat stehen</small><b>'+M(p)+'</b><span>→ dein Kontenmanager'+(rd&&p>0?' · in 12 Monaten '+Eu(p*12):'')+'</span></div></div>'+
+          '<div class="k2m-arr"><svg viewBox="0 0 120 40"><path d="M4 20 H104" stroke="#8E6C38" stroke-width="4" stroke-dasharray="8 7" fill="none"/><path d="M100 10 L116 20 L100 30" fill="none" stroke="#8E6C38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Dauerauftrag</small><b>'+M(va)+'</b></div>'+
+          '<div class="k2m-a a2"><div class="k2m-h"><small>Konto 2</small><b>Alltagskonto</b><span>davon lebst du – ohne schlechtes Gewissen</span></div><div class="k2m-bal"><small>Budget im Monat</small><b>'+M(va)+'</b></div><div class="k2m-out v"><span><i>🛒</i>Einkaufen</span><span><i>⛽</i>Tanken</span><span><i>🍕</i>Essen gehen</span><span><i>🛍</i>Shoppen</span><span><i>🎉</i>Freizeit</span></div></div></div>'+
+          '<div class="k2m-tap no-print">Tippen für den nächsten Schritt</div></div>'+
+          '<div class="km-rule"><b>Ganz einfach:</b> Kommt die Abbuchung jeden Monat gleich? → <b>Vermögensaufbaukonto</b>. Zahlst du im Alltag mit Karte oder bar? → <b>Alltagskonto</b>. Ist das Alltagskonto leer, wird nicht nachgeschossen.</div>'; }
+      function flowOld(){ var e=has("ein")?Eu(V.ein):"? €", f=(has("fk")&&has("fs")&&has("fh")&&has("fa"))?Eu(fixS()):"? €", v=has("var")?Eu(V["var"]):"? €", p=ready()?Eu(poss()):"? €", g=[];
         var box=function(x,y,w,h,fill,stroke,t,sub,amt,dl){ return '<g class="bx" style="animation-delay:'+dl+'s"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="16" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.5"/><text x="'+(x+w/2)+'" y="'+(y+32)+'" text-anchor="middle" font-size="20" font-weight="700" '+F+' fill="#1B1915">'+t+'</text><text x="'+(x+w/2)+'" y="'+(y+54)+'" text-anchor="middle" font-size="12.5" fill="#6B6358">'+sub+'</text>'+(amt?'<text x="'+(x+w/2)+'" y="'+(y+h-16)+'" text-anchor="middle" font-size="22" font-weight="700" '+F+' fill="'+stroke+'">'+amt+'</text>':'')+'</g>'; };
         g.push(box(380,10,240,96,"#F7F0E2","#8E6C38","Gehalt","Einnahmen",e,0));
         g.push('<path class="fl" d="M500,106 L500,150" stroke="#8E6C38" stroke-width="4" fill="none"/>');
@@ -6698,7 +6775,12 @@ setTopic(topic);
            '<g class="km-c2"><rect x="350" y="40" width="250" height="155" rx="18" fill="url(#kmDark)"/><rect x="372" y="78" width="40" height="30" rx="6" fill="#D9C39A" opacity=".8"/><text x="372" y="160" font-size="15" font-weight="700" fill="#fff" letter-spacing="3">KONTO 2</text><text x="372" y="180" font-size="12" fill="#fff" opacity=".85">Konsum variabel</text></g>'+
            '<path class="km-arr" d="M290,118 L350,118" stroke="#8E6C38" stroke-width="5" stroke-dasharray="8 8" fill="none"/><polygon class="km-arr" points="340,108 356,118 340,128" fill="#8E6C38"/></svg></div>'; }},
         {n:"Frage stellen: „Wie viel bleibt bei dir am Monatsende übrig?“ Antwort abwarten. Dann: „Bei den meisten: fast nichts. Nicht weil sie zu wenig verdienen – sondern weil das Geld unbemerkt versickert.“",
-         h:function(){ return '<div class="gs-h">Was bleibt am Monatsende übrig?</div>'+saw()+'<div class="km-stats"><div style="animation-delay:7.2s"><b>27 %</b><span>der Deutschen haben keine Ersparnisse</span></div><div style="animation-delay:7.8s"><b>37 %</b><span>könnten 3.000 € nicht kurzfristig bezahlen</span></div></div>'; }},
+         h:function(){ if(!ready()) return '<div class="gs-h">Was bleibt am Monatsende übrig?</div>'+saw()+'<div class="km-stats"><div style="animation-delay:7.2s"><b>27 %</b><span>der Deutschen haben keine Ersparnisse</span></div><div style="animation-delay:7.8s"><b>37 %</b><span>könnten 3.000 € nicht kurzfristig bezahlen</span></div></div>';
+           var e=V.ein||0, out=fixS()+(V["var"]||0), p=poss(), ha=has("act"), ac=ha?Math.min(V.act,e):p, lost=Math.max(0,p-ac);
+           return '<div class="gs-h">Was bleibt bei dir am Monatsende übrig?</div>'+saw(e?ac/e*100:0,Eu(ac))+
+             '<div class="kmb"><div style="animation-delay:7.0s"><small>Rein</small><b>'+Eu(e)+'</b><span>dein Gehalt</span></div><div style="animation-delay:7.3s"><small>Raus</small><b>− '+Eu(out)+'</b><span>fest + Alltag</span></div>'+
+             (ha?'<div class="g" style="animation-delay:7.6s"><small>Müsste übrig sein</small><b>'+Eu(p)+'</b><span>jeden Monat</span></div><div class="r" style="animation-delay:7.9s"><small>Tatsächlich übrig</small><b>'+Eu(ac)+'</b><span>bei dir heute</span></div>':'<div class="g" style="animation-delay:7.6s"><small>Bleibt übrig</small><b>'+Eu(p)+'</b><span>jeden Monat</span></div>')+'</div>'+
+             (ha&&lost>=10?'<div class="kmb-lost" style="animation-delay:8.4s">💸 Unbemerkt versickert: <b>'+Eu(lost)+' im Monat</b> – das sind <b>'+Eu(lost*12)+' im Jahr</b>.</div>':''); }},
         {n:"Vorher oben unter ⚙ die Zahlen aus der Analyse eintragen. Säule für Säule zeigen: „Die Linie ist der Idealfall – 30 % Konsum, 30 % Haus, 30 % Sparen, 10 % Schutzengel. Die Säule bist du heute.“ Dann auf die grüne Zahl unten zeigen und fragen: „Was würdest du mit diesem Geld machen?“ Hinweis: Konsum heute = alles, was nicht in Haus, Sparen oder Absicherung fließt – auch das, was unbemerkt versickert.",
          h:function(){ if(!ready()) return '<div class="gs-h">Wie bist du aufgestellt?</div><p class="gs-p">Erst oben unter ⚙ die Zahlen aus der Analyse eintragen.</p>';
            var e=V.ein||1, sp=(V.fs||0)+(has("act")?V.act:0), ha=V.fh||0, ab=V.fa||0, ko=Math.max(0,e-sp-ha-ab);
@@ -13429,6 +13511,17 @@ var qrcode = function() {
   var sp=fr.querySelector(":scope>span"); if(sp) sp.style.display="none";
   var all=document.createElement("button"); all.type="button"; all.className="rl-allon"; all.textContent="↺ Alle Folien wieder an";
   all.addEventListener("click",function(e){ e.preventDefault(); [].forEach.call(fr.querySelectorAll("#rlSkip [data-sk]:not(.on)"),function(b){ b.click(); }); }); d.appendChild(all);
+})();</script>
+<script>(function(){ var card=document.getElementById("kmCard"), st=document.getElementById("kmStage"); if(!card||!st) return;
+  function E(n){ return Math.round(n).toLocaleString("de-DE")+" €"; }
+  function k(){ var x=st.querySelector(".k2m"); return x&&x.offsetParent!==null?x:null; }
+  function cnt(el,to){ var fr=parseFloat(el.dataset.v||to), t0=Date.now(), d=700; el.dataset.v=to; (function f(){ var p=Math.min(1,(Date.now()-t0)/d), v=fr+(to-fr)*(1-Math.pow(1-p,3)); el.textContent=E(v); if(p<1) requestAnimationFrame(f); })(); }
+  function set(x,n){ x.dataset.st=n; var e=+x.dataset.e, f=+x.dataset.f, v=+x.dataset.v, el=x.querySelector(".k2m-n"); if(!e) return; cnt(el,n<=1?e:(n===2?e-f:e-f-v)); }
+  function adv(ev){ var x=k(); if(!x) return false; var n=+x.dataset.st; if(n>=4) return false; set(x,n+1); if(ev){ ev.preventDefault(); ev.stopImmediatePropagation(); } return true; }
+  var nx=card.querySelector(".ak-next"); if(nx) nx.addEventListener("click",function(e){ adv(e); },true);
+  document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-km")) return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return; if(e.key==="ArrowRight"||e.key===" ") adv(e); },true);
+  st.addEventListener("click",function(e){ if(e.target.closest(".k2m")) adv(); });
+  new MutationObserver(function(){ var x=k(); if(x&&!x.dataset.init){ x.dataset.init=1; var el=x.querySelector(".k2m-n"); if(+x.dataset.e) el.dataset.v=x.dataset.e; } }).observe(st,{childList:true,subtree:true});
 })();</script>
 </body>
 </html>
