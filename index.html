@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 16:30";</script>
+window.TEA_VER="22.12. 17:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3389,6 +3389,35 @@ body:not(.fp-on) .tea-fp{display:none!important}
 
 .km-cols:has(.km-free){grid-template-columns:repeat(5,1fr);max-width:1060px}@media(max-width:700px){.km-cols:has(.km-free){grid-template-columns:1fr 1fr}}
 .km-free .hd{color:#2F7A4F}
+
+.vr-aha:has(#vrWaitBox[style*="none"]){grid-template-columns:1fr}
+.dp-mode{margin-bottom:14px;width:max-content}
+.dp-spbox{display:none}
+body.dp-sp .dp-spbox{display:block}body.dp-sp .dp-einbox,body.dp-sp .dp-per{display:none}
+body.dp-sp #stLeg{display:none}
+#themePanel{display:none!important}
+
+.dp-gear{margin:-6px 0 10px}.dp-gear>.settings{margin-top:12px}.dp-gear[open]{padding-bottom:8px}
+
+/* Depot in drei Teilen */
+.dp-tabs,.dp-nav{display:none}
+body.on-depot .dp-tabs{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:22px;position:relative}
+body.on-depot .dp-nav{display:flex;justify-content:space-between;gap:12px;padding:6px 0 30px}
+body.on-depot.dp-p1 [data-dpp="2"],body.on-depot.dp-p1 [data-dpp="3"],body.on-depot.dp-p2 [data-dpp="1"],body.on-depot.dp-p2 [data-dpp="3"],body.on-depot.dp-p3 [data-dpp="1"],body.on-depot.dp-p3 [data-dpp="2"]{display:none!important}
+body.on-depot .part,body.on-depot div.dp-early>.part{display:none!important}
+.dp-tbtn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#F3EBDC;padding:5px;border-radius:999px}
+.dp-tbtn button{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:9px 18px 9px 9px;border-radius:999px;font:700 15px Inter,system-ui,sans-serif;color:#8E6C38;cursor:pointer}
+.dp-tbtn button i{width:24px;height:24px;border-radius:50%;background:#fff;color:#8E6C38;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}
+.dp-tbtn button.on{background:#8E6C38;color:#fff;box-shadow:0 6px 16px rgba(142,108,56,.3)}.dp-tbtn button.on i{background:#fff;color:#8E6C38}
+.dp-tg{position:absolute;right:0;top:22px}.dp-tg>summary{list-style:none}
+.dp-tg[open] .dp-tgl{position:absolute;right:0;top:46px;z-index:20;background:#fff;border:1.5px solid #E3CC9A;border-radius:14px;padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.12);min-width:290px}
+.dp-tgr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px;border-radius:10px}.dp-tgr.on{background:#FFF8E8}
+.dp-tgr label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer}.dp-tgr input{accent-color:#8E6C38;width:17px;height:17px}
+.dp-tgr button{border:1.5px solid #E2D3B5;background:#fff;border-radius:8px;width:30px;height:28px;color:#8E6C38;cursor:pointer;margin-left:4px}.dp-tgr button:disabled{opacity:.3;cursor:default}
+.dp-nav button{border:1.5px solid #E2D3B5;background:#fff;border-radius:999px;padding:12px 20px;font:700 15px Inter,system-ui,sans-serif;color:#8E6C38;cursor:pointer}
+.dp-nav .dp-next{background:linear-gradient(135deg,#C9A24E,#8E6C38);color:#fff;border:0;box-shadow:0 8px 20px rgba(142,108,56,.3)}
+@media(max-width:800px){.dp-tg{position:static}.dp-tbtn button{font-size:13px;padding:7px 12px 7px 7px}}
+@media print{body.on-depot [data-dpp]{display:block!important}}
 </style>
 </head>
 <body>
@@ -5128,6 +5157,10 @@ setTopic(topic);
 <section class="input-card">
   <div class="input-grid wrap">
     <div>
+      <div class="seg-ctrl dp-mode no-print" id="dpMode"><button type="button" data-dm="ein">Einmalanlage</button><button type="button" data-dm="sp">Nur Sparplan</button></div>
+      <div class="dp-spbox"><label class="lbl" for="dpSp">Sparrate pro Monat</label><div class="money"><input id="dpSp" class="num" inputmode="numeric" autocomplete="off" value="200"><span>€</span></div>
+      <div class="quick no-print"><button class="chip" type="button" data-sv="50">50</button><button class="chip" type="button" data-sv="100">100</button><button class="chip" type="button" data-sv="200">200</button><button class="chip" type="button" data-sv="300">300</button><button class="chip" type="button" data-sv="500">500</button></div></div>
+      <div class="dp-einbox">
       <label class="lbl" for="sum">Depotsumme / Anlagesumme</label>
       <div class="money"><input id="sum" class="num" inputmode="numeric" autocomplete="off" value="100.000"><span>€</span></div>
       <div class="quick no-print">
@@ -5137,16 +5170,17 @@ setTopic(topic);
         <button class="chip" data-v="250000">250.000</button>
         <button class="chip" data-v="500000">500.000</button>
       </div>
+      </div>
     </div>
     <div>
-      <span class="lbl">Nachkauf per Sparplan über</span>
+      <div class="dp-per"><span class="lbl">Nachkauf per Sparplan über</span>
       <div class="seg-ctrl" id="period">
         <button data-m="6">6 Monate</button>
         <button data-m="12" class="on">12 Monate</button>
         <button data-m="24">24 Monate</button>
         <button data-m="36">36 Monate</button>
       </div>
-      <div class="hint">Gilt für alle Fonds mit Laufzeit „Standard“. Fonds mit eigener Laufzeit bleiben unverändert.</div>
+      <div class="hint">Gilt für alle Fonds mit Laufzeit „Standard“. Fonds mit eigener Laufzeit bleiben unverändert.</div></div>
       <div class="prof no-print">
         <span class="lbl">Risikoprofil</span>
         <div class="seg-ctrl" id="profile">
@@ -5180,8 +5214,8 @@ setTopic(topic);
 
   <section class="card">
     <div class="eyebrow">Struktur</div>
-    <h2>So verteilt sich das Depot</h2>
-    <p class="sub">Gesamtaufteilung nach Fonds – und je Fonds, welcher Teil sofort angelegt und welcher per Sparplan nachgekauft wird.</p>
+    <h2 id="stH">So verteilt sich das Depot</h2>
+    <p class="sub" id="stSub">Gesamtaufteilung nach Fonds – und je Fonds, welcher Teil sofort angelegt und welcher per Sparplan nachgekauft wird.</p>
     <div class="struct">
       <div class="donut-box">
         <svg viewBox="0 0 200 200" id="donut"></svg>
@@ -5189,7 +5223,7 @@ setTopic(topic);
       </div>
       <div>
         <div class="rows" id="rows"></div>
-        <div class="legend">
+        <div class="legend" id="stLeg">
           <span style="--c:var(--sofort)">Sofort (Einmalanlage)</span>
           <span style="--c:var(--nachkauf)">Nachkauf (Sparplan)</span>
           <span style="--c:var(--cash-a)">Liquidität (falls genutzt)</span>
@@ -5200,11 +5234,11 @@ setTopic(topic);
 
   <section class="card">
     <div class="eyebrow">Fahrplan</div>
-    <h2>Einmalanlage und Sparpläne im Detail</h2>
+    <h2 id="tblH">Einmalanlage und Sparpläne im Detail</h2>
     <p class="sub" id="tblSub"></p>
     <div class="tbl-wrap">
       <table>
-        <thead><tr>
+        <thead id="thead"><tr>
           <th>Fonds</th><th>Anteil</th><th>Gesamt</th><th>Sofort</th><th>Nachkauf</th><th>Rate / Monat</th><th>Laufzeit</th>
         </tr></thead>
         <tbody id="tbody"></tbody>
@@ -5714,7 +5748,9 @@ setTopic(topic);
 
     $("stand").textContent = "Modellrechnung · Stand " + new Date().toLocaleDateString("de-DE",{month:"2-digit",year:"numeric"}) + " · Version " + (window.TEA_VER||"");
     save();
+    if(window.dpSpPost) try{ window.dpSpPost(rows,colors,sumPct,esc,ibtn,pct); }catch(x){ console.error(x); }
   }
+  window.dpRender=render;
 
   // Einstellungen
   function renderSettings(){
@@ -5845,8 +5881,8 @@ setTopic(topic);
       $("vrKip").innerHTML = kip ? '<b class="big">Ab Jahr '+kip+' arbeitet dein Geld mehr als du.</b>Dann bringt die Rendite in einem Jahr mehr als die '+eur(v.rate*12)+', die du selbst einzahlst.'
         : (v.rate>0 ? '<b class="big">Kipppunkt noch nicht erreicht.</b>Mit längerer Laufzeit oder höherer Rendite verdient dein Geld irgendwann mehr, als du einzahlst.' : '<b class="big">Zinseszins arbeitet für dich.</b>Mit einer monatlichen Sparrate zeigt der Rechner, ab wann dein Geld mehr verdient als du einzahlst.');
       if(w){ var we=w[w.length-1], cost=end.val-we.val, less=end.paid-we.paid;
-        $("vrWaitBox").innerHTML='<b class="big">'+v.wait+' Jahre warten kosten '+eur(cost)+'.</b>Obwohl nur '+eur(less)+' weniger eingezahlt würde – die verlorene Zeit fehlt dem Zinseszins.';
-      } else { $("vrWaitBox").innerHTML='<b class="big">Heute ist der beste Starttag.</b>Oben „Was, wenn du wartest?“ wählen und sehen, was ein späterer Start kostet.'; }
+        $("vrWaitBox").style.display=""; $("vrWaitBox").innerHTML='<b class="big">'+v.wait+' Jahre warten kosten '+eur(cost)+'.</b>Obwohl nur '+eur(less)+' weniger eingezahlt würde – die verlorene Zeit fehlt dem Zinseszins.';
+      $("vrWaitBox").style.display=""; } else { $("vrWaitBox").innerHTML=''; $("vrWaitBox").style.display="none"; }
       // Diagramm
       var W=1000,H=400,L=84,R=24,T=34,B=40;
       var max=Math.max(end.val,end.paid,c?c[c.length-1].val:0,1);
@@ -13532,6 +13568,74 @@ var qrcode = function() {
   document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-km")) return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return; if(e.key==="ArrowRight"||e.key===" ") adv(e); },true);
   st.addEventListener("click",function(e){ if(e.target.closest(".k2m")) adv(); });
   new MutationObserver(function(){ var x=k(); if(x&&!x.dataset.init){ x.dataset.init=1; var el=x.querySelector(".k2m-n"); if(+x.dataset.e) el.dataset.v=x.dataset.e; } }).observe(st,{childList:true,subtree:true});
+})();</script>
+<script>(function(){ var $=function(i){ return document.getElementById(i); }; if(!$("dpMode")||!window.dpRender) return;
+  var K="tea-dp-mode", KS="tea-dp-sp";
+  function mode(){ try{ return localStorage.getItem(K)||"ein"; }catch(e){ return "ein"; } }
+  function rate(){ var v=String($("dpSp").value).replace(/\./g,"").replace(",","."); var n=parseFloat(v); return isFinite(n)&&n>0?n:0; }
+  var E2=function(n){ return n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"; }, E0=function(n){ return Math.round(n).toLocaleString("de-DE")+" €"; };
+  var L0={}; ["kSofort","kRate","kRest","k4"].forEach(function(id){ var k=$(id).parentNode.querySelector(".k"); L0[id]=k.textContent; });
+  var TH0=$("thead").innerHTML, H0=$("stH").textContent, S0=$("stSub").textContent, T0=$("tblH").textContent;
+  function lab(id,t){ $(id).parentNode.querySelector(".k").textContent=t; }
+  window.dpSpPost=function(rows,colors,sumPct,esc,ibtn,pct){
+    var sp=mode()==="sp"; document.body.classList.toggle("dp-sp",sp);
+    [].forEach.call($("dpMode").children,function(b){ b.classList.toggle("on",b.dataset.dm===(sp?"sp":"ein")); });
+    if(!sp){ ["kSofort","kRate","kRest"].forEach(function(id){ lab(id,L0[id]); }); $("thead").innerHTML=TH0; $("stH").textContent=H0; $("stSub").textContent=S0; $("tblH").textContent=T0; return; }
+    var R=rate(), act=rows.filter(function(r){ return (+r.it.pct||0)>0; });
+    lab("kSofort","Sparrate gesamt"); $("kSofort").textContent=E2(R); $("kSofortS").textContent="jeden Monat, verteilt auf "+act.length+" Fonds";
+    lab("kRate","Pro Jahr"); $("kRate").textContent=E0(R*12); $("kRateS").textContent="eingezahlt in 12 Monaten";
+    lab("kRest","In 10 Jahren"); $("kRest").textContent=E0(R*120); $("kRestS").textContent="selbst eingezahlt – ohne Rendite";
+    lab("k4","Kleinste Rate"); var mn=act.reduce(function(m,r){ return Math.min(m,R*(+r.it.pct||0)/100); },Infinity); $("k4K").textContent="Kleinste Rate"; $("k4").textContent=isFinite(mn)?E2(mn):"–"; $("k4S").textContent=isFinite(mn)&&mn<25?"Tipp: unter 25 € lieber weniger Fonds wählen":"pro Fonds und Monat";
+    $("dcK").textContent="Sparrate"; $("dcV").textContent=E0(R); $("dcS").textContent="pro Monat";
+    $("stH").textContent="So verteilt sich dein Sparplan"; $("stSub").textContent="Deine monatliche Sparrate – aufgeteilt auf die Fonds.";
+    var mx=Math.max.apply(null,act.map(function(r){ return +r.it.pct||0; }).concat([1]));
+    $("rows").innerHTML=act.map(function(r){ var p=+r.it.pct||0, v=R*p/100; return '<div class="row"><span class="sw" style="background:'+colors[r.it.id]+'"></span><span class="nm">'+esc(r.it.name)+'<small>'+pct(p)+'</small>'+ibtn(r.it.name)+'</span><div class="bar"><i class="so" style="width:'+(p/mx*100)+'%;background:'+colors[r.it.id]+'"></i></div><span class="amt num">'+E2(v)+'</span></div>'; }).join("");
+    $("tblH").textContent="Dein Sparplan im Detail"; $("tblSub").textContent="Jeden Monat automatisch – ohne Einmalanlage. Fallende Kurse bringen für dieselbe Rate mehr Anteile.";
+    $("thead").innerHTML="<tr><th>Fonds</th><th>Anteil</th><th>Rate / Monat</th><th>Pro Jahr</th><th>In 10 Jahren eingezahlt</th></tr>";
+    $("tbody").innerHTML=act.map(function(r){ var p=+r.it.pct||0, v=R*p/100; return '<tr><td><b>'+esc(r.it.name)+'</b>'+ibtn(r.it.name)+'</td><td class="num">'+pct(p)+'</td><td class="num"><b>'+E2(v)+'</b></td><td class="num">'+E0(v*12)+'</td><td class="num">'+E0(v*120)+'</td></tr>'; }).join("");
+    $("tfoot").innerHTML='<tr><td>Gesamt</td><td class="num">'+pct(sumPct)+'</td><td class="num">'+E2(R)+'</td><td class="num">'+E0(R*12)+'</td><td class="num">'+E0(R*120)+'</td></tr>';
+    var pm=$("pMeta"); if(pm) pm.textContent=pm.textContent.replace(/^Anlagesumme [^·]*/,"Sparplan "+E0(R)+" / Monat ");
+  };
+  try{ var v=localStorage.getItem(KS); if(v) $("dpSp").value=v; }catch(e){}
+  $("dpMode").addEventListener("click",function(e){ var b=e.target.closest("[data-dm]"); if(!b) return; try{ localStorage.setItem(K,b.dataset.dm); }catch(x){} window.dpRender(); });
+  $("dpSp").addEventListener("input",function(){ try{ localStorage.setItem(KS,$("dpSp").value); }catch(x){} window.dpRender(); });
+  $("dpSp").addEventListener("change",function(){ var r=rate(); if(r) $("dpSp").value=Math.round(r).toLocaleString("de-DE"); });
+  document.querySelector(".dp-spbox .quick").addEventListener("click",function(e){ var b=e.target.closest("[data-sv]"); if(!b) return; $("dpSp").value=(+b.dataset.sv).toLocaleString("de-DE"); try{ localStorage.setItem(KS,$("dpSp").value); }catch(x){} window.dpRender(); });
+  window.dpRender();
+})();
+/* Teil 3: Aufteilung + Anleitung hinter Zahnrad */
+(function(){ var a=document.getElementById("settings"), b=document.getElementById("anleitung"); if(!a) return; var d=document.createElement("details"); d.className="ak-prep no-print dp-gear"; d.id="dpGear"; d.innerHTML='<summary>⚙ Aufteilung anpassen &amp; Anleitung</summary>'; var sh=document.getElementById("stH"), sc=sh&&sh.closest("section"); if(sc) sc.insertBefore(d,sc.firstChild); else a.parentNode.insertBefore(d,a); d.appendChild(a); if(b) d.appendChild(b); })();
+</script>
+<script>(function(){
+  var deck=document.querySelector("section.deck-sec"), early=document.querySelectorAll("div.dp-early"), inp=document.querySelector("section.input-card"), main=document.querySelector("body>main.wrap");
+  if(!deck||early.length<2||!inp||!main) return;
+  deck.dataset.dpp="1"; early[0].dataset.dpp="2"; early[1].dataset.dpp="3"; inp.dataset.dpp="3"; main.dataset.dpp="3";
+  var NM={1:"Verstehen",2:"Vermögensentwicklung",3:"Aufteilung & Fahrplan"}, K="tea-dp-parts";
+  var C; try{ C=JSON.parse(localStorage.getItem(K))||{}; }catch(e){ C={}; } C.order=C.order||[1,2,3]; C.off=C.off||[];
+  function save(){ try{ localStorage.setItem(K,JSON.stringify(C)); }catch(e){} }
+  function list(){ var L=C.order.filter(function(n){ return C.off.indexOf(n)<0; }); return L.length?L:[C.order[0]]; }
+  var cur=+(sessionStorage.getItem("tea-dp-cur")||0)||list()[0];
+  var bar=document.createElement("div"); bar.className="wrap dp-tabs no-print"; bar.id="dpTabs"; deck.parentNode.insertBefore(bar,deck);
+  var nav=document.createElement("div"); nav.className="wrap dp-nav no-print"; nav.id="dpNav"; main.parentNode.insertBefore(nav,main.nextSibling);
+  function go(n,scroll){ cur=n; try{ sessionStorage.setItem("tea-dp-cur",n); }catch(e){} draw(); if(scroll!==false) window.scrollTo({top:0,behavior:"smooth"}); if(n===2||n===3) setTimeout(function(){ window.dispatchEvent(new Event("resize")); },60); }
+  function draw(){ var L=list(); if(L.indexOf(cur)<0) cur=L[0];
+    [1,2,3].forEach(function(n){ document.body.classList.toggle("dp-p"+n,cur===n); });
+    var gear='<details class="dp-tg"><summary>⚙ Teile auswählen</summary><div class="dp-tgl">'+C.order.map(function(n,i){ var on=C.off.indexOf(n)<0; return '<div class="dp-tgr'+(on?' on':'')+'"><label><input type="checkbox" data-t="'+n+'"'+(on?' checked':'')+'> '+NM[n]+'</label><span><button type="button" data-u="'+i+'"'+(i===0?' disabled':'')+' aria-label="nach vorne">▲</button><button type="button" data-d="'+i+'"'+(i===C.order.length-1?' disabled':'')+' aria-label="nach hinten">▼</button></span></div>'; }).join("")+'</div></details>';
+    var wasOpen=bar.querySelector(".dp-tg")&&bar.querySelector(".dp-tg").open;
+    bar.innerHTML='<div class="dp-tbtn">'+L.map(function(n,i){ return '<button type="button" data-p="'+n+'" class="'+(n===cur?'on':'')+'"><i>'+(i+1)+'</i>'+NM[n]+'</button>'; }).join("")+'</div>'+gear;
+    if(wasOpen) bar.querySelector(".dp-tg").open=true;
+    var ix=L.indexOf(cur), pv=L[ix-1], nx=L[ix+1];
+    nav.innerHTML=(pv?'<button type="button" class="dp-prev" data-p="'+pv+'">← '+NM[pv]+'</button>':'<span></span>')+(nx?'<button type="button" class="dp-next" data-p="'+nx+'">Weiter: '+NM[nx]+' →</button>':'<span></span>');
+  }
+  bar.addEventListener("click",function(e){ var b=e.target.closest("[data-p]"); if(b){ go(+b.dataset.p,false); return; }
+    var u=e.target.closest("[data-u]"), d=e.target.closest("[data-d]");
+    if(u){ var i=+u.dataset.u; var t=C.order[i]; C.order[i]=C.order[i-1]; C.order[i-1]=t; save(); draw(); }
+    if(d){ var j=+d.dataset.d; var t2=C.order[j]; C.order[j]=C.order[j+1]; C.order[j+1]=t2; save(); draw(); } });
+  bar.addEventListener("change",function(e){ var c=e.target; if(!c.dataset.t) return; var n=+c.dataset.t, i=C.off.indexOf(n); if(c.checked&&i>=0) C.off.splice(i,1); if(!c.checked&&i<0){ if(list().length<=1){ c.checked=true; return; } C.off.push(n); } save(); draw(); });
+  nav.addEventListener("click",function(e){ var b=e.target.closest("[data-p]"); if(b) go(+b.dataset.p); });
+  draw();
+  function mark(){ var bc=document.body.classList, other=[].some.call(bc,function(c){ return c.indexOf("pg-")===0&&c!=="xx"; }); var want=!other&&!bc.contains("area-ta")&&!bc.contains("tm-wb"); if(want!==bc.contains("on-depot")) bc.toggle("on-depot",want); }
+  new MutationObserver(mark).observe(document.body,{attributes:true,attributeFilter:["class"]}); mark();
 })();</script>
 </body>
 </html>
