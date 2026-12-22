@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 02:20";</script>
+window.TEA_VER="23.12. 02:55";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3611,6 +3611,27 @@ body:not(.dp-sp) .dp-sttr{display:none}
 @keyframes gmcP{from{opacity:1;stroke-dashoffset:200}to{opacity:1;stroke-dashoffset:0}}
 .gmc-l{opacity:0;animation:kiUp .5s 1.3s ease forwards}.gmc-r{opacity:0;animation:kiUp .5s 1.7s ease forwards}.gmc-ok{opacity:0;animation:kiUp .4s 2.3s ease forwards}
 .zp-top{margin:0 auto 4px}
+.va-cover{display:none}#vaCard.va-cv .va-cover{display:block;animation:kiUp .5s ease both;cursor:pointer}
+#vaCard.va-cv>*:not(.ak-head):not(.va-cover){display:none!important}
+.vc2{text-align:center;padding:22px 0 8px;max-width:1220px;margin:0 auto}.vc2 .ey{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8E6C38}
+.vc2-h{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(30px,4vw,54px);line-height:1.06;margin:10px 0 0}.vc2-h span{background:linear-gradient(90deg,#7A5A26,#D7BC84 55%,#8E6C38);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vc2-cols{display:grid;grid-template-columns:1fr 1.18fr;gap:26px;margin-top:26px;align-items:start;text-align:left}
+.vc2-c{border-radius:26px;padding:22px 24px}.vc2-c.a{background:#F4F1EC;border:2px solid #DDD6CB}.vc2-c.b{background:linear-gradient(180deg,#FFF9EC,#FFF3DA);border:3px solid #B8955A;box-shadow:0 18px 50px rgba(142,108,56,.22)}
+.vc2-hd{display:flex;align-items:center;gap:14px;margin-bottom:12px}.vc2-hd svg{width:70px;height:70px;flex:none}.vc2-hd small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8A8478}.vc2-c.b .vc2-hd small{color:#8E6C38}.vc2-hd b{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.2vw,28px)}
+.vc2-r{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:13px 15px;margin-top:10px;border:1.5px solid #EAE3D7}
+.vc2-r .q{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6B6358;white-space:nowrap}.vc2-r .t{font-size:16.5px;font-weight:600}.vc2-r .t small{display:block;font-weight:500;color:#6B6358;font-size:13.5px}
+.vc2-r .m{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff}.vc2-r .m.ok{background:#2F7A4F}.vc2-r .m.no{background:#C9776A}
+.vc2-r.bad{background:#FBEFEC;border-color:#EBC9C1}.vc2-r.bad .t{color:#8E3B2F}.vc2-r.win{background:#EEF5EF;border-color:#8DBB9C}.vc2-r.win .t{color:#1F4D31}
+.vc2-r .big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,2.3vw,30px);font-weight:700}
+.vc2-bonus{display:flex;align-items:center;gap:14px;margin-top:12px;border-radius:16px;padding:10px 16px;background:#2F7A4F;color:#fff}.vc2-bonus b{font-family:"Source Serif 4",Georgia,serif;font-size:30px}.vc2-bonus span{font-size:14.5px;font-weight:600}
+.vc2-foot{margin-top:20px;border-radius:18px;background:linear-gradient(90deg,#7A5A26,#B8955A 60%,#D7BC84);color:#fff;padding:14px 22px;font-size:18px}.vc2-foot b{font-family:"Source Serif 4",Georgia,serif;font-size:23px;margin-right:6px}
+.vc2-fn{font-size:11px;color:#9A8C74;margin:10px 0 0}.vc2-hint{font-size:12px;color:#B5A587;margin-top:10px}
+.vc-s1,.vc-s2{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;pointer-events:none}
+.va-cover[data-cs="1"] .vc-s1,.va-cover[data-cs="2"] .vc-s1,.va-cover[data-cs="2"] .vc-s2{opacity:1;transform:none}
+.va-cvt{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;margin:6px 0 10px;cursor:pointer}.va-cvt input{width:17px;height:17px;accent-color:#8E6C38}
+#vaCard.full.va-cv .va-cover{min-height:calc(100vh - 140px);display:flex;align-items:center}
+@media(max-width:800px){.vc2-cols{grid-template-columns:1fr}.vc2-r{grid-template-columns:1fr auto}.vc2-r .q{grid-column:1/-1}}
+.vc2-h.vc2-g{margin-top:0;background:linear-gradient(90deg,#7A5A26,#D7BC84 55%,#8E6C38);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}.vc2-bonus b{white-space:nowrap;flex:none}#vaCard.va-cv{background:#FFFDF8!important}
 </style>
 </head>
 <body>
@@ -3905,7 +3926,21 @@ body:not(.dp-sp) .dp-sttr{display:none}
 </section></section>
 <section class="wrap va-sec"><section class="card ak-card" id="vaCard">
   <div class="ak-head"><div><div class="eyebrow">Vermögensaufbau &amp; Sicherheitsplan</div><h2>Alles in einer Police</h2></div>
-    <div class="ak-hbtn no-print"><button class="btn ghost" type="button" id="vaNotes">Sprechzettel</button></div></div>
+    <div class="ak-hbtn no-print"><button class="btn ghost" type="button" id="vaNotes">Sprechzettel</button><button class="btn ghost" type="button" id="vaCvBtn">Titelfolie</button><button class="btn" type="button" id="vaFull">▶ Vollbild</button></div></div>
+    <div class="va-cover" id="vaCover" data-cs="0"><div class="vc2">
+<div class="ey">Vermögensaufbau &amp; Sicherheitsplan</div>
+<div class="vc2-h">Abgesichert, wenn etwas passiert.</div><div class="vc2-h vc2-g">Vermögen, wenn nichts passiert.</div>
+<div class="vc2-cols">
+<div class="vc2-c a"><div class="vc2-hd"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="35" fill="#E7E1D8"/><path d="M37 14 L56 21 L56 38 C56 51 47 59 37 63 C27 59 18 51 18 38 L18 21 Z" fill="#BDB4A6"/></svg><div><small>Nur Absicherung</small><b>Klassisch</b></div></div>
+<div class="vc2-r"><span class="q">⚡ Es passiert etwas</span><span class="t">Du bist abgesichert</span><span class="m ok">✓</span></div>
+<div class="vc2-r bad vc-s1"><span class="q">☀ Es passiert nichts</span><span class="t"><span class="big">0 €</span><small>Beiträge sind verbraucht</small></span><span class="m no">✕</span></div></div>
+<div class="vc2-c b"><div class="vc2-hd"><svg viewBox="0 0 74 74"><defs><linearGradient id="vc2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6C878"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs><circle cx="37" cy="37" r="35" fill="#F6E7C4"/><path d="M30 12 L47 18 L47 33 C47 45 39 52 30 55 C21 52 13 45 13 33 L13 18 Z" fill="url(#vc2g)"/><ellipse cx="54" cy="58" rx="13" ry="4.5" fill="#8A6629"/><ellipse cx="54" cy="56" rx="13" ry="4.5" fill="#F3D88E" stroke="#B58C42" stroke-width=".7"/><ellipse cx="54" cy="51" rx="13" ry="4.5" fill="#8A6629"/><ellipse cx="54" cy="49" rx="13" ry="4.5" fill="#F3D88E" stroke="#B58C42" stroke-width=".7"/><ellipse cx="54" cy="44" rx="13" ry="4.5" fill="#8A6629"/><ellipse cx="54" cy="42" rx="13" ry="4.5" fill="#F3D88E" stroke="#B58C42" stroke-width=".7"/></svg><div><small>Sicherheitsplan + Vermögensaufbau</small><b>VASP – beides in einem</b></div></div>
+<div class="vc2-r win"><span class="q">⚡ Es passiert etwas</span><span class="t">Du bist abgesichert<small>Arbeitskraft · Familie · Krankheit · Pflege</small></span><span class="m ok">✓</span></div>
+<div class="vc2-r win vc-s1"><span class="q">☀ Es passiert nichts</span><span class="t"><span class="big">Dein Vermögen</span><small>wird dir ausgezahlt – dein Geld ist nicht weg</small></span><span class="m ok">✓</span></div>
+<div class="vc2-bonus vc-s2"><b>+15 %</b><span>Kundenbonus ab 3 Absicherungen – erhöht die Leistung, wenn du sie brauchst</span></div></div></div>
+<div class="vc2-foot vc-s2"><b>Ein Vertrag.</b> Zwei Gewinner-Szenarien – du gewinnst in jedem Fall.</div>
+<p class="vc2-fn tea-fp">Kundenbonus aus der Überschussbeteiligung, nicht dauerhaft garantiert. Vermögensaufbau zuwählbar; Wertentwicklung nicht garantiert. Maßgeblich sind Produktunterlagen und Bedingungen.</p>
+<div class="vc2-hint no-print">tippen oder › zum Aufdecken</div></div></div>
   <p class="va-lead">Alles absichern, was dir wichtig ist – in einem Vertrag. Und wenn du willst, baust du nebenbei Vermögen auf. Tipp an, was für dich zählt.</p>
   <div class="va-grid">
     <div>
@@ -3917,7 +3952,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
     <div class="va-det" id="vaDet"></div>
   </div>
   <div class="va-h">Meine Empfehlung</div>
-  <details class="va-ed no-print" id="vaEd"><summary>⚙ Zahlen eintragen</summary><div class="va-off" id="vaOff"></div><div class="va-edh">Vermögensaufbau</div><div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div></details>
+  <details class="va-ed no-print" id="vaEd"><summary>⚙ Zahlen eintragen</summary><label class="va-cvt"><input type="checkbox" id="vaCvOn"> Titelfolie zeigen („Abgesichert, wenn etwas passiert. Vermögen, wenn nichts passiert.“)</label><div class="va-off" id="vaOff"></div><div class="va-edh">Vermögensaufbau</div><div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div></details>
   <div class="va-show" id="vaShow"></div>
   <div class="va-only">
   <div class="va-h">Wenn nichts passiert: Vermögensaufbau</div>
@@ -14065,6 +14100,23 @@ var qrcode = function() {
   function set(on){ c.classList.toggle("full",on); b.textContent=on?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=on?"hidden":""; window.scrollTo(0,0); c.scrollTop=0; }
   b.addEventListener("click",function(e){ e.stopPropagation(); set(!c.classList.contains("full")); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&c.classList.contains("full")) set(false); });
+})();</script>
+<script>(function(){ var c=document.getElementById("vaCard"), cb=document.getElementById("vaCvOn"), cv=document.getElementById("vaCover"), fb=document.getElementById("vaFull"), tb=document.getElementById("vaCvBtn"); if(!c||!cb||!cv) return; var K="tea-va-cover";
+  function on(){ try{ return localStorage.getItem(K)!=="0"; }catch(e){ return true; } }
+  cb.checked=on(); cb.addEventListener("change",function(){ try{ localStorage.setItem(K,cb.checked?"1":"0"); }catch(e){} if(!cb.checked) hide(); });
+  function setS(n){ cv.dataset.cs=n; }
+  function show(force){ if(!force&&!on()) return; setS(0); c.classList.add("va-cv"); cv.style.animation="none"; cv.offsetHeight; cv.style.animation=""; }
+  function hide(){ c.classList.remove("va-cv"); }
+  function adv(){ var n=+cv.dataset.cs; if(n<2) setS(n+1); else { hide(); var el=document.getElementById("vaCard"); if(el&&!el.classList.contains("full")) window.scrollTo(0,0); else el.scrollTop=0; } }
+  cv.addEventListener("click",function(e){ if(e.target.closest("button,a,input")) return; adv(); });
+  if(tb) tb.addEventListener("click",function(e){ e.stopPropagation(); show(true); });
+  var was=false; new MutationObserver(function(){ var now=document.body.classList.contains("pg-vasp"); if(now&&!was) show(); if(!now&&was&&c.classList.contains("full")) setFull(false); was=now; }).observe(document.body,{attributes:true,attributeFilter:["class"]}); if(document.body.classList.contains("pg-vasp")){ was=true; show(); }
+  function setFull(f){ c.classList.toggle("full",f); fb.textContent=f?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=f?"hidden":""; c.scrollTop=0; }
+  fb.addEventListener("click",function(e){ e.stopPropagation(); setFull(!c.classList.contains("full")); });
+  document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-vasp")) return; if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if(e.key==="Escape"&&c.classList.contains("full")){ setFull(false); return; }
+    if(c.classList.contains("va-cv")&&(e.key==="ArrowRight"||e.key===" "||e.key==="Enter")){ e.preventDefault(); e.stopImmediatePropagation(); adv(); }
+    else if(c.classList.contains("va-cv")&&e.key==="ArrowLeft"){ var n=+cv.dataset.cs; if(n>0){ e.preventDefault(); setS(n-1); } } },true);
 })();</script>
 </body>
 </html>
