@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 16:10";</script>
+window.TEA_VER="22.12. 16:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3386,6 +3386,9 @@ body:not(.fp-on) .tea-fp{display:none!important}
 .kmb-lost .gn{color:#2F7A4F!important}.kmb-lost small{display:block;font-size:13px;color:#6B5E4B;margin-top:4px}
 
 .km-in .g4{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(220px,300px) 1fr;gap:10px;align-items:stretch}.km-in .g4 .km-theo{grid-column:auto;margin-top:0;display:flex;align-items:center;font-size:14px}
+
+.km-cols:has(.km-free){grid-template-columns:repeat(5,1fr);max-width:1060px}@media(max-width:700px){.km-cols:has(.km-free){grid-template-columns:1fr 1fr}}
+.km-free .hd{color:#2F7A4F}
 </style>
 </head>
 <body>
@@ -6786,16 +6789,17 @@ setTopic(topic);
              '<div class="kmb"><div style="animation-delay:7.0s"><small>Rein</small><b>'+Eu(e)+'</b><span>dein Gehalt</span></div><div style="animation-delay:7.3s"><small>Raus</small><b>− '+Eu(out)+'</b><span>fest + Alltag</span></div>'+
              (ha?'<div class="r" style="animation-delay:7.6s"><small>Gefühlt übrig</small><b>'+Eu(ac)+'</b><span>deine Schätzung</span></div><div class="g" style="animation-delay:7.9s"><small>Theoretisch übrig</small><b>'+Eu(p)+'</b><span>laut deinen Zahlen</span></div>':'<div class="g" style="animation-delay:7.6s"><small>Bleibt übrig</small><b>'+Eu(p)+'</b><span>jeden Monat</span></div>')+'</div>'+
              (ha&&lost>=10?'<div class="kmb-lost" style="animation-delay:8.4s">Dir bleiben <b class="gn">'+Eu(lost)+' mehr im Monat</b>, als du denkst – das sind <b class="gn">'+Eu(lost*12)+' im Jahr</b>.<small>Nur: ohne System versickert es, bevor du es merkst.</small></div>':''); }},
-        {n:"Vorher oben unter ⚙ die Zahlen aus der Analyse eintragen. Säule für Säule zeigen: „Die Linie ist der Idealfall – 30 % Konsum, 30 % Haus, 30 % Sparen, 10 % Schutzengel. Die Säule bist du heute.“ Dann auf die grüne Zahl unten zeigen und fragen: „Was würdest du mit diesem Geld machen?“ Hinweis: Konsum heute = alles, was nicht in Haus, Sparen oder Absicherung fließt – auch das, was unbemerkt versickert.",
+        {n:"Vorher oben unter ⚙ die Zahlen aus der Analyse eintragen. Säule für Säule zeigen: „Die Linie ist der Idealfall – 30 % Konsum, 30 % Haus, 30 % Sparen, 10 % Schutzengel. Die Säule bist du heute.“ Dann auf die grüne Zahl unten zeigen und fragen: „Was würdest du mit diesem Geld machen?“ Konsum = Konsum fix + Konsum variabel aus der Analyse. Die grüne Säule „Übrig“ ist, was theoretisch jeden Monat frei bleibt.",
          h:function(){ if(!ready()) return '<div class="gs-h">Wie bist du aufgestellt?</div><p class="gs-p">Erst oben unter ⚙ die Zahlen aus der Analyse eintragen.</p>';
-           var e=V.ein||1, sp=(V.fs||0)+(has("act")?V.act:0), ha=V.fh||0, ab=V.fa||0, ko=Math.max(0,e-sp-ha-ab);
+           var e=V.ein||1, sp=V.fs||0, ha=V.fh||0, ab=V.fa||0, ko=(V.fk||0)+(V["var"]||0), fr=poss();
            var cats=[["🛍","Konsum",ko,0.3,"#A39C92",-1],["🏠","Haus",ha,0.3,"#D9C39A",0],["🌱","Sparen",sp,0.3,"#4F6B5A",1],["🛡","Schutzengel",ab,0.1,"#8E6C38",1]];
-           var mx=Math.max(0.45,Math.max.apply(null,cats.map(function(c){ return c[2]/e; }))*1.08);
+           var mx=Math.max(0.45,Math.max(fr/e,Math.max.apply(null,cats.map(function(c){ return c[2]/e; })))*1.08);
            var cols=cats.map(function(c,i){ var pc=c[2]/e, d=c[3]*e-c[2], dTxt="", cls="";
              if(Math.abs(d)>=e*0.02){ if(c[5]>0&&d>0){ dTxt="+"+Eu(d)+" möglich"; cls="up"; } else if(c[5]<0&&d<0){ dTxt=Eu(-d)+" über Ideal"; cls="dn"; } else if(c[5]===0){ dTxt=(d>0?"":"")+Eu(Math.abs(d))+(d>0?" unter":" über")+" Ideal"; cls="ok"; } else { dTxt="✓ über Ideal"; cls="up"; } } else { dTxt="✓ im Ideal"; cls="up"; }
              return '<div class="km-col" style="animation-delay:'+(0.2+i*0.35)+'s"><div class="hd"><span>'+c[0]+'</span>'+c[1]+'</div><div class="tube"><i style="height:'+(pc/mx*100)+'%;background:'+c[4]+';animation-delay:'+(0.4+i*0.35)+'s"></i><em style="bottom:'+(c[3]/mx*100)+'%"><span>Ideal '+Math.round(c[3]*100)+' %</span></em></div><b>'+Math.round(pc*100)+' %</b><small>'+Eu(c[2])+' im Monat</small><div class="df '+cls+'">'+dTxt+'</div></div>'; }).join("");
            var pot=Math.max(0,0.3*e-sp), fv=function(m,y){ var r=0.05/12, n=y*12; return m*(Math.pow(1+r,n)-1)/r; };
-           return '<div class="gs-h">Wie bist du aufgestellt – und was steckt drin?</div><div class="km-cols">'+cols+'</div>'+
+           var frC='<div class="km-col km-free" style="animation-delay:1.6s"><div class="hd"><span>✨</span>Übrig</div><div class="tube"><i style="height:'+(fr/e/mx*100)+'%;background:#7FB08F;animation-delay:1.8s"></i></div><b>'+Math.round(fr/e*100)+' %</b><small>'+Eu(fr)+' im Monat</small><div class="df up">theoretisch frei</div></div>';
+           return '<div class="gs-h">Wie bist du aufgestellt – und was steckt drin?</div><div class="km-cols">'+cols+(fr>=1?frC:'')+'</div>'+
              (pot>0?'<div class="km-potb"><span>Dein Potenzial</span><b>+'+Eu(pot)+' <i>im Monat</i></b><span class="sep"></span><span>in 10 Jahren</span><b>'+Eu(fv(pot,10))+'</b><span class="sep"></span><span>in 20 Jahren</span><b>'+Eu(fv(pot,20))+'</b></div><p class="gs-fine" style="margin-top:6px">Bei angenommen 5 % p. a. Wertentwicklung, keine Garantie.</p>':'<p class="gs-p" style="margin-top:14px"><b style="color:#4F6B5A">Du sparst bereits 30 % oder mehr – stark.</b></p>'); }},
         {n:"„So lösen wir das: zwei Girokonten. Auf Konto 1 kommt das Gehalt, von dort gehen alle Fixkosten und Investments ab. Per Dauerauftrag geht dein Budget für den Alltag auf Konto 2 – davon lebst du. Was auf Konto 1 übrig bleibt, ist automatisch gespart: dein Kontenmanager.“ Dann die zwei Listen unten durchgehen und fragen: „Was davon zahlst du jeden Monat gleich – und was ist jeden Monat anders?“ Merksatz: Alles, was du im Alltag mit Karte oder bar zahlst, kommt von Konto 2. Bei Selbstständigen (⚙ Einstellungen): „Umsatz ist nicht dein Geld.“ Erst den Steueranteil aufs Steuerkonto, dann ein fester Unternehmerlohn aufs Privatkonto – Überschüsse bleiben als Puffer in der Firma. Notgroschen: 6 Monate Fixkosten.",
          h:function(){ return V.typ==="selb"?'<div class="gs-h">Zahl dir selbst ein Gehalt – <span class="gold">wie ein Angestellter.</span></div>'+flow():'<div class="gs-h">Das Zwei-Konten-Modell</div>'+flow(); }},
