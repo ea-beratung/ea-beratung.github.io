@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 04:35";</script>
+window.TEA_VER="23.12. 04:45";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -4007,7 +4007,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
 <div class="vn-r ok vn-s1 vq" data-st="1" data-tap="Was passiert dann? Antippen"><span class="q">⚡ Es passiert etwas</span><b>Du bekommst deine BU-Rente</b><small>jeden Monat, solange du berufsunfähig bist – bis zum Vertragsende</small><span class="m">✓</span></div>
 <div class="vn-r no vn-s2 vq" data-st="2" data-tap="Was passiert dann? Antippen"><span class="q">☀ Es passiert nichts</span><b><span class="big">0 €</span> zurück</b><small><span class="vnSum">38.400 €</span> eingezahlt – das Geld ist weg.</small><span class="m">✕</span></div></div>
 <div class="vn-ft vn-s2 vh" data-st="2">Du zahlst für den Fall der Fälle. <b>Passiert nichts, ist das Geld weg.</b></div>
-<div class="vc2-hint no-print">Felder antippen · <button type="button" class="vc-nx">weiter ›</button></div></div></div>
+<div class="vc2-hint no-print">Klick irgendwo oder › für weiter · <button type="button" class="vc-nx">Folie überspringen ›</button></div></div></div>
 <div class="vcs vcs2"><div class="vb">
 <div class="ey">Vermögensaufbau &amp; Sicherheitsplan</div>
 <div class="vb-h">Abgesichert, wenn etwas passiert.<br><span>Vermögen, wenn nichts passiert.</span></div>
@@ -4024,7 +4024,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
 <button type="button" class="vb-q" data-st="6">Und das Beste? <b>Antippen</b></button><div class="vb-bon vb-s3 vh" data-st="6"><b>+15 %</b>Kundenbonus ab 3 Absicherungen</div>
 <div class="vb-ft vb-s3 vh" data-st="6"><b>Ein Vertrag.</b> In beiden Fällen baust du Vermögen auf.</div>
 <p class="vc2-fn tea-fp">Beitragsbefreiung bei Berufsunfähigkeit, wenn eingeschlossen. Wertentwicklung nicht garantiert; Kundenbonus aus der Überschussbeteiligung, nicht dauerhaft garantiert. Normale BU: Beispielrechnung, Beitrag ohne Überschussverrechnung. Maßgeblich sind Produktunterlagen und Bedingungen.</p>
-<div class="vc2-hint no-print">Felder antippen · <button type="button" class="vc-nx">weiter ›</button></div></div></div>
+<div class="vc2-hint no-print">Klick irgendwo oder › für weiter · <button type="button" class="vc-nx">Folie überspringen ›</button></div></div></div>
 </div>
   <p class="va-lead">Alles absichern, was dir wichtig ist – in einem Vertrag. Und wenn du willst, baust du nebenbei Vermögen auf. Tipp an, was für dich zählt.</p>
   <div class="va-grid">
@@ -14212,7 +14212,7 @@ var qrcode = function() {
     if(sl()===1&&onC()) goSl(2,false); else { hide(); if(c.classList.contains("full")) c.scrollTop=0; else window.scrollTo(0,0); } }
   function back(){ var l=ST[sl()].filter(function(x){ return rev[x]; }); if(l.length){ rev[l[l.length-1]]=0; paint(); } else if(sl()===2&&onN()) goSl(1,true); }
   function adv(){ next(); }
-  cv.addEventListener("click",function(e){ var t=e.target.closest("[data-st]"); if(t&&!rev[t.dataset.st]){ rev[t.dataset.st]=1; paint(); return; } if(e.target.closest(".vc-nx")){ e.stopPropagation(); var l=ST[sl()]; l.forEach(function(x){ rev[x]=1; }); next(); return; } });
+  cv.addEventListener("click",function(e){ var t=e.target.closest("[data-st]"); if(t&&!rev[t.dataset.st]){ rev[t.dataset.st]=1; paint(); return; } if(e.target.closest(".vc-nx")){ e.stopPropagation(); var l=ST[sl()]; l.forEach(function(x){ rev[x]=1; }); next(); return; } if(e.target.closest("button,a,input,label,summary")) return; next(); });
   var VV; try{ VV=JSON.parse(g("tea-va-vis","{}"))||{}; }catch(e){ VV={}; }
   function vis(){ c.querySelectorAll("[data-vas]").forEach(function(el){ el.style.display=VV[el.dataset.vas]===0?"none":""; }); }
   c.querySelectorAll("[data-vav]").forEach(function(el){ el.checked=VV[el.dataset.vav]!==0; el.addEventListener("change",function(){ VV[el.dataset.vav]=el.checked?1:0; p("tea-va-vis",JSON.stringify(VV)); vis(); }); }); vis();
