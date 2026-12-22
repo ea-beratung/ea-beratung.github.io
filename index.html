@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 22:10";</script>
+window.TEA_VER="22.12. 22:25";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3500,7 +3500,7 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
 .kz-zr .seg{display:flex;border:1.5px solid #D9C39A;border-radius:999px;overflow:hidden;font-size:12.5px}.kz-zr .seg i{flex:1;text-align:center;padding:5px 6px;font-style:normal;cursor:pointer;white-space:nowrap}.kz-zr .seg i.on{background:#F6EEDD;color:#8E6C38;font-weight:700}.kz-zr .seg small{opacity:.7}
 .kz-zrest{margin-top:6px;padding:9px 12px;border-radius:10px;background:#F6EEDD;font-size:13.5px;color:#6B5E4B}.kz-zrest b.g{color:#3F7F55}
 @media(max-width:900px){.kz-zr{grid-template-columns:1fr 1fr}.kz-zr label.w{grid-column:auto}}
-#rlSkip{display:grid!important;gap:4px;flex:1}
+#rlSkip{display:grid!important;gap:4px;flex:1;max-width:640px}
 .rl-fr{display:grid;grid-template-columns:18px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border:1.5px solid #E6DCC8;border-radius:12px;background:#fff;cursor:pointer;user-select:none}
 .rl-fr:hover{border-color:#C9A96E;background:#FFFBF2}
 .rl-fr .h{color:#C9B48A;cursor:grab;font-size:14px;letter-spacing:-2px;text-align:center}
@@ -3511,7 +3511,7 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
 .rl-fr .mv{display:flex;gap:4px}.rl-fr .mv button{all:unset;width:26px;height:24px;border:1px solid #E2D3B5;border-radius:7px;text-align:center;font-size:10px;color:#8E6C38;cursor:pointer;background:#fff}.rl-fr .mv button:disabled{opacity:.25;cursor:default}
 .rl-fr.drag{opacity:.4}.rl-fr.ins-b{box-shadow:0 -3px 0 #B8955A}.rl-fr.ins-a{box-shadow:0 3px 0 #B8955A}
 .rl-pv{position:fixed;z-index:99999;width:440px;pointer-events:none;background:#FFFDF8;border:1.5px solid #D9C39A;border-radius:16px;box-shadow:0 16px 44px rgba(27,25,21,.18);padding:10px 12px 12px;animation:kiUp .2s ease both}
-.rl-pv-l{font:800 10.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8E6C38;margin-bottom:6px}
+.rl-pv-l{font:800 10.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8E6C38;margin-bottom:6px}.rl-pv-l span{text-transform:none;letter-spacing:0;font-size:13px;color:#1B1915}
 .rl-pv-f{width:100%;height:250px;overflow:hidden;border-radius:10px;background:#FBF8F2;position:relative}
 .rl-pv-in{width:1100px;transform:scale(.378);transform-origin:0 0;padding:30px 20px;opacity:.9}
 .rl-pv-in .gs-scr{animation:none!important}.rl-pv-in *{animation-delay:0s!important;animation-duration:.01s!important}
@@ -6056,9 +6056,10 @@ setTopic(topic);
   // Rentenlücke
   (function(){
     var K="tea-rl-v1", RW=42.52, DE=51944, BBG=8450, NETF=0.83, PAYR=0.01;
-    var d={age:32,ret:67,brutto:4200,netto:2750,wish:80,info:0,niv:48,bis:90,basis:0,bav:0,riester:0,privat:0,conv:true,pBasis:0,pBav:0,bvE:0,bvA:0,bvF:0,bvK:0,bvG:0,pRiester:0,pDepot:0,status:"ang",fam:"ledig",partner:0,kirche:0,zve:0,reinv:true,why:"",inf:2,zins:6,adj:2,wishE:0,pPriv:0,pAvd:0,kids:0,aAvd:0,gar:0,sel:{basis:1,bav:1,avd:1,priv:1},stash:{},lifeAge:95,aBasis:0,aBav:0,aRiester:0,aPriv:0,kPriv:0};
+    var d={age:32,ret:67,brutto:4200,netto:2750,wish:80,info:0,niv:48,bis:90,basis:0,bav:0,riester:0,privat:0,conv:false,pBasis:0,pBav:0,bvE:0,bvA:0,bvF:0,bvK:0,bvG:0,pRiester:0,pDepot:0,status:"ang",fam:"ledig",partner:0,kirche:0,zve:0,reinv:true,why:"",inf:2,zins:6,adj:2,wishE:0,pPriv:0,pAvd:0,kids:0,aAvd:0,gar:0,sel:{basis:1,bav:1,avd:1,priv:1},stash:{},lifeAge:95,aBasis:0,aBav:0,aRiester:0,aPriv:0,kPriv:0};
     var RV=0, RVprev=0;
     var v; try{ v=Object.assign({},d,JSON.parse(localStorage.getItem(K))||{}); }catch(e){ v=Object.assign({},d); }
+    if(!v.cvOff){ v.conv=false; v.cvOff=1; }
     var F={age:"rlAge",ret:"rlRet",brutto:"rlBrutto",netto:"rlNetto",info:"rlInfo",basis:"rlBasis",bav:"rlBav",riester:"rlRiester",privat:"rlPrivat",pBasis:"rpBasis",pBav:"rpBav",pRiester:"rpRiester",pDepot:"rpDepot",partner:"rlPartner",zve:"rlZve",bvE:"rpBavE",bvA:"rpBavA",bvF:"rpBavF",bvK:"rpBavK",bvG:"rpBavG",inf:"rlInf",zins:"rlZins",adj:"rlAdj",wishE:"rlWishE",pPriv:"rpPriv",pAvd:"rpAvd",kids:"rlKids",aAvd:"raAvd",aBasis:"raBasis",aBav:"raBav",aRiester:"raRiester",aPriv:"raPriv",kPriv:"rkPriv"};
     Object.keys(F).forEach(function(k){ F[k]=$(F[k]); });
     var COL={ges:["#A39C92","Gesetzliche Rente","1. Schicht"],basis:["#6E5229","Basisrente","1. Schicht"],bav:["#8E6C38","bAV","2. Schicht"],riester:["#B8955A","Riester","2. Schicht"],privat:["#D9C39A","Privat","3. Schicht"],avd:["#9C7A3C","Altersvorsorgedepot","2. Schicht"],prente:["#A8772F","Private Rente","3. Schicht"],depot:["#3F3A33","Depot","Vermögen"],stdepot:["#4F6B5A","Steuer-Depot","Vermögen"]};
@@ -6805,7 +6806,7 @@ setTopic(topic);
       el.addEventListener("dragover",function(e){ if(!dk) return; var r=e.target.closest("[data-fk]"); if(!r) return; e.preventDefault(); [].forEach.call(el.querySelectorAll(".ins-a,.ins-b"),function(x){ x.classList.remove("ins-a","ins-b"); }); var bb=r.getBoundingClientRect(); r.classList.add(e.clientY<bb.top+bb.height/2?"ins-b":"ins-a"); });
       el.addEventListener("drop",function(e){ if(!dk) return; var r=e.target.closest("[data-fk]"); e.preventDefault(); if(r&&r.dataset.fk!==dk){ var o=skOrd(), bb=r.getBoundingClientRect(), after=e.clientY>bb.top+bb.height/2; o.splice(o.indexOf(dk),1); var t=o.indexOf(r.dataset.fk)+(after?1:0); v.ord=o; skMove(dk,t); } dk=null; drawSkip(); });
       el.addEventListener("dragend",function(){ dk=null; drawSkip(); });
-      el.addEventListener("mouseover",function(e){ if(dk||window.matchMedia("(hover:none)").matches) return; var r=e.target.closest("[data-fk]"); if(!r||(pv&&pv.dataset.k===r.dataset.fk)) return; pvHide(); var h=window.rlSlideHtml(r.dataset.fk); if(!h) return; pv=document.createElement("div"); pv.className="rl-pv"; pv.dataset.k=r.dataset.fk; pv.innerHTML='<div class="rl-pv-l">So sieht die Folie aus</div><div class="rl-pv-f"><div class="rl-pv-in"><div class="gs-scr">'+h+'</div></div></div>'; document.body.appendChild(pv); var bb=r.getBoundingClientRect(), W=440, x=bb.right+14; if(x+W>window.innerWidth-10) x=Math.max(10,bb.left-W-14); var y=Math.max(10,Math.min(window.innerHeight-300,bb.top-90)); pv.style.left=x+"px"; pv.style.top=y+"px"; });
+      el.addEventListener("mouseover",function(e){ if(dk||window.matchMedia("(hover:none)").matches) return; var r=e.target.closest("[data-fk]"); if(!r||(pv&&pv.dataset.k===r.dataset.fk)) return; pvHide(); var h=window.rlSlideHtml(r.dataset.fk); if(!h) return; pv=document.createElement("div"); pv.className="rl-pv"; pv.dataset.k=r.dataset.fk; var tt=r.querySelector(".t b"); pv.innerHTML='<div class="rl-pv-l">Vorschau · <span>'+(tt?tt.textContent:'')+'</span></div><div class="rl-pv-f"><div class="rl-pv-in"><div class="gs-scr">'+h+'</div></div></div>'; document.body.appendChild(pv); var bb=r.getBoundingClientRect(), W=440, x=el.getBoundingClientRect().right+18; if(x+W>window.innerWidth-10){ W=Math.max(260,window.innerWidth-x-10); pv.style.width=W+'px'; } if(x+W>window.innerWidth-4) x=window.innerWidth-W-6; var y=Math.max(10,Math.min(window.innerHeight-300,bb.top-90)); pv.style.left=x+"px"; pv.style.top=y+"px"; });
       el.addEventListener("mouseleave",pvHide); window.addEventListener("scroll",pvHide,true);
       setTimeout(drawSkip,0); })();
     function drawXt(){ $("rlEnOn").classList.toggle("on",v.enOn===true); $("rlDwOn").classList.toggle("on",v.dwOn!==false); $("rlRgOn").classList.toggle("on",v.rgOn!==false); $("rlBbOn").classList.toggle("on",v.bbOn!==false); $("rlDyOn").classList.toggle("on",v.dyOn!==false); }
@@ -13414,7 +13415,7 @@ var qrcode = function() {
         if(i===open){ body='<div class="wz-b"><p>'+x.d+'</p>'+(x.f?'<div class="wz-g">'+x.f.map(fieldHTML).join("")+'</div>':'')+(x.grp?x.grp.map(function(g){ return '<div class="wz-grp"><b>'+g.g+'</b><div class="wz-g">'+g.f.map(fieldHTML).join("")+'</div></div>'; }).join(""):'')+
           '<div class="wz-nx">'+(i<S.length-1?'<button type="button" data-wn="'+(i+1)+'">Weiter zu Schritt '+(i+2)+' →</button>':(all?'<button type="button" data-wgo="1">▶ Gespräch starten</button>':''))+'</div></div>'; }
         return '<div class="wz-s'+(done[i]?' ok':'')+(i===open?' cur':'')+'"><button type="button" class="wz-h" data-wn="'+i+'"><i>'+(done[i]?'✓':(i+1))+'</i><span>'+x.n+'</span><em>'+lab(i,done[i])+'</em></button>'+body+'</div>'; }).join("");
-    [].forEach.call(W.querySelectorAll("[data-wn]"),function(b){ b.addEventListener("click",function(){ open=+b.dataset.wn; render(); }); });
+    [].forEach.call(W.querySelectorAll("[data-wn]"),function(b){ b.addEventListener("click",function(){ var n=+b.dataset.wn; open=(b.classList.contains("wz-h")&&open===n)?-1:n; render(); }); });
     [].forEach.call(W.querySelectorAll("[data-wgo]"),function(b){ b.addEventListener("click",function(){ var g=$("gsStart"); if(g) g.click(); }); });
     [].forEach.call(W.querySelectorAll("[data-wf]"),function(b){ b.addEventListener("click",function(){ var o=document.querySelector('.vr-chips[data-for="'+b.dataset.wf+'"] button[data-v="'+b.dataset.v+'"]'); if(o) o.click(); setTimeout(render,60); }); });
     [].forEach.call(W.querySelectorAll("[data-wi]"),function(i){ i.addEventListener("input",function(){ var o=$(i.dataset.wi); if(!o) return; o.value=i.value; o.dispatchEvent(new Event("input",{bubbles:true})); upd(); });
@@ -13715,7 +13716,7 @@ var qrcode = function() {
   var sv=window.umSetVar; if(sv) window.umSetVar=function(x){ sv(x); draw(); };
   draw();
 })();</script>
-<script>(function(){ var c=document.getElementById("rlConv"), d=document.getElementById("rlSet"); if(!c||!d) return; var l=c.closest("label"); var w=document.createElement("div"); w.className="rl-convw"; w.appendChild(l); l.lastChild.textContent=" Werte aus Renteninfo & Empfehlung in heutige Kaufkraft umrechnen (empfohlen)"; var p=d.querySelector(".rl-ctw"); if(p) d.insertBefore(w,p); else d.appendChild(w); })();</script>
+<script>(function(){ var c=document.getElementById("rlConv"), d=document.getElementById("rlSet"); if(!c||!d) return; var l=c.closest("label"); var w=document.createElement("div"); w.className="rl-convw"; w.appendChild(l); l.lastChild.textContent=" Werte aus Renteninfo & Empfehlung in heutige Kaufkraft umrechnen (nur wenn gewollt)"; var p=d.querySelector(".rl-ctw"); if(p) d.insertBefore(w,p); else d.appendChild(w); })();</script>
 <script>(function(){
   var K="tea-fp", RX=/^\s*(\(?Quelle|Quellen|Modellrechnung|Modell:|Stand\b|Keine Garantie|Maßgeblich|Annahme|Annahmen|Alle Angaben|Vereinfacht|Beispielrechnung|Grafik in heutiger|Berechnung|Werte laut|Rechenbeispiel|Hinweis:|Datenbasis|lt\. |\*)/i;
   var CLS=".gs-fine,.vy-fine,.ca-foot,.disc,.px-foot,.t-fn,.ki-src,.fi-note,.um-rev small";
