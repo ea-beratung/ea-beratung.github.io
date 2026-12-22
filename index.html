@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 21:40";</script>
+window.TEA_VER="22.12. 21:50";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3758,7 +3758,7 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
   <div class="kz-pane" data-p="verm" hidden>
     <div class="kz-bud"><label>Wie viel möchtet ihr im Monat für <span id="kzNm">euer Kind</span> anlegen?<div class="kz-budin"><input id="kzBud" inputmode="decimal" value="50"><span>€ / Monat</span></div></label>
       <div class="kz-opts"><button type="button" data-o="1">1 · Zukunftsplan</button><button type="button" data-o="2">2 · Zukunftsplan + Depot</button><button type="button" data-o="3">3 · Nur Depot</button></div></div>
-    <div class="kz-rate"><span>Mögliche Rendite (angenommen):</span><button type="button" data-r="3">3 % sicherheitsorientiert</button><button type="button" data-r="5" class="on">5 % ausgewogen</button><button type="button" data-r="7">7 % chancenorientiert</button></div>
+    <div class="kz-rate"><span>Mögliche Rendite (angenommen):</span><button type="button" data-r="4">4 % sicherheitsorientiert</button><button type="button" data-r="6" class="on">6 % ausgewogen</button><button type="button" data-r="8">8 % chancenorientiert</button></div>
     <div class="kz-split" id="kzSplit"></div><div class="kz-chart" id="kzChart"></div>
     <div class="kz-tlh">Die BU-Option – das Recht auf eine BU ohne Gesundheitsprüfung</div>
     <div class="kz-tl" id="kzTl"></div>
@@ -8878,7 +8878,7 @@ module.exports = QRCode;
         jun:{t:"PlanJunior",s:"Zahnspange · Zähne · Brille · Ausland",hook:"Rund jedes zweite Kind braucht eine Zahnspange.",l:["Kieferorthopädie: 100 % mit Kassenleistung (80 % ohne), bis 3.600 € über die Laufzeit","Begrenzung Kieferorthopädie: 200 / 400 / 600 / 800 / 1.000 € in den Jahren 1–5 – bei Unfall ohne Begrenzung","Zahnersatz inkl. Implantate, Inlays, Kronen: 80 % (mit Kassenleistung)","Zahnbehandlung inkl. Füllungen und Wurzelbehandlung: 80 %","Prophylaxe: 100 € in zwei Kalenderjahren","Brille, Kontaktlinsen, LASIK: 200 € in zwei Kalenderjahren","Auslandsreise weltweit: erste 60 Tage","Abschluss bis 20 – ab 21 automatisch weiter im Plan2","Gesundheitsgarantie: alle 2 Jahre erhöhen, ohne Gesundheitsprüfung (bis 49)"]},
         amb:{t:"PlanAmbulant",s:"Heilpraktiker · Osteopathie · Vorsorge",hook:"Homöopathie ist ab 2027 keine Kassenleistung mehr.",l:["80 % Erstattung, bis 1.200 € in zwei Kalenderjahren","Heilpraktiker und Naturheilverfahren inkl. Arzneimittel und Osteopathie","Telemedizin rund um die Uhr","Vorsorgeuntersuchungen ohne Altersgrenzen","Alle STIKO-Impfungen inkl. Reiseimpfungen","Gesundheitsgarantie"]}
       };
-      var cur=null, dep=25, rate=5;
+      var cur=null, dep=25, rate=6;
       function selK(){ return ["sta","jun","amb"].filter(function(k){ return cfg.sel[k]; }); }
       function drawG(){ var ks=selK(); if(ks.indexOf(cur)<0) cur=ks[0]||null;
         $("kzProds").style.gridTemplateColumns="repeat("+Math.max(1,ks.length)+",1fr)";
