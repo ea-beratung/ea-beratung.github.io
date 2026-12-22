@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 17:40";</script>
+window.TEA_VER="22.12. 17:50";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3428,6 +3428,9 @@ body.dp-sp #settings{display:none!important}
 .dps-in{display:flex;align-items:center;gap:4px;justify-content:flex-end}
 .dps-in input{width:86px;border:1.5px solid #E2D3B5;border-radius:9px;padding:6px 8px;font:700 15px Inter,system-ui,sans-serif;text-align:right;background:#fff}
 .dps-empty{color:var(--ink-soft);font-size:14px;margin:8px 0}
+
+.dps-pick .dps-done{background:linear-gradient(135deg,#C9A24E,#8E6C38);color:#fff;border:0;font-weight:700;padding:9px 18px;box-shadow:0 6px 16px rgba(142,108,56,.3)}.dps-pick .dps-done::after{content:none!important}
+.dps-pick.dn{justify-content:flex-end;margin-bottom:6px}.dps-pick .dps-edit{color:#8E6C38;border-style:dashed;font-size:12.5px;padding:6px 12px}.dps-pick .dps-edit::after{content:none!important}
 </style>
 </head>
 <body>
@@ -13605,9 +13608,9 @@ var qrcode = function() {
       var d=f>=0.9999?"M"+(cx+R)+","+cy+" A"+R+","+R+" 0 1 1 "+(cx-R)+","+cy+" A"+R+","+R+" 0 1 1 "+(cx+R)+","+cy+" M"+(cx+r)+","+cy+" A"+r+","+r+" 0 1 0 "+(cx-r)+","+cy+" A"+r+","+r+" 0 1 0 "+(cx+r)+","+cy+"Z":"M"+p(R,s1)+" A"+R+","+R+" 0 "+L+" 1 "+p(R,e1)+" L"+p(r,e1)+" A"+r+","+r+" 0 "+L+" 0 "+p(r,s1)+"Z";
       var pa=document.createElementNS(ns,"path"); pa.setAttribute("d",d); pa.setAttribute("fill",colors[row.it.id]); pa.setAttribute("fill-rule","evenodd"); svg.appendChild(pa); a0=a1; });
     else { var c=document.createElementNS(ns,"circle"); c.setAttribute("cx",100); c.setAttribute("cy",100); c.setAttribute("r",74); c.setAttribute("fill","none"); c.setAttribute("stroke","#EFE3C8"); c.setAttribute("stroke-width","28"); svg.appendChild(c); }
-    $("stH").textContent="So verteilt sich dein Sparplan"; $("stSub").textContent="Fonds antippen, dann je Fonds die monatliche Rate eintragen.";
+    $("stH").textContent="So verteilt sich dein Sparplan"; $("stSub").textContent=(P2.done&&sel.length)?"Deine Fonds – und was jeden Monat in welchen fließt.":"Fonds antippen, dann je Fonds die monatliche Rate eintragen.";
     var mx=Math.max.apply(null,sel.map(amt).concat([1]));
-    $("rows").innerHTML='<div class="dps-pick">'+all.map(function(r){ var on=P2.sel.indexOf(r.it.id)>=0; return '<button type="button" class="'+(on?'on':'')+'" data-sf="'+r.it.id+'"><i style="background:'+colors[r.it.id]+'"></i>'+esc(r.it.name)+'</button>'; }).join("")+'</div>'+
+    var dn=P2.done&&sel.length; $("rows").innerHTML=(dn?'<div class="dps-pick dn"><button type="button" class="dps-edit" data-sedit="1">✎ Fonds ändern</button></div>':'<div class="dps-pick">'+all.map(function(r){ var on=P2.sel.indexOf(r.it.id)>=0; return '<button type="button" class="'+(on?'on':'')+'" data-sf="'+r.it.id+'"><i style="background:'+colors[r.it.id]+'"></i>'+esc(r.it.name)+'</button>'; }).join("")+(sel.length?'<button type="button" class="dps-done" data-sdone="1">Fertig ✓</button>':'')+'</div>')+
       (sel.length?sel.map(function(r){ var v=amt(r); return '<div class="row dps-row"><span class="sw" style="background:'+colors[r.it.id]+'"></span><span class="nm">'+esc(r.it.name)+'<small>'+(T?pct(Math.round(v/T*1000)/10):"")+'</small>'+ibtn(r.it.name)+'</span><div class="bar"><i class="so" style="width:'+(v/mx*100)+'%;background:'+colors[r.it.id]+'"></i></div><span class="amt num dps-in"><input data-sa="'+r.it.id+'" inputmode="decimal" value="'+(v?Math.round(v*100)/100:"").toString().replace(".",",")+'" placeholder="0"> €</span></div>'; }).join(""):'<p class="dps-empty">Oben die Fonds antippen, in die der Sparplan fließen soll.</p>');
     $("tblH").textContent="Dein Sparplan im Detail"; $("tblSub").textContent="Jeden Monat automatisch – ohne Einmalanlage. Fallende Kurse bringen für dieselbe Rate mehr Anteile.";
     $("thead").innerHTML="<tr><th>Fonds</th><th>Anteil</th><th>Rate / Monat</th><th>Pro Jahr</th><th>In 10 Jahren eingezahlt</th></tr>";
@@ -13624,7 +13627,7 @@ var qrcode = function() {
   $("dpSp").addEventListener("change",function(){ var r=rate(); split(r); window.dpRender(); });
   $("dpSp").addEventListener("keydown",function(e){ if(e.key==="Enter") this.blur(); });
   document.querySelector(".dp-spbox .quick").addEventListener("click",function(e){ var b=e.target.closest("[data-sv]"); if(!b) return; split(+b.dataset.sv); window.dpRender(); });
-  $("rows").addEventListener("click",function(e){ var b=e.target.closest("[data-sf]"); if(!b||mode()!=="sp") return; var o=sp2(), id=b.dataset.sf, i=o.sel.indexOf(id), T=o.sel.reduce(function(t,k){ return t+(+o.amt[k]||0); },0);
+  $("rows").addEventListener("click",function(e){ if(mode()!=="sp") return; var d=e.target.closest("[data-sdone],[data-sedit]"); if(d){ var oo=sp2(); oo.done=!!d.dataset.sdone; sv2(oo); window.dpRender(); return; } var b=e.target.closest("[data-sf]"); if(!b) return; var o=sp2(), id=b.dataset.sf, i=o.sel.indexOf(id), T=o.sel.reduce(function(t,k){ return t+(+o.amt[k]||0); },0);
     if(i>=0){ o.sel.splice(i,1); delete o.amt[id]; } else { o.sel.push(id); }
     sv2(o); if(T>0&&i<0){ split(T); } else if(i<0){ var oo=sp2(); oo.amt[id]=50; sv2(oo); } window.dpRender(); });
   $("rows").addEventListener("change",function(e){ var t=e.target; if(!t.dataset.sa) return; var o=sp2(), v=parseFloat(String(t.value).replace(/\./g,"").replace(",",".")); o.amt[t.dataset.sa]=isFinite(v)&&v>0?v:0; sv2(o); window.dpRender(); });
