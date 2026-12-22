@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 22:25";</script>
+window.TEA_VER="22.12. 22:50";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3521,6 +3521,19 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
 .rl-fr .mv button{width:26px!important;height:24px!important;padding:0!important;margin:0!important;border:1px solid #E2D3B5!important;border-radius:7px!important;background:#fff!important;color:#8E6C38!important;font-size:10px!important;line-height:22px!important;min-width:0!important}
 .rl-fr{padding:5px 10px!important}
 #wbResetAll.sure{background:#B5443A!important;color:#fff!important;border-color:#B5443A!important}
+.dpg{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:2px 4px 2px 8px;border:1px solid #E2D3B5;border-radius:999px;background:#FFFBF2;font-size:12px;vertical-align:middle;white-space:nowrap}
+.dpg em{font-style:normal;color:#9A8C74;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:2px}.dpg b{min-width:38px;text-align:center;color:#8E6C38;font-size:12.5px}
+.dpg button{all:unset;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid #D9C39A;text-align:center;line-height:18px;font-weight:800;color:#8E6C38;cursor:pointer}
+.dp-prog{display:grid;grid-template-columns:auto auto 1fr;gap:10px 28px;align-items:center;margin:14px 0 6px;padding:16px 22px;border-radius:18px;background:linear-gradient(90deg,#7A5A26,#B8955A 60%,#D7BC84);color:#fff;box-shadow:0 10px 30px rgba(142,108,56,.22)}
+.dp-prog small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.9}.dp-prog b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px}.dp-prog span{font-size:13px;opacity:.92}
+.dp-prog .h{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.dp-prog .h button{all:unset;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6);font-size:13px;font-weight:700;cursor:pointer}.dp-prog .h button.on{background:#fff;color:#8E6C38}
+.dp-prog p{grid-column:1/-1;margin:0;font-size:11.5px;opacity:.85}
+@media(max-width:800px){.dp-prog{grid-template-columns:1fr}.dp-prog .h{justify-content:flex-start}}
+.card:has(>.dp-sttr){position:relative}.dp-sttr{position:absolute;top:18px;right:22px;width:300px;z-index:2}
+.dp-sttr .dp-spbox .money input{font-size:26px!important;padding:8px 12px!important}.dp-sttr .quick{margin-top:6px}
+body:not(.dp-sp) .dp-sttr{display:none}
+@media(max-width:800px){.dp-sttr{position:static;width:auto;margin-bottom:10px}}
+#profile button{padding:6px 12px!important;font-size:13px!important}#profile{padding:3px!important}
 </style>
 </head>
 <body>
@@ -5494,7 +5507,7 @@ setTopic(topic);
   </details>
 
   <p class="note">
-    <b>Modellrechnung, kein Ergebnis.</b> Der Rechner teilt einen Anlagebetrag nach festgelegten Quoten auf. Die hinterlegte Aufteilung ist ein Beispiel und wird im Gespräch an die Ziele, die Risikobereitschaft und den Anlagehorizont des Mandanten angepasst. Über die Wertentwicklung der einzelnen Fonds trifft der Rechner keine Aussage – Fonds können schwanken und auch Verluste bringen. Die Streuung über mehrere Fonds und das gestaffelte Nachkaufen per Sparplan sollen dieses Risiko abfedern, ausschließen können sie es nicht. Die Aufteilung ist eine Gesprächsgrundlage und ersetzt keine individuelle Beratung.
+    <b>Modellrechnung, kein Ergebnis.</b> Der Rechner teilt einen Anlagebetrag nach festgelegten Quoten auf. Die hinterlegte Aufteilung ist ein Beispiel und wird im Gespräch an die Ziele, die Risikobereitschaft und den Anlagehorizont des Mandanten angepasst. Die Prognosen je Fonds sind Annahmen, die im Gespräch selbst eingestellt werden – keine Aussage über die tatsächliche Wertentwicklung. Fonds können schwanken und auch Verluste bringen. Die Streuung über mehrere Fonds und das gestaffelte Nachkaufen per Sparplan sollen dieses Risiko abfedern, ausschließen können sie es nicht. Die Aufteilung ist eine Gesprächsgrundlage und ersetzt keine individuelle Beratung.
   </p>
 </main>
 
@@ -13822,10 +13835,37 @@ var qrcode = function() {
     if((t=e.target.closest("[data-eso]"))){ var it2=st.items.filter(function(x){ return x.id===t.dataset.eso; })[0]; if(it2){ it2.sofort=+t.dataset.v; window.dpRender(); } return true; }
     if((t=e.target.closest("[data-ebal]"))){ var on2=st.items.filter(function(x){ return (+x.pct||0)>0; }), sp=on2.reduce(function(a,x){ return a+(+x.pct); },0); if(sp>0){ on2.forEach(function(x){ x.pct=Math.round(x.pct/sp*10000)/100; }); var d=Math.round((100-on2.reduce(function(a,x){ return a+x.pct; },0))*100)/100; on2[0].pct=Math.round((on2[0].pct+d)*100)/100; } window.dpRender(); return true; }
     return false; }
+  function pgS(){ var o; try{ o=JSON.parse(localStorage.getItem("tea-dp-prog")); }catch(e){} o=o||{}; o.p=o.p||{}; o.h=o.h||10; return o; }
+  function pgV(o,r){ var v=o.p[r.it.id]; return v==null?(r.isCash?0:6):+v; }
+  function pgCtl(o,r){ var v=pgV(o,r); return '<span class="dpg" title="Angenommene Prognose für diesen Fonds"><em>Prognose</em><button type="button" data-pgd="'+r.it.id+'" data-d="-0.5" aria-label="weniger">−</button><b>'+String(v).replace(".",",")+' %</b><button type="button" data-pgd="'+r.it.id+'" data-d="0.5" aria-label="mehr">+</button></span>'; }
+  function fvM(a,p,n){ var m=p/1200; return m?a*(Math.pow(1+m,n)-1)/m:a*n; }
+  function grow(x,p,n){ return x*Math.pow(1+p/1200,n); }
+  function progBox(avg,val,inv,H,has){ var b=$("dpProg"); if(!b){ b=document.createElement("div"); b.id="dpProg"; b.className="dp-prog no-print-x"; var k=document.querySelector("main .kpis"); k.parentNode.insertBefore(b,k.nextSibling); }
+    b.style.display=has?"":"none"; if(!has) return;
+    b.innerHTML='<div class="l"><small>Angenommene Prognose</small><b>Ø '+avg.toLocaleString("de-DE",{maximumFractionDigits:1})+' % p. a.</b><span>je Fonds unten einstellbar</span></div><div class="m"><small>In '+H+' Jahren ca.</small><b>'+E0(val)+'</b><span>eingesetzt '+E0(inv)+(val>inv?' · Zuwachs ca. '+E0(val-inv):'')+'</span></div><div class="h">'+[5,10,15,20,25].map(function(x){ return '<button type="button" data-pgh="'+x+'" class="'+(x===H?'on':'')+'">'+x+' J.</button>'; }).join("")+'</div><p>Modellrechnung mit selbst angenommenen Werten – keine Garantie, Fonds können schwanken und Verluste bringen.</p>'; }
+  function progSp(sel,amt,T,esc){ var o=pgS(), H=o.h, n=H*12, val=0, wsum=0;
+    [].forEach.call($("rows").querySelectorAll(".dps-row"),function(el,i){ var r=sel[i]; if(!r) return; var nm=el.querySelector(".nm"); if(nm&&!nm.querySelector(".dpg")) nm.insertAdjacentHTML("beforeend",pgCtl(o,r)); });
+    sel.forEach(function(r){ var a=amt(r), p=pgV(o,r); val+=fvM(a,p,n); wsum+=a*p; });
+    lab("kRest","In "+H+" Jahren"); $("kRest").textContent=E0(T*n); $("kRestS").textContent="selbst eingezahlt";
+    $("thead").innerHTML="<tr><th>Fonds</th><th>Anteil</th><th>Rate / Monat</th><th>Pro Jahr</th><th>Prognose</th><th>In "+H+" J. eingezahlt</th><th>In "+H+" J. ca.</th></tr>";
+    $("tbody").innerHTML=sel.map(function(r){ var v=amt(r), p=pgV(o,r); return '<tr><td><b>'+esc(r.it.name)+'</b><div class="muted">Sparplan</div></td><td class="num">'+(T?(Math.round(v/T*1000)/10).toLocaleString("de-DE")+" %":"–")+'</td><td class="num"><b>'+E2(v)+'</b></td><td class="num">'+E0(v*12)+'</td><td class="num">'+String(p).replace(".",",")+' %</td><td class="num">'+E0(v*n)+'</td><td class="num"><b>'+E0(fvM(v,p,n))+'</b></td></tr>'; }).join("")||'<tr><td colspan="7" class="muted">Noch keine Fonds gewählt.</td></tr>';
+    $("tfoot").innerHTML='<tr><td>Gesamt</td><td class="num">'+(T?"100 %":"–")+'</td><td class="num">'+E2(T)+'</td><td class="num">'+E0(T*12)+'</td><td class="num">'+(T?"Ø "+(wsum/T).toLocaleString("de-DE",{maximumFractionDigits:1})+" %":"–")+'</td><td class="num">'+E0(T*n)+'</td><td class="num">'+E0(val)+'</td></tr>';
+    progBox(T?wsum/T:0,val,T*n,H,T>0); }
+  function progEin(rows,esc){ var o=pgS(), H=o.h, N=H*12, sel=rows.filter(function(r){ return (+r.it.pct||0)>0; }), val=0, inv=0, wsum=0, per={};
+    [].forEach.call($("rows").querySelectorAll(".dpe-row"),function(el,i){ var r=sel[i]; if(!r) return; var nm=el.querySelector(".nm"); if(nm&&!nm.querySelector(".dpg")) nm.insertAdjacentHTML("beforeend",pgCtl(o,r)); });
+    sel.forEach(function(r){ var p=pgV(o,r), x; if(r.isCash){ x=grow(r.total,p,N); } else { var mo=Math.max(1,Math.min(N,+r.months||1)), rt=(r.rest||0)/mo; x=grow(r.sofort||0,p,N)+(r.rest>0?grow(fvM(rt,p,mo),p,N-mo):0); } per[r.it.id]=x; val+=x; inv+=r.total; wsum+=r.total*p; });
+    var th=$("thead").querySelector("tr"); if(th){ th.insertAdjacentHTML("beforeend",'<th class="dpg-c">Prognose</th><th class="dpg-c">In '+H+' J. ca.</th>'); }
+    var trs=$("tbody").querySelectorAll("tr"); rows.forEach(function(r,i){ var tr=trs[i]; if(!tr) return; [].forEach.call(tr.querySelectorAll(".dpg-c"),function(c){ c.remove(); }); var on=(+r.it.pct||0)>0; tr.insertAdjacentHTML("beforeend",'<td class="num dpg-c">'+(on?String(pgV(o,r)).replace(".",",")+' %':'')+'</td><td class="num dpg-c"><b>'+(on?E0(per[r.it.id]||0):'')+'</b></td>'); });
+    var tf=$("tfoot").querySelector("tr"); if(tf){ [].forEach.call(tf.querySelectorAll(".dpg-c"),function(c){ c.remove(); }); tf.insertAdjacentHTML("beforeend",'<td class="num dpg-c">'+(inv?"Ø "+(wsum/inv).toLocaleString("de-DE",{maximumFractionDigits:1})+" %":"")+'</td><td class="num dpg-c">'+E0(val)+'</td>'); }
+    progBox(inv?wsum/inv:0,val,inv,H,inv>0); }
+  document.addEventListener("click",function(e){ var t=e.target.closest&&e.target.closest("[data-pgd],[data-pgh]"); if(!t) return; e.preventDefault(); e.stopPropagation(); var o=pgS();
+    if(t.dataset.pgh){ o.h=+t.dataset.pgh; } else { var id=t.dataset.pgd, st=window.dpState, it=st&&st.items.filter(function(x){ return x.id===id; })[0], cur=o.p[id]!=null?+o.p[id]:((it&&/cash|liquid/i.test(it.id+" "+(it.name||"")))?0:6); o.p[id]=Math.max(0,Math.min(15,Math.round((cur+(+t.dataset.d))*2)/2)); }
+    try{ localStorage.setItem("tea-dp-prog",JSON.stringify(o)); }catch(x){} window.dpRender(); },true);
+  (function(){ var bx=document.querySelector(".dp-spbox"), st=$("stH"); if(!bx||!st) return; var card=st.closest(".card"); var w=document.createElement("div"); w.className="dp-sttr"; w.appendChild(bx); card.insertBefore(w,card.firstChild); })();
   window.dpSpPost=function(rows,colors,sumPct,esc,ibtn,pct){
     var sp=mode()==="sp"; document.body.classList.toggle("dp-sp",sp);
     [].forEach.call($("dpMode").children,function(b){ b.classList.toggle("on",b.dataset.dm===(sp?"sp":"ein")); });
-    if(!sp){ ["kSofort","kRate","kRest"].forEach(function(id){ lab(id,L0[id]); }); $("thead").innerHTML=TH0; $("stH").textContent=H0; $("tblH").textContent=T0; einPost(rows,colors,sumPct,esc,ibtn,pct); return; }
+    if(!sp){ ["kSofort","kRate","kRest"].forEach(function(id){ lab(id,L0[id]); }); $("thead").innerHTML=TH0; $("stH").textContent=H0; $("tblH").textContent=T0; einPost(rows,colors,sumPct,esc,ibtn,pct); progEin(rows,esc); return; }
     var P2=sp2(), all=rows.filter(function(r){ return !r.isCash; }), sel=all.filter(function(r){ return P2.sel.indexOf(r.it.id)>=0; });
     var amt=function(r){ var v=+P2.amt[r.it.id]; return isFinite(v)&&v>0?v:0; }, T=sel.reduce(function(t,r){ return t+amt(r); },0);
     if(document.activeElement!==$("dpSp")) $("dpSp").value=T?Math.round(T).toLocaleString("de-DE"):"";
@@ -13849,6 +13889,7 @@ var qrcode = function() {
     $("tbody").innerHTML=sel.map(function(r){ var v=amt(r); return '<tr><td><b>'+esc(r.it.name)+'</b>'+ibtn(r.it.name)+'<div class="muted">Sparplan</div></td><td class="num">'+(T?pct(Math.round(v/T*1000)/10):"–")+'</td><td class="num"><b>'+E2(v)+'</b></td><td class="num">'+E0(v*12)+'</td><td class="num">'+E0(v*120)+'</td></tr>'; }).join("")||'<tr><td colspan="5" class="muted">Noch keine Fonds gewählt.</td></tr>';
     $("tfoot").innerHTML='<tr><td>Gesamt</td><td class="num">'+(T?"100 %":"–")+'</td><td class="num">'+E2(T)+'</td><td class="num">'+E0(T*12)+'</td><td class="num">'+E0(T*120)+'</td></tr>';
     var pm=$("pMeta"); if(pm) pm.textContent=pm.textContent.replace(/^Anlagesumme [^·]*/,"Sparplan "+E0(T)+" / Monat ");
+    progSp(sel,amt,T,esc);
   };
 
   function sp2(){ var o; try{ o=JSON.parse(localStorage.getItem("tea-dp-sp2")); }catch(e){} o=o||{}; o.sel=o.sel||[]; o.amt=o.amt||{}; return o; }
