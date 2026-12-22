@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 16:00";</script>
+window.TEA_VER="22.12. 16:10";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3381,6 +3381,11 @@ body:not(.fp-on) .tea-fp{display:none!important}
 
 .k2m[data-st="1"] .k2m-out,.k2m[data-st="1"] .k2m-keep,.k2m[data-st="2"] .k2m-keep,.k2m[data-st="3"] .k2m-keep{display:none}
 @media(max-width:900px){.k2m-arr svg{width:70px;height:70px;display:block;margin:0 auto}}
+
+.km-theo{grid-column:1/-1;margin-top:6px;font-size:13px;color:#5E4318;background:#EEF7F0;border:1.5px solid #8DBB9C;border-radius:10px;padding:8px 12px}.km-theo b{color:#2F7A4F}.km-theo span{color:#2F7A4F;font-weight:700}
+.kmb-lost .gn{color:#2F7A4F!important}.kmb-lost small{display:block;font-size:13px;color:#6B5E4B;margin-top:4px}
+
+.km-in .g4{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(220px,300px) 1fr;gap:10px;align-items:stretch}.km-in .g4 .km-theo{grid-column:auto;margin-top:0;display:flex;align-items:center;font-size:14px}
 </style>
 </head>
 <body>
@@ -6779,8 +6784,8 @@ setTopic(topic);
            var e=V.ein||0, out=fixS()+(V["var"]||0), p=poss(), ha=has("act"), ac=ha?Math.min(V.act,e):p, lost=Math.max(0,p-ac);
            return '<div class="gs-h">Was bleibt bei dir am Monatsende übrig?</div>'+saw(e?ac/e*100:0,Eu(ac))+
              '<div class="kmb"><div style="animation-delay:7.0s"><small>Rein</small><b>'+Eu(e)+'</b><span>dein Gehalt</span></div><div style="animation-delay:7.3s"><small>Raus</small><b>− '+Eu(out)+'</b><span>fest + Alltag</span></div>'+
-             (ha?'<div class="g" style="animation-delay:7.6s"><small>Müsste übrig sein</small><b>'+Eu(p)+'</b><span>jeden Monat</span></div><div class="r" style="animation-delay:7.9s"><small>Tatsächlich übrig</small><b>'+Eu(ac)+'</b><span>bei dir heute</span></div>':'<div class="g" style="animation-delay:7.6s"><small>Bleibt übrig</small><b>'+Eu(p)+'</b><span>jeden Monat</span></div>')+'</div>'+
-             (ha&&lost>=10?'<div class="kmb-lost" style="animation-delay:8.4s">💸 Unbemerkt versickert: <b>'+Eu(lost)+' im Monat</b> – das sind <b>'+Eu(lost*12)+' im Jahr</b>.</div>':''); }},
+             (ha?'<div class="r" style="animation-delay:7.6s"><small>Gefühlt übrig</small><b>'+Eu(ac)+'</b><span>deine Schätzung</span></div><div class="g" style="animation-delay:7.9s"><small>Theoretisch übrig</small><b>'+Eu(p)+'</b><span>laut deinen Zahlen</span></div>':'<div class="g" style="animation-delay:7.6s"><small>Bleibt übrig</small><b>'+Eu(p)+'</b><span>jeden Monat</span></div>')+'</div>'+
+             (ha&&lost>=10?'<div class="kmb-lost" style="animation-delay:8.4s">Dir bleiben <b class="gn">'+Eu(lost)+' mehr im Monat</b>, als du denkst – das sind <b class="gn">'+Eu(lost*12)+' im Jahr</b>.<small>Nur: ohne System versickert es, bevor du es merkst.</small></div>':''); }},
         {n:"Vorher oben unter ⚙ die Zahlen aus der Analyse eintragen. Säule für Säule zeigen: „Die Linie ist der Idealfall – 30 % Konsum, 30 % Haus, 30 % Sparen, 10 % Schutzengel. Die Säule bist du heute.“ Dann auf die grüne Zahl unten zeigen und fragen: „Was würdest du mit diesem Geld machen?“ Hinweis: Konsum heute = alles, was nicht in Haus, Sparen oder Absicherung fließt – auch das, was unbemerkt versickert.",
          h:function(){ if(!ready()) return '<div class="gs-h">Wie bist du aufgestellt?</div><p class="gs-p">Erst oben unter ⚙ die Zahlen aus der Analyse eintragen.</p>';
            var e=V.ein||1, sp=(V.fs||0)+(has("act")?V.act:0), ha=V.fh||0, ab=V.fa||0, ko=Math.max(0,e-sp-ha-ab);
@@ -6820,8 +6825,9 @@ setTopic(topic);
         [].forEach.call($("kmDots").querySelectorAll("[data-i]"),function(b){ b.addEventListener("click",function(){ step=+b.dataset.i; render(); }); });
         countUp();
         [].forEach.call(st.querySelectorAll("input[data-k]"),function(inp){ inp.addEventListener("keydown",function(e){ if(e.key==="Enter") inp.blur(); }); inp.addEventListener("change",function(){ var v=inp.value.trim(); V[inp.dataset.k]= v===""? "" : Math.max(0,parseDe(v)||0); render(); var nx=st.querySelector('input[data-k]:placeholder-shown'); if(nx) nx.focus(); }); }); }
-      function prep(){ var hv=$("kmIn"), sb=V.typ==="selb"; hv.innerHTML='<div class="km-in">'+(sb?'<div class="g0"><small>Firma · im Monat (Durchschnitt)</small>'+inp("um","Umsatz","€")+inp("bk","Betriebskosten","€")+'</div>':'')+'<div class="g1">'+inp("ein",sb?"Unternehmerlohn (fest)":"Einnahmen netto","€")+'</div><div class="g2"><small>Fixkosten fix</small>'+inp("fk","Konsum","€")+inp("fs","Sparen","€")+inp("fh","Haus","€")+inp("fa","Absicherung","€")+'</div><div class="g3"><small>Fixkosten variabel</small>'+inp("var","Konsum variabel","€")+'</div><div class="g4">'+inp("act","Tatsächlich gespart","€")+'</div></div>';
-        [].forEach.call(hv.querySelectorAll("input[data-k]"),function(el){ el.addEventListener("keydown",function(e){ if(e.key==="Enter") el.blur(); }); el.addEventListener("change",function(){ var v=el.value.trim(); V[el.dataset.k]= v===""? "" : Math.max(0,parseDe(v)||0); if(v!=="") el.value=fmtNum.format(V[el.dataset.k]); try{ localStorage.setItem("tea-km-v1",JSON.stringify(V)); }catch(e){} render(); }); }); }
+      function prep(){ var hv=$("kmIn"), sb=V.typ==="selb"; hv.innerHTML='<div class="km-in">'+(sb?'<div class="g0"><small>Firma · im Monat (Durchschnitt)</small>'+inp("um","Umsatz","€")+inp("bk","Betriebskosten","€")+'</div>':'')+'<div class="g1">'+inp("ein",sb?"Unternehmerlohn (fest)":"Einnahmen netto","€")+'</div><div class="g2"><small>Fixkosten fix</small>'+inp("fk","Konsum","€")+inp("fs","Sparen","€")+inp("fh","Haus","€")+inp("fa","Absicherung","€")+'</div><div class="g3"><small>Fixkosten variabel</small>'+inp("var","Konsum variabel","€")+'</div><div class="g4">'+inp("act","Gefühlt übrig – was schätzt der Mandant?","€")+'<div class="km-theo" id="kmTheo"></div></div></div>';
+        var th=$("kmTheo"); if(th){ th.innerHTML=ready()?'Theoretisch übrig laut Analyse: <b>'+Eu(poss())+'</b> im Monat'+(has("act")&&poss()>V.act?' · <span>'+Eu(poss()-V.act)+' mehr als gefühlt</span>':''):'Einnahmen und Kosten eintragen – dann steht hier, was theoretisch übrig bleibt.'; }
+        [].forEach.call(hv.querySelectorAll("input[data-k]"),function(el){ el.addEventListener("keydown",function(e){ if(e.key==="Enter") el.blur(); }); el.addEventListener("change",function(){ var v=el.value.trim(); V[el.dataset.k]= v===""? "" : Math.max(0,parseDe(v)||0); if(v!=="") el.value=fmtNum.format(V[el.dataset.k]); try{ localStorage.setItem("tea-km-v1",JSON.stringify(V)); }catch(e){} render(); var th=$("kmTheo"); if(th){ th.innerHTML=ready()?'Theoretisch übrig laut Analyse: <b>'+Eu(poss())+'</b> im Monat'+(has("act")&&poss()>V.act?' · <span>'+Eu(poss()-V.act)+' mehr als gefühlt</span>':''):'Einnahmen und Kosten eintragen – dann steht hier, was theoretisch übrig bleibt.'; } }); }); }
       prep();
       teaVis.panel("km","kmCard",function(){ return SA; },function(){ render(); },'<div class="tv-h">Der Mandant ist …</div><div class="km-typ"><button type="button" data-kmt="ang">👔 Angestellt</button><button type="button" data-kmt="selb">💼 Selbstständig</button></div><div class="km-st" id="kmSt"><label>Steuer-Rücklage vom Umsatz <input id="kmStIn" inputmode="decimal"> %</label><small>mit dem Steuerberater festlegen – Standard 30 %</small></div><div class="tv-h">Zahlen aus der Analyse</div><div id="kmPrepSlot"></div>',"⚙ Einstellungen");
       (function(){ var c=$("kmCard"), old=$("kmPrep"), inn=$("kmIn"); if(inn) $("kmPrepSlot").appendChild(inn); if(old) old.parentNode.removeChild(old);
