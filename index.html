@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 03:20";</script>
+window.TEA_VER="23.12. 03:40";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3644,12 +3644,8 @@ body:not(.dp-sp) .dp-sttr{display:none}
 .vn-r .m{position:absolute;right:22px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}
 .vn-r.ok{background:#EEF5EF;border-color:#8DBB9C;color:#1F4D31}.vn-r.ok .m{background:#2F7A4F}.vn-r.no{background:#FBEFEC;border-color:#EBC9C1;color:#8E3B2F}.vn-r.no .m{background:#C9776A}
 .vn-ft{margin-top:20px;border-radius:18px;background:#F4F1EC;border:2px solid #E2DACD;padding:14px 20px;font-size:19px;color:#4F4A42}.vn-ft b{color:#8E3B2F}
-.vn-s1,.vn-s2,.vb-s1,.vb-s2,.vb-s3{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
-.va-cover[data-cs="1"] .vn-s1,.va-cover[data-cs="2"] .vn-s1,.va-cover[data-cs="2"] .vn-s2,
-.va-cover[data-cs="4"] .vb-s1,.va-cover[data-cs="5"] .vb-s1,.va-cover[data-cs="6"] .vb-s1,.va-cover[data-cs="5"] .vb-s2,.va-cover[data-cs="6"] .vb-s2,.va-cover[data-cs="6"] .vb-s3{opacity:1;transform:none}
 .vb-sc{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;margin-top:20px}
 .vb-half{padding:18px 26px 22px;position:relative}.vb-half.l{background:linear-gradient(180deg,#DDE5EC,#EEF2F3);padding-right:120px}.vb-half.r{background:linear-gradient(180deg,#FFE9B8,#FFF7E4);padding-left:120px}
-.vb-half.l,.vb-half.r{opacity:1;transform:none}.vb-half.vb-s1>*,.vb-half.vb-s2>*{transition:opacity .45s}.va-cover:not([data-cs="4"]):not([data-cs="5"]):not([data-cs="6"]) .vb-half.l>*,.va-cover:not([data-cs="5"]):not([data-cs="6"]) .vb-half.r>*{opacity:0}
 .vb-half .lab{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#4F5B66;background:rgba(255,255,255,.75);padding:7px 16px;border-radius:99px}.vb-half.r .lab{color:#8E6C38}
 .vb-half svg{width:100%;max-width:300px;height:auto;display:block;margin:6px auto 0}
 .vb-half .t{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,2.4vw,32px)}.vb-half.l .t{color:#1F4D31}.vb-half.r .t{color:#7A5A26}.vb-half .s{font-size:15px;color:#5E574C;margin-top:2px}
@@ -3664,6 +3660,17 @@ body:not(.dp-sp) .dp-sttr{display:none}
 .va-cover .vn-h span,.va-cover .vb-h span{font-size:inherit!important;display:inline!important;font-weight:inherit;letter-spacing:0;text-transform:none}
 .va-cover .vn-r b span,.va-cover .vn-r small span{display:inline!important;font-size:inherit;letter-spacing:0;text-transform:none;margin:0}.va-cover .vn-r .big{font-size:clamp(34px,3.6vw,48px)!important}
 .va-cover .vn-r .q{display:block!important}.va-cover .vn-r .m{display:grid!important}
+.va-cover .vh{display:none}.va-cover .vh.on{display:block;animation:kiUp .45s ease both}.va-cover .vb-bon.vh.on{display:inline-flex}
+.va-cover .vq{cursor:pointer;transition:background .3s,border-color .3s}
+.va-cover .vq:not(.on)>*:not(.q):not(.lab){visibility:hidden}
+.va-cover .vn-r.vq:not(.on){background:#FFFDF8;border:2.5px dashed #C9A65E}
+.va-cover .vq:not(.on)::after{content:attr(data-tap);position:absolute;left:0;right:0;top:50%;transform:translateY(-10%);text-align:center;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:22px;color:#8E6C38;animation:vqP 1.6s ease-in-out infinite}
+.va-cover .vb-half.vq:not(.on)::after{font-size:110px;transform:translateY(-50%);color:rgba(142,108,56,.55)}
+.va-cover .vb-half.vq:not(.on):hover,.va-cover .vn-r.vq:not(.on):hover{filter:brightness(1.03)}
+.va-cover .vq.on>*{animation:kiUp .45s ease both}
+@keyframes vqP{0%,100%{opacity:.65}50%{opacity:1}}
+.va-cover .vb-q{margin-top:18px;border:2.5px dashed #2F7A4F;background:#F1F6F2;color:#2F7A4F;border-radius:18px;padding:12px 26px;font:600 17px Inter,system-ui,sans-serif;cursor:pointer;animation:vqP 1.6s ease-in-out infinite}.va-cover .vb-q b{font-weight:800}.va-cover .vb-q.off{display:none}
+.vc-nx{border:0;background:none;color:#8E6C38;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -3968,27 +3975,27 @@ body:not(.dp-sp) .dp-sttr{display:none}
 <text x="60" y="140" font-size="17" font-weight="700" fill="#6B6358">Alter <tspan class="vnA0">27</tspan></text><text x="1140" y="140" text-anchor="end" font-size="17" font-weight="700" fill="#6B6358">Alter 67</text>
 <text x="600" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#4F4A42">Jeden Monat <tspan class="vnB">80 €</tspan> Beitrag – <tspan class="vnY">40</tspan> Jahre lang</text></svg>
 <div class="vn-cols">
-<div class="vn-r ok vn-s1"><span class="q">⚡ Es passiert etwas</span><b>Du bekommst deine BU-Rente</b><small>jeden Monat, solange du berufsunfähig bist – bis zum Vertragsende</small><span class="m">✓</span></div>
-<div class="vn-r no vn-s2"><span class="q">☀ Es passiert nichts</span><b><span class="big">0 €</span> zurück</b><small><span class="vnSum">38.400 €</span> eingezahlt – das Geld ist weg.</small><span class="m">✕</span></div></div>
-<div class="vn-ft vn-s2">Du zahlst für den Fall der Fälle. <b>Passiert nichts, ist das Geld weg.</b></div>
-<div class="vc2-hint no-print">tippen oder › weiter</div></div></div>
+<div class="vn-r ok vn-s1 vq" data-st="1" data-tap="Was passiert dann? Antippen"><span class="q">⚡ Es passiert etwas</span><b>Du bekommst deine BU-Rente</b><small>jeden Monat, solange du berufsunfähig bist – bis zum Vertragsende</small><span class="m">✓</span></div>
+<div class="vn-r no vn-s2 vq" data-st="2" data-tap="Was passiert dann? Antippen"><span class="q">☀ Es passiert nichts</span><b><span class="big">0 €</span> zurück</b><small><span class="vnSum">38.400 €</span> eingezahlt – das Geld ist weg.</small><span class="m">✕</span></div></div>
+<div class="vn-ft vn-s2 vh" data-st="2">Du zahlst für den Fall der Fälle. <b>Passiert nichts, ist das Geld weg.</b></div>
+<div class="vc2-hint no-print">Felder antippen · <button type="button" class="vc-nx">weiter ›</button></div></div></div>
 <div class="vcs vcs2"><div class="vb">
 <div class="ey">Vermögensaufbau &amp; Sicherheitsplan</div>
 <div class="vb-h">Abgesichert, wenn etwas passiert.<br><span>Vermögen, wenn nichts passiert.</span></div>
 <div class="vb-sc">
-<div class="vb-half l vb-s1"><div class="lab">⚡ Es passiert etwas</div>
+<div class="vb-half l vb-s1 vq" data-st="4" data-tap="?"><div class="lab">⚡ Es passiert etwas</div>
 <svg viewBox="0 0 300 200"><g transform="translate(140,98) scale(.92)"><ellipse cx="0" cy="0" rx="95" ry="46" fill="#A9B6C2"/><circle cx="-40" cy="-22" r="44" fill="#B7C3CE"/><circle cx="30" cy="-36" r="56" fill="#BFCAD4"/><path d="M-8 30 L-30 85 L-6 85 L-22 135 L28 66 L4 66 L20 30Z" fill="#E9B949"/><g stroke="#8FA4B6" stroke-width="5" stroke-linecap="round"><path d="M-70 45 l-10 26"/><path d="M-45 60 l-10 26"/><path d="M50 45 l-10 26"/><path d="M75 60 l-10 26"/></g></g><g transform="translate(265,180)" fill="#F3D88E" stroke="#B58C42" stroke-width="1.2"><ellipse cx="0" cy="0" rx="22" ry="7"/><ellipse cx="0" cy="-12" rx="22" ry="7"/><ellipse cx="0" cy="-24" rx="22" ry="7"/></g></svg>
 <div class="res"><b class="t">Du bist abgesichert ✓</b><div class="s">Arbeitskraft · Familie · Krankheit · Pflege</div>
 <div class="bf"><b>+ Dein Vermögen wächst weiter</b><span>Bei BU übernimmt die Generali deine Beiträge</span></div></div></div>
-<div class="vb-half r vb-s2"><div class="lab">☀ Es passiert nichts</div>
+<div class="vb-half r vb-s2 vq" data-st="5" data-tap="?"><div class="lab">☀ Es passiert nichts</div>
 <svg viewBox="0 0 300 200"><g transform="translate(225,70) scale(.62)"><g stroke="#F2B84B" stroke-width="7" stroke-linecap="round" opacity=".7"><path d="M0 -92 v-22"/><path d="M0 92 v22"/><path d="M-92 0 h-22"/><path d="M92 0 h22"/><path d="M65 -65 l16 -16"/><path d="M-65 65 l-16 16"/><path d="M-65 -65 l-16 -16"/><path d="M65 65 l16 16"/></g><circle r="70" fill="#F2BE55"/></g><g transform="translate(40,185)" fill="#F3D88E" stroke="#B58C42" stroke-width="1.2"><ellipse cx="0" cy="0" rx="30" ry="9"/><ellipse cx="0" cy="-12" rx="30" ry="9"/><ellipse cx="70" cy="0" rx="30" ry="9"/><ellipse cx="70" cy="-12" rx="30" ry="9"/><ellipse cx="70" cy="-24" rx="30" ry="9"/><ellipse cx="70" cy="-36" rx="30" ry="9"/><ellipse cx="140" cy="0" rx="30" ry="9"/><ellipse cx="140" cy="-12" rx="30" ry="9"/><ellipse cx="140" cy="-24" rx="30" ry="9"/><ellipse cx="140" cy="-36" rx="30" ry="9"/><ellipse cx="140" cy="-48" rx="30" ry="9"/><ellipse cx="140" cy="-60" rx="30" ry="9"/><ellipse cx="140" cy="-72" rx="30" ry="9"/></g></svg>
 <div class="res"><b class="t">Dein Vermögen ✓</b><div class="s">wird dir ausgezahlt – dein Geld ist nicht weg</div><div class="k">Bei der normalen BU wären es hier: <s>0 €</s></div></div></div>
 <div class="vb-shield"><svg viewBox="0 0 200 220"><circle cx="100" cy="110" r="100" fill="#FFFDF8" opacity=".92"/><defs><linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAD08A"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs><path d="M100 22 L170 46 L170 108 C170 158 139 184 100 200 C61 184 30 158 30 108 L30 46 Z" fill="url(#vbg)" stroke="#FFF8E6" stroke-width="5"/><text x="100" y="112" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-weight="700" font-size="32" fill="#FFF8E6">VASP</text><text x="100" y="138" text-anchor="middle" font-weight="700" font-size="11" letter-spacing="2" fill="#FFF3D6">EIN VERTRAG</text></svg></div>
 </div>
-<div class="vb-bon vb-s3"><b>+15 %</b>Kundenbonus ab 3 Absicherungen</div>
-<div class="vb-ft vb-s3"><b>Ein Vertrag.</b> In beiden Fällen baust du Vermögen auf.</div>
+<button type="button" class="vb-q" data-st="6">Und das Beste? <b>Antippen</b></button><div class="vb-bon vb-s3 vh" data-st="6"><b>+15 %</b>Kundenbonus ab 3 Absicherungen</div>
+<div class="vb-ft vb-s3 vh" data-st="6"><b>Ein Vertrag.</b> In beiden Fällen baust du Vermögen auf.</div>
 <p class="vc2-fn tea-fp">Beitragsbefreiung bei Berufsunfähigkeit, wenn eingeschlossen. Wertentwicklung nicht garantiert; Kundenbonus aus der Überschussbeteiligung, nicht dauerhaft garantiert. Normale BU: Beispielrechnung, Beitrag ohne Überschussverrechnung. Maßgeblich sind Produktunterlagen und Bedingungen.</p>
-<div class="vc2-hint no-print">tippen oder › weiter</div></div></div>
+<div class="vc2-hint no-print">Felder antippen · <button type="button" class="vc-nx">weiter ›</button></div></div></div>
 </div>
   <p class="va-lead">Alles absichern, was dir wichtig ist – in einem Vertrag. Und wenn du willst, baust du nebenbei Vermögen auf. Tipp an, was für dich zählt.</p>
   <div class="va-grid">
@@ -14164,14 +14171,18 @@ var qrcode = function() {
     cv.querySelectorAll(".vnA0").forEach(function(e){ e.textContent=v.a; }); cv.querySelectorAll(".vnSum").forEach(function(e){ e.textContent=fmt(v.b*12*y); }); }
   function sv(){ p("tea-va-nb",JSON.stringify({b:+bI.value||80,a:Math.min(60,Math.max(15,+aI.value||27))})); draw(); }
   bI.addEventListener("change",sv); aI.addEventListener("change",sv); draw();
-  /* steps: 0-2 normale BU, 3-6 Zwei Welten */
-  function first(){ return onN()?0:3; } function last(){ return onC()?6:2; }
-  function setS(n){ cv.dataset.cs=n; cv.dataset.sl=n<3?1:2; }
-  function show(force){ if(!force&&!onC()&&!onN()) return; setS(force&&!onN()&&!onC()?0:first()); c.classList.add("va-cv"); }
+  /* Klick-Folien: Slide 1 = Schritte 1,2 · Slide 2 = Schritte 4,5,6 */
+  var ST={1:[1,2],2:[4,5,6]}, rev={};
+  function sl(){ return +cv.dataset.sl||1; }
+  function paint(){ cv.querySelectorAll("[data-st]").forEach(function(el){ el.classList.toggle("on",!!rev[el.dataset.st]); }); cv.querySelectorAll(".vb-q").forEach(function(el){ el.classList.toggle("off",!!rev[6]); }); }
+  function goSl(n,all){ cv.dataset.sl=n; cv.dataset.cs="x"; ST[n].forEach(function(k){ rev[k]=!!all; }); paint(); }
+  function show(force){ if(!force&&!onC()&&!onN()) return; goSl(onN()||!onC()?1:2,false); c.classList.add("va-cv"); }
   function hide(){ c.classList.remove("va-cv"); }
-  function adv(){ var n=+cv.dataset.cs; if(n<last()) setS(n+1); else { hide(); if(c.classList.contains("full")) c.scrollTop=0; else window.scrollTo(0,0); } }
-  function back(){ var n=+cv.dataset.cs; if(n>first()) setS(n-1); }
-  cv.addEventListener("click",function(e){ if(e.target.closest("button,a,input")) return; adv(); });
+  function next(){ var l=ST[sl()], k=l.filter(function(x){ return !rev[x]; })[0]; if(k){ rev[k]=1; paint(); return; }
+    if(sl()===1&&onC()) goSl(2,false); else { hide(); if(c.classList.contains("full")) c.scrollTop=0; else window.scrollTo(0,0); } }
+  function back(){ var l=ST[sl()].filter(function(x){ return rev[x]; }); if(l.length){ rev[l[l.length-1]]=0; paint(); } else if(sl()===2&&onN()) goSl(1,true); }
+  function adv(){ next(); }
+  cv.addEventListener("click",function(e){ var t=e.target.closest("[data-st]"); if(t&&!rev[t.dataset.st]){ rev[t.dataset.st]=1; paint(); return; } if(e.target.closest(".vc-nx")){ e.stopPropagation(); var l=ST[sl()]; l.forEach(function(x){ rev[x]=1; }); next(); return; } });
   if(tb) tb.addEventListener("click",function(e){ e.stopPropagation(); show(true); });
   function setFull(f){ c.classList.toggle("full",f); fb.textContent=f?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=f?"hidden":""; c.scrollTop=0; }
   fb.addEventListener("click",function(e){ e.stopPropagation(); setFull(!c.classList.contains("full")); });
