@@ -7,21 +7,39 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 23:20";</script>
+window.TEA_VER="22.12. 23:55";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
       function save(){ try{ localStorage.setItem("tea-hide-v1",JSON.stringify(H)); }catch(e){} }
       function title(o,i){ if(o.t) return o.t; if(o.vt) return o.vt; try{ var d=document.createElement("div"); d.innerHTML=o.h(); var e=d.querySelector(".ak-q")||d.querySelector(".gs-h")||d.querySelector(".bs-ct")||d.querySelector(".eyebrow"); var t=(e?e.innerHTML.replace(/<br\s*\/?>/gi," ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&nbsp;/g," "):"").replace(/\s+/g," ").trim(); o.vt=t?t.slice(0,60):"Folie "+(i+1); return o.vt; }catch(x){ return "Folie "+(i+1); } }
-      function filter(k,S){ var h=H[k]||{}; var F=S.filter(function(o,i){ return !h[title(o,i)]; }); return F.length?F:S.slice(0,1); }
+      var O; try{ O=JSON.parse(localStorage.getItem("tea-vis-ord"))||{}; }catch(e){ O={}; }
+      function saveO(){ try{ localStorage.setItem("tea-vis-ord",JSON.stringify(O)); }catch(e){} }
+      function sortS(k,S){ var o=O[k]; if(!o||!o.length) return S.slice(); var T=S.map(function(x,i){ return title(x,i); }), key=[], last=-1; T.forEach(function(t,i){ var p=o.indexOf(t); if(p>=0){ last=p; key.push(p); } else key.push(last+0.001*(i+1)); }); return S.map(function(x,i){ return [x,key[i],i]; }).sort(function(a,b){ return a[1]-b[1]||a[2]-b[2]; }).map(function(z){ return z[0]; }); }
+      function filter(k,S){ var h=H[k]||{}; S=sortS(k,S); var F=S.filter(function(o,i){ return !h[title(o,i)]; }); return F.length?F:S.slice(0,1); }
       function panel(k,card,getAll,onChange,extra,label){ card=typeof card==="string"?document.getElementById(card):card; if(!card) return; var id=card.id+"Vis"; if(document.getElementById(id)) return;
         var d=document.createElement("details"); d.className="ak-prep no-print tv-prep"; d.id=id; d.innerHTML='<summary>'+(label||"⚙ Folien")+'</summary>'+(extra||"")+'<div class="tv-h">Folien zeigen</div><div class="tv-list"></div>';
         var head=card.querySelector(".ak-head"); if(head&&head.nextSibling) card.insertBefore(d,head.nextSibling); else card.insertBefore(d,card.firstChild);
-        function list(){ var S=getAll(), h=H[k]||{}, L=d.querySelector(".tv-list"); L.innerHTML=S.map(function(o,i){ var t=title(o,i); return '<label><input type="checkbox" data-tv="'+t.replace(/"/g,"&quot;")+'"'+(h[t]?'':' checked')+'> '+(i+1)+' · '+t+'</label>'; }).join("")+'<span class="tv-all"><button type="button" data-tva="1">Alle</button></span>';
-          [].forEach.call(L.querySelectorAll("[data-tv]"),function(c){ c.addEventListener("change",function(){ H[k]=H[k]||{}; if(c.checked) delete H[k][c.dataset.tv]; else H[k][c.dataset.tv]=1; save(); onChange(); }); });
-          var a=L.querySelector("[data-tva]"); if(a) a.addEventListener("click",function(){ H[k]={}; save(); list(); onChange(); }); }
+        var pv=null, dk=null; function pvHide(){ if(pv){ pv.remove(); pv=null; } }
+        function list(){ var S=sortS(k,getAll()), h=H[k]||{}, L=d.querySelector(".tv-list"), n=0; L.className="tv-list tv-l2";
+          L.innerHTML=S.map(function(o,i){ var t=title(o,i), on=!h[t]; if(on) n++; return '<div class="tv-r'+(on?'':' off')+'" draggable="true" data-ti="'+i+'"><span class="h" title="Ziehen zum Verschieben">⋮⋮</span><input type="checkbox" data-tv="'+t.replace(/"/g,"&quot;")+'"'+(on?' checked':'')+'><span class="t">'+(on?n+'. ':'')+t+'</span><span class="mv"><button type="button" data-tm="-1"'+(i?'':' disabled')+' aria-label="nach oben">▲</button><button type="button" data-tm="1"'+(i<S.length-1?'':' disabled')+' aria-label="nach unten">▼</button></span></div>'; }).join("")+'<span class="tv-all"><button type="button" data-tva="1">Alle an</button><button type="button" data-tvo="1">Reihenfolge zurücksetzen</button></span>';
+          var T=S.map(function(o,i){ return title(o,i); });
+          function mv(from,to){ var o=T.slice(), x=o.splice(from,1)[0]; o.splice(Math.max(0,Math.min(o.length,to)),0,x); var prev=(O[k]||[]).filter(function(t){ return o.indexOf(t)<0; }); O[k]=o.concat(prev); saveO(); list(); onChange(); }
+          [].forEach.call(L.querySelectorAll("[data-tv]"),function(c){ c.addEventListener("change",function(){ H[k]=H[k]||{}; if(c.checked) delete H[k][c.dataset.tv]; else H[k][c.dataset.tv]=1; save(); pvHide(); list(); onChange(); }); });
+          [].forEach.call(L.querySelectorAll(".tv-r"),function(r){ var i=+r.dataset.ti;
+            r.querySelector(".t").addEventListener("click",function(){ var c=r.querySelector("[data-tv]"); c.checked=!c.checked; c.dispatchEvent(new Event("change")); });
+            [].forEach.call(r.querySelectorAll("[data-tm]"),function(b){ b.addEventListener("click",function(e){ e.preventDefault(); mv(i,i+(+b.dataset.tm)); }); });
+            r.addEventListener("dragstart",function(e){ dk=i; r.classList.add("drag"); pvHide(); try{ e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData("text/plain",String(i)); }catch(x){} });
+            r.addEventListener("dragend",function(){ dk=null; r.classList.remove("drag"); [].forEach.call(L.querySelectorAll(".ins-a,.ins-b"),function(x){ x.classList.remove("ins-a","ins-b"); }); });
+            r.addEventListener("dragover",function(e){ if(dk==null) return; e.preventDefault(); [].forEach.call(L.querySelectorAll(".ins-a,.ins-b"),function(x){ x.classList.remove("ins-a","ins-b"); }); var bb=r.getBoundingClientRect(); r.classList.add(e.clientY<bb.top+bb.height/2?"ins-b":"ins-a"); });
+            r.addEventListener("drop",function(e){ if(dk==null) return; e.preventDefault(); var bb=r.getBoundingClientRect(), after=e.clientY>bb.top+bb.height/2, to=i+(after?1:0); if(dk<to) to--; var f=dk; dk=null; if(f!==to) mv(f,to); else list(); });
+            r.addEventListener("mouseenter",function(){ if(dk!=null||window.matchMedia("(hover:none)").matches) return; pvHide(); var o=S[i], h2=""; try{ var cx=window.teaVis.ctx&&window.teaVis.ctx[k]; h2=o.h(cx?cx():undefined); }catch(x){ h2=""; } if(!h2) return; pv=document.createElement("div"); pv.className="tv-pv"; pv.innerHTML='<div class="tv-pv-f"><div class="tv-pv-in"><div class="ak-scr">'+h2+'</div></div></div>'; document.body.appendChild(pv); var bb=r.getBoundingClientRect(), lb=L.getBoundingClientRect(), W=300, x=lb.right+14; if(x+W>window.innerWidth-8) x=Math.max(8,lb.left-W-14); var y=Math.max(8,Math.min(window.innerHeight-190,bb.top-60)); pv.style.left=x+"px"; pv.style.top=y+"px"; });
+            r.addEventListener("mouseleave",pvHide); });
+          var a=L.querySelector("[data-tva]"); if(a) a.addEventListener("click",function(){ H[k]={}; save(); list(); onChange(); });
+          var ro=L.querySelector("[data-tvo]"); if(ro) ro.addEventListener("click",function(){ delete O[k]; saveO(); list(); onChange(); }); }
+        window.addEventListener("scroll",pvHide,true);
         d.addEventListener("toggle",function(){ if(d.open) list(); }); d._list=list; return d; }
-      return {filter:filter,panel:panel,title:title}; })();
+      return {filter:filter,panel:panel,title:title,ctx:{}}; })();
 </script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -3535,6 +3553,19 @@ body:not(.dp-sp) .dp-sttr{display:none}
 @media(max-width:800px){.dp-sttr{position:static;width:auto;margin-bottom:10px}}
 #profile button{padding:6px 12px!important;font-size:13px!important}#profile{padding:3px!important}
 .dpg.ro{padding:2px 10px;background:#FBF4E4}
+.tv-prep .tv-list.tv-l2{display:grid;grid-template-columns:1fr;gap:3px;max-width:560px}
+.tv-r{display:grid;grid-template-columns:16px 18px minmax(0,1fr) auto;gap:9px;align-items:center;padding:4px 8px;border:1px solid #E6DCC8;border-radius:10px;background:#fff;font-size:13.5px;user-select:none}
+.tv-r:hover{border-color:#C9A96E;background:#FFFBF2}.tv-r .h{color:#C9B48A;cursor:grab;font-size:12px;letter-spacing:-2px}
+.tv-r .t{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tv-r.off .t{opacity:.45;text-decoration:line-through}
+.tv-r .mv{display:flex;gap:3px}.tv-r .mv button{all:unset;width:22px;height:20px;border:1px solid #E2D3B5;border-radius:6px;text-align:center;font-size:9px;line-height:20px;color:#8E6C38;cursor:pointer;background:#fff}.tv-r .mv button:disabled{opacity:.25;cursor:default}
+.tv-r.drag{opacity:.4}.tv-r.ins-b{box-shadow:0 -3px 0 #B8955A}.tv-r.ins-a{box-shadow:0 3px 0 #B8955A}
+.tv-prep .tv-all{display:flex;gap:6px;margin-top:6px}
+.tv-pv{position:fixed;z-index:99999;width:300px;pointer-events:none;background:#FFFDF8;border:1.5px solid #D9C39A;border-radius:12px;box-shadow:0 12px 34px rgba(27,25,21,.16);padding:6px;animation:kiUp .18s ease both}
+.tv-pv-f{width:100%;height:170px;overflow:hidden;border-radius:8px;background:#FBF8F2}
+.tv-pv-in{width:1100px;transform:scale(.262);transform-origin:0 0;padding:24px 20px;opacity:.92}
+.tv-pv-in *{animation-delay:0s!important;animation-duration:.01s!important;transition:none!important}
+.kv-wzok{margin:14px auto 0;max-width:760px;padding:12px 18px;border-radius:14px;background:#EEF5EF;border:1.5px solid #8DBB9C;color:#1F4D31;font-size:17px;text-align:center}
+.kv-wzc{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:12px;font-size:12px;color:var(--ink-faint)}.kv-wzc button{font:600 12px Inter,system-ui,sans-serif;border:1px solid #E2D3B5;background:#fff;border-radius:999px;padding:3px 10px;color:#8E6C38;cursor:pointer}.kv-wzc button.on{background:#EEF5EF;border-color:#8DBB9C;color:#2F7A4F}
 </style>
 </head>
 <body>
@@ -9491,7 +9522,9 @@ module.exports = QRCode;
              '<p class="gs-fine">Auszug aus den Leistungen der BKK Linde. Der Bonus-Betrag kann individuell höher oder niedriger sein. Rechtsverbindlich sind Gesetz und Satzung der BKK Linde.</p>'; }}
       ];
       var S=S0;
-      (function(){ S0.forEach(function(o){ if(o.t==="Wartezeit & Timing"){ var h0=o.h; o.h=function(){ return h0()+(z.bkk?'<div class="kv-bkkb bs-up">🤝 BKK-Linde-Versicherte: <b>Verzicht auf Wartezeiten</b></div>':''); }; } }); })();
+      function wzG(){ var o; try{ o=JSON.parse(localStorage.getItem("tea-kv-wz")); }catch(e){} o=o||{}; if(o.bkk==null) o.bkk=!!z.bkk; return o; } window.kvWzG=wzG; window.kvWzS=function(o){ try{ localStorage.setItem("tea-kv-wz",JSON.stringify(o)); }catch(e){} render(); var p=document.getElementById("kvCardVis"); if(p){ [].forEach.call(p.querySelectorAll("[data-kvwzs]"),function(c){ c.checked=!!o[c.dataset.kvwzs]; }); } };
+      (function(){ S0.forEach(function(o){ if(o.t==="Wartezeit & Timing"){ var h0=o.h; o.h=function(){ var w=wzG(), why=[w.vsp?'eine <b>Vermögenssicherungspolice (VSP)</b>':'',w.bkk?'die <b>BKK Linde</b>':''].filter(Boolean); var hh=h0(); if(why.length) hh=hh.replace('<b>Wartezeit</b><span>Bestimmte Leistungen erst nach Ablauf der Wartezeit – bei Unfall sofort</span>','<b>Wartezeit</b><span><s>Bestimmte Leistungen erst nach Ablauf der Wartezeit</s> <b style="color:#2F7A4F">✓ entfällt für dich</b></span>'); return hh+(why.length?'<div class="kv-wzok bs-up">✓ Du hast schon '+why.join(' und ')+' – <b>die Wartezeit entfällt.</b></div>':'')+'<div class="kv-wzc no-print"><span>Wartezeit entfällt mit:</span><button type="button" data-kvwz="vsp" class="'+(w.vsp?'on':'')+'">VSP</button><button type="button" data-kvwz="bkk" class="'+(w.bkk?'on':'')+'">BKK Linde</button></div>'; }; } }); })();
+      document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-kvwz]"); if(!b) return; e.stopPropagation(); e.preventDefault(); var w=wzG(); w[b.dataset.kvwz]=!w[b.dataset.kvwz]; window.kvWzS(w); },true);
       var step=0, area="zahn";
       function render(){ var st=$("kvStage"); if(!st) return;
         if(area!=="zahn"){ st.innerHTML='<div class="ak-scr">'+(area==="amb"?AMB:STA)+'</div>'; $("kvNav").style.display="none"; $("kvNote").innerHTML='<b>Sprechzettel</b>'+(area==="amb"?NAMB:NSTA); return; }
@@ -9526,8 +9559,9 @@ module.exports = QRCode;
       document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-kv")||area!=="zahn") return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return;
         if(e.key==="ArrowRight"){ e.preventDefault(); fwd(); } else if(e.key==="ArrowLeft"){ e.preventDefault(); if(step>0){ step--; render(); } } else if(e.key==="Escape" && $("kvCard").classList.contains("full")) $("kvFull").click(); });
       if(window.teaVis){ var kvP=teaVis.panel("kv","kvCard",function(){ return S0.concat(BK); },function(){ render(); },
-        '<div class="tv-h">Beitrag für den Mandanten (im Monat)</div><div class="tv-pr">'+["p1","p2","z1","z2"].map(function(k){ return '<label>'+PN[k]+' <input inputmode="decimal" data-kvpr="'+k+'" value="'+(pr(k)?f2(pr(k)):"")+'" placeholder="–"> €</label>'; }).join("")+'<button type="button" class="tv-clr" data-kvprc="1">leeren</button></div><p class="tv-fine">Erscheint auf „Das Implantat“, „Was kostet dich ein Zahn?“ und „Die Lösung“. PlanZ1 wird zusätzlich als Beitrag mit Rückstellung übernommen.</p>',"⚙ Einstellungen");
+        '<div class="tv-h">Beitrag für den Mandanten (im Monat)</div><div class="tv-pr">'+["p1","p2","z1","z2"].map(function(k){ return '<label>'+PN[k]+' <input inputmode="decimal" data-kvpr="'+k+'" value="'+(pr(k)?f2(pr(k)):"")+'" placeholder="–"> €</label>'; }).join("")+'<button type="button" class="tv-clr" data-kvprc="1">leeren</button></div><p class="tv-fine">Erscheint auf „Das Implantat“, „Was kostet dich ein Zahn?“ und „Die Lösung“. PlanZ1 wird zusätzlich als Beitrag mit Rückstellung übernommen.</p><div class="tv-h">Mandant hat schon … (Wartezeit entfällt)</div><div class="tv-pr"><label><input type="checkbox" data-kvwzs="vsp" style="width:17px;height:17px"> Vermögenssicherungspolice (VSP)</label><label><input type="checkbox" data-kvwzs="bkk" style="width:17px;height:17px"> BKK Linde</label></div><p class="tv-fine">Zeigt auf der Folie „Wartezeit &amp; Timing“: „Du hast schon … – die Wartezeit entfällt.“</p>',"⚙ Einstellungen");
         if(kvP){ [].forEach.call(kvP.querySelectorAll("[data-kvpr]"),function(el){ el.addEventListener("change",function(){ var n=parseDe(el.value)||0; if(n>0) PR[el.dataset.kvpr]=n; else delete PR[el.dataset.kvpr]; el.value=n>0?f2(n):""; if(el.dataset.kvpr==="z1"&&n>0) z.mit=n; try{ localStorage.setItem("tea-kv-pr",JSON.stringify(PR)); }catch(x){} render(); }); });
+          [].forEach.call(kvP.querySelectorAll("[data-kvwzs]"),function(c){ c.checked=!!wzG()[c.dataset.kvwzs]; c.addEventListener("change",function(){ var w=wzG(); w[c.dataset.kvwzs]=c.checked; window.kvWzS(w); }); });
           kvP.querySelector("[data-kvprc]").addEventListener("click",function(){ PR={}; try{ localStorage.removeItem("tea-kv-pr"); }catch(x){} [].forEach.call(kvP.querySelectorAll("[data-kvpr]"),function(el){ el.value=""; }); render(); }); } }
       if(pr("z1")) z.mit=pr("z1");
       render();
@@ -9708,7 +9742,7 @@ module.exports = QRCode;
       [].forEach.call(document.querySelectorAll("#akProd [data-akp]"),function(b){ b.addEventListener("click",function(){ a.prod=b.dataset.akp; saveA(); if(step>=S0.length) step=S0.length; render(); }); });
       window.akRender=render;
       $("akQc").addEventListener("change",function(){ a.qc=this.checked; saveA(); step=a.qc?S0.length:Math.min(step,S0.length-1); render(); });
-      var akP=teaVis.panel("ak","akCard",function(){ return S0.concat(a.qc?QC:[],a.prod==="gf"?SGF:SBU); },function(){ render(); },'<div class="tv-h">Zahlen des Mandanten</div><div id="akPrepSlot"></div><div class="tv-h">Bestand</div><div id="akQcSlot"></div>',"⚙ Einstellungen");
+      var akP=teaVis.ctx.ak=function(){ return c(); }; teaVis.panel("ak","akCard",function(){ return S0.concat(a.qc?QC:[],a.prod==="gf"?SGF:SBU); },function(){ render(); },'<div class="tv-h">Zahlen des Mandanten</div><div id="akPrepSlot"></div><div class="tv-h">Bestand</div><div id="akQcSlot"></div>',"⚙ Einstellungen");
       (function(){ var c=$("akCard"), old=c.querySelector("details.ak-prep:not(.tv-prep)"), inn=old&&old.querySelector(".ak-in"), qc=c.querySelector(".ak-set"); if(inn) $("akPrepSlot").appendChild(inn); if(old) old.parentNode.removeChild(old); if(qc){ $("akQcSlot").appendChild(qc); qc.classList.add("ak-set-in"); } })();
       document.querySelector("#akCard .ak-next").addEventListener("click",function(){ if(step<S.length-1){ step++; render(); } });
       document.querySelector("#akCard .ak-prev").addEventListener("click",function(){ if(step>0){ step--; render(); } });
