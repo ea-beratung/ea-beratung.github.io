@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 06:10";</script>
+window.TEA_VER="23.12. 06:40";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3698,6 +3698,17 @@ body:not(.dp-sp) .dp-sttr{display:none}
 #pyStage.py-sb .py-l{opacity:.3;transition:opacity .5s}
 @keyframes pySb{from{opacity:0;transform:translateY(-50%) scale(.7)}to{opacity:1;transform:translateY(-50%) scale(1)}}
 .ak-set-in{display:flex;flex-direction:column;gap:8px}.ak-set-in label:has(#akVasp){order:-1;background:#FFF8EA;border:1.5px solid #D9BC7E;border-radius:12px;padding:9px 12px}
+#flowBar{display:none!important}
+#flowMk{position:fixed;left:0;top:0;width:0;height:0;z-index:401}
+#flowMk .fm{all:unset;position:fixed;transform:translateY(-50%);cursor:pointer;display:flex;align-items:center;gap:7px;font:600 12px Inter,system-ui,sans-serif;white-space:nowrap;padding:4px 8px;border-radius:99px;transition:background .2s}
+#flowMk .fm[style*="bottom"]{transform:none}
+#flowMk .fm:hover{background:rgba(142,108,56,.08)}
+#flowMk .fm i{width:9px;height:9px;transform:rotate(45deg);border-radius:2px;flex:none}
+#flowMk .fm.nx{color:#8E6C38}#flowMk .fm.nx i{border:2px solid #8E6C38;background:#FFF3D6}
+#flowMk .fm.pv,#flowMk .fm.end{color:#B5A587}#flowMk .fm.pv i,#flowMk .fm.end i{border:1.5px solid #CDBB98;background:transparent}
+#flowMk .fm-gap,#flowMk .fm-sp{display:none}
+@media(max-width:800px){#flowMk .fm span{display:none}}
+body.flow-on .ak-card.full{padding-bottom:28px!important}
 </style>
 </head>
 <body>
@@ -13631,9 +13642,23 @@ var qrcode = function() {
   function card(){ return document.querySelector(".ak-card.full"); }
   function ensureBar(){ if(bar) return bar; bar=document.createElement("div"); bar.id="flowBar"; bar.className="no-print"; document.body.appendChild(bar);
     bar.addEventListener("click",function(e){ var b=e.target.closest("[data-fl]"); if(!b) return; e.stopPropagation(); var a=b.dataset.fl; if(a==="x") stop(); else if(a==="p") step(-1); else if(a==="n") step(1); else goTo(a); }); return bar; }
-  function draw(){ if(!flow){ if(bar) bar.style.display="none"; return; } ensureBar(); bar.style.display="";
+  function draw(){ if(!flow){ if(bar) bar.style.display="none"; place(); return; } ensureBar(); bar.style.display="";
     var L=list(), c=curPg(), i=L.findIndex(function(x){ return x.pg===c; }), pv=L[i-1], nx=L[i+1];
-    bar.innerHTML='<button type="button" data-fl="p" class="nb"'+(pv?'':' disabled')+'>‹<span>'+(pv?pv.t:'')+'</span></button><div class="dots">'+L.map(function(x,k){ return '<button type="button" data-fl="'+x.pg+'" class="'+(k===i?'on':'')+'" title="'+x.t+'"></button>'; }).join("")+'<em>'+(i+1)+' / '+L.length+'</em></div><button type="button" data-fl="n" class="nb nx"'+(nx?'':' disabled')+'><span>'+(nx?nx.t:'Ende')+'</span>›</button><button type="button" data-fl="x" class="xb" title="Vollbild beenden">✕</button>'; }
+    mark(pv,nx); bar.innerHTML='<button type="button" data-fl="p" class="nb"'+(pv?'':' disabled')+'>‹<span>'+(pv?pv.t:'')+'</span></button><div class="dots">'+L.map(function(x,k){ return '<button type="button" data-fl="'+x.pg+'" class="'+(k===i?'on':'')+'" title="'+x.t+'"></button>'; }).join("")+'<em>'+(i+1)+' / '+L.length+'</em></div><button type="button" data-fl="n" class="nb nx"'+(nx?'':' disabled')+'><span>'+(nx?nx.t:'Ende')+'</span>›</button><button type="button" data-fl="x" class="xb" title="Vollbild beenden">✕</button>'; }
+  var mk=null, mkT=null;
+  function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function mark(pv,nx){ if(!mk){ mk=document.createElement("div"); mk.id="flowMk"; mk.className="no-print"; document.body.appendChild(mk);
+      mk.addEventListener("click",function(e){ var b=e.target.closest("[data-fl]"); if(!b) return; e.stopPropagation(); if(b.dataset.fl==="x"){ stop(); return; } step(b.dataset.fl==="p"?-1:1); }); }
+    mk.innerHTML=(pv?'<button type="button" data-fl="p" class="fm pv" title="Zurück zu '+esc(pv.t)+'"><span>'+esc(pv.t)+'</span><i></i></button>':'<b class="fm-sp"></b>')+'<b class="fm-gap"></b>'+(nx?'<button type="button" data-fl="n" class="fm nx" title="Weiter zu '+esc(nx.t)+'"><i></i><span>'+esc(nx.t)+'</span></button>':'<button type="button" data-fl="x" class="fm end"><i></i><span>Ende</span></button>');
+    place(); if(!mkT) mkT=setInterval(place,250); }
+  function place(){ if(!mk) return; if(!flow){ mk.style.display="none"; if(mkT){ clearInterval(mkT); mkT=null; } return; }
+    var c=card(), d=c&&[].slice.call(c.querySelectorAll('.ak-dots,[id$="Dots"]')).filter(function(x){ return x.offsetParent!==null&&x.getBoundingClientRect().width>0; })[0];
+    if(!c&&!document.body.classList.contains("flow-plain")){ mk.style.display="none"; return; }
+    mk.style.display=""; var p=mk.querySelector(".pv"), n=mk.querySelector(".nx,.end");
+    if(d){ var ks=[].slice.call(d.children).filter(function(x){ return x.getBoundingClientRect().width>0; }), r0=d.getBoundingClientRect(), r=ks.length?{left:ks[0].getBoundingClientRect().left,right:ks[ks.length-1].getBoundingClientRect().right,top:r0.top,height:r0.height}:r0, cy=r.top+r.height/2;
+      if(p){ p.style.top=cy+"px"; p.style.left=""; p.style.right=(innerWidth-r.left+12)+"px"; p.style.bottom=""; }
+      if(n){ n.style.top=cy+"px"; n.style.left=(r.right+12)+"px"; n.style.right=""; n.style.bottom=""; } }
+    else { if(p){ p.style.top=""; p.style.bottom="14px"; p.style.right="calc(50% + 10px)"; p.style.left=""; } if(n){ n.style.top=""; n.style.bottom="14px"; n.style.left="calc(50% + 10px)"; n.style.right=""; } } }
   function openFull(){ var b=fullBtn(); document.body.classList.remove("flow-plain"); if(b){ var c=b.closest(".ak-card"); if(!c.classList.contains("full")) b.click(); } else { document.body.classList.add("flow-plain"); document.body.style.overflow=""; } }
   function goTo(pg){ if(pg===curPg()) return; switching=true; var c=card(); if(c){ var b=c.querySelector('[id$="Full"]'); if(b) b.click(); } if(window.teaGo) window.teaGo(pg); setTimeout(function(){ window.scrollTo(0,0); openFull(); switching=false; draw(); },60); }
   function step(d){ var L=list(), i=L.findIndex(function(x){ return x.pg===curPg(); }), t=L[i+d]; if(t) goTo(t.pg); }
@@ -13645,7 +13670,9 @@ var qrcode = function() {
   /* Pfeiltasten am Ende/Anfang einer Seite → nächste/vorige Seite */
   document.addEventListener("keydown",function(e){ if(!flow) return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT") return;
     if(e.key==="Escape"&&document.body.classList.contains("flow-plain")){ stop(); return; }
+    if(e.key==="Escape"){ setTimeout(function(){ if(flow&&!card()&&!switching) stop(); },80); return; }
     if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft") return; var c=card(); if(!c) return;
+    var hk=window.teaNav&&window.teaNav[curPg()]; if(hk){ if(e.key==="ArrowRight"&&hk.end()){ e.preventDefault(); e.stopImmediatePropagation(); step(1); } else if(e.key==="ArrowLeft"&&hk.start()){ e.preventDefault(); e.stopImmediatePropagation(); step(-1); } return; }
     var atEnd=function(sel){ if(!c) return true; var x=c.querySelector(sel); return !x||getComputedStyle(x).visibility==="hidden"||x.offsetParent===null; };
     if(e.key==="ArrowRight"&&atEnd(".ak-next")){ e.preventDefault(); e.stopImmediatePropagation(); step(1); }
     else if(e.key==="ArrowLeft"&&atEnd(".ak-prev")){ e.preventDefault(); e.stopImmediatePropagation(); step(-1); } },true);
@@ -14232,9 +14259,12 @@ var qrcode = function() {
   function vis(){ c.querySelectorAll("[data-vas]").forEach(function(el){ el.style.display=VV[el.dataset.vas]===0?"none":""; }); }
   c.querySelectorAll("[data-vav]").forEach(function(el){ el.checked=VV[el.dataset.vav]!==0; el.addEventListener("change",function(){ VV[el.dataset.vav]=el.checked?1:0; p("tea-va-vis",JSON.stringify(VV)); vis(); }); }); vis();
   function setFull(f){ c.classList.toggle("full",f); fb.textContent=f?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=f?"hidden":""; c.scrollTop=0; }
-  fb.addEventListener("click",function(e){ e.stopPropagation(); var f=!c.classList.contains("full"); setFull(f); if(f){ document.getElementById("vaEd").open=false; show(); } });
+  fb.addEventListener("click",function(e){ var f=!c.classList.contains("full"); setFull(f); if(f){ document.getElementById("vaEd").open=false; show(); } });
   var was=false; new MutationObserver(function(){ var now=document.body.classList.contains("pg-vasp"); if(now&&!was) show(); if(!now&&was&&c.classList.contains("full")) setFull(false); was=now; }).observe(document.body,{attributes:true,attributeFilter:["class"]}); if(document.body.classList.contains("pg-vasp")){ was=true; show(); }
   function secs(){ return [c.querySelector(".ak-head")].concat([].slice.call(c.querySelectorAll(".va-grid,.va-h,.va-combo"))).filter(function(el){ return el&&el.offsetParent!==null; }); }
+  window.teaNav=window.teaNav||{};
+  window.teaNav.vasp={ end:function(){ if(c.classList.contains("va-cv")) return false; var full=c.classList.contains("full"); return full? c.scrollTop+c.clientHeight>=c.scrollHeight-6 : scrollY+innerHeight>=document.documentElement.scrollHeight-6; },
+    start:function(){ if(!c.classList.contains("va-cv")) return false; var l=ST[sl()].filter(function(x){ return rev[x]; }); return !l.length&&(sl()===1||!onN()); } };
   function scrollStep(dir){ var full=c.classList.contains("full"), top0=full?c.getBoundingClientRect().top:0, L=secs(), off=90;
     var ys=L.map(function(el){ return el.getBoundingClientRect().top-top0; }), t=null;
     if(dir>0){ for(var i=0;i<ys.length;i++) if(ys[i]>off+8){ t=ys[i]; break; } if(t===null){ var rest=(full?c.scrollHeight-c.clientHeight-c.scrollTop:document.documentElement.scrollHeight-innerHeight-scrollY); if(rest>4) t=Math.min(rest,innerHeight*.7)+off; } }
