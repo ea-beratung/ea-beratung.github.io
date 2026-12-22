@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 20:50";</script>
+window.TEA_VER="22.12. 21:15";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3462,6 +3462,34 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
 .kz-ib2{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid #C9A96E;background:#FFF8E8;color:#8E6C38;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;vertical-align:middle;margin-left:6px}
 .kz-buv{margin:10px 0 4px;border-radius:14px;padding:10px 14px;background:linear-gradient(90deg,#8E6C38,#B8955A 70%,#D7BC84);color:#fff}.kz-buv small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.9}.kz-buv b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:22px;margin:2px 0}.kz-buv span{font-size:13px;opacity:.95}
 .kz-zat{margin-top:6px}.kz-zat div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #EFE6D4}.kz-zat em{display:inline!important;font-style:normal;font-weight:700;color:#1B1915;font-size:14px;margin:0}.kz-zat .va{border-top:2px solid #B8955A}.kz-zat .va span,.kz-zat .va em{color:#8E6C38;font-weight:800}
+.ug-gn{display:grid;gap:6px}
+.ug-gr{display:grid;grid-template-columns:24px minmax(0,1fr) 110px 132px;gap:10px;align-items:center;border:1.5px solid #EADFCB;border-radius:12px;padding:7px 10px;background:#FFFDF8;opacity:.75}
+.ug-gr.on{opacity:1;border-color:#C9A96E}.ug-gr input[type=checkbox]{width:17px;height:17px;accent-color:#8E6C38}
+.ug-gr .n{font-size:14px;font-weight:600}.ug-gr .n small{color:var(--ink-faint);font-weight:500;margin-left:4px}.ug-gr .n .fz{display:block;margin:2px 0 0}
+.ug-gr .fz input{width:60px;font:inherit;border:1px solid #D9C39A;border-radius:6px;padding:1px 5px;text-align:right}
+.ug-gr .t{font:inherit;border:1px solid #D9C39A;border-radius:8px;padding:4px 8px;width:70%}
+.ug-gr .b{font:700 14px Inter,system-ui,sans-serif;border:1.5px solid #D9C39A;border-radius:9px;padding:6px 8px;text-align:right;width:100%;box-sizing:border-box}
+.ug-gr .u{display:flex;border:1.5px solid #D9C39A;border-radius:999px;overflow:hidden;font-size:12.5px}.ug-gr .u i{flex:1;text-align:center;padding:5px 0;font-style:normal;cursor:pointer}.ug-gr .u i.on{background:#F6EEDD;color:#8E6C38;font-weight:700}
+@media(max-width:800px){.ug-gr{grid-template-columns:24px 1fr;}.ug-gr .b,.ug-gr .u{grid-column:2}}
+#ugGain:hover rect:first-child{filter:brightness(1.05)}
+.ug-go{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(251,248,242,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .25s;cursor:default}
+.ug-go.in{opacity:1}
+.ug-go .ugc-p{position:relative;width:min(1180px,90%);max-height:94%;overflow:auto;background:#FFFDF9;border:1.5px solid #D9C39A;border-radius:28px;box-shadow:0 24px 70px rgba(27,25,21,.22);padding:clamp(16px,2.6vw,34px) clamp(16px,3vw,44px);text-align:center;transform:translateY(24px);transition:transform .35s cubic-bezier(.2,.9,.25,1.1)}
+.ug-go.in .ugc-p{transform:none}
+.ug-go .ugc-x{position:absolute;top:14px;right:18px;border:0;background:none;font-size:20px;color:#8E6C38;cursor:pointer}
+.ug-go .ugc-e{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8E6C38}
+.ug-go .ugc-big{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,26px);margin-top:4px}
+.ug-go .ugc-big span{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(44px,7vw,92px);line-height:1.05;background:linear-gradient(90deg,#7A5A26,#D7BC84 50%,#8E6C38);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ug-go svg.ugc-cs{position:static!important;inset:auto!important;width:clamp(38px,4.6vw,64px)!important;height:auto!important}.ug-go>svg{width:0!important;height:0!important}.ug-go .ugc-mir{transform:scaleX(-1)}
+.ug-go .ugc-sub{color:#6B6358;font-size:clamp(13px,1.3vw,17px);margin-bottom:clamp(10px,1.8vw,22px)}
+.ug-go .ugc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(10px,1.6vw,22px);text-align:left}
+.ug-go .ugc-c{border:1.5px solid #E6DCC8;border-radius:20px;padding:clamp(12px,1.4vw,18px) clamp(14px,1.6vw,22px);background:#fff}
+.ug-go .ugc-c h3{margin:0 0 6px;font:800 12px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}.ug-go .ugc-c.ugc-s h3{color:#3F7F55}.ug-go .ugc-c.ugc-g h3{color:#8E6C38}
+.ug-go .ugc-r{display:flex;align-items:center;gap:12px;padding:clamp(7px,1vw,11px) 0;border-top:1px solid #EFE6D4;font-size:clamp(14px,1.3vw,16.5px)}.ug-go .ugc-r i{font-style:normal;font-size:20px;width:26px}.ug-go .ugc-r span{flex:1}.ug-go .ugc-r small{display:block;color:#9A928A;font-size:12.5px}
+.ug-go .ugc-r b{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(18px,1.8vw,22px);text-align:right;white-space:nowrap}.ug-go .ugc-r b em{display:block;font:600 11px Inter,system-ui,sans-serif;color:#9A928A;font-style:normal}
+.ug-go .ugc-c.ugc-s .ugc-r b{color:#3F7F55}.ug-go .ugc-c.ugc-g .ugc-r b{color:#8E6C38}
+.ug-go .ugc-sum{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:10px;border-top:2px solid;font-weight:800;font-size:14px}.ug-go .ugc-c.ugc-s .ugc-sum{color:#3F7F55;border-color:#3F7F55}.ug-go .ugc-c.ugc-g .ugc-sum{color:#8E6C38;border-color:#B8955A}
+.ug-go .ugc-fn{margin-top:12px;font-size:11px;color:#9A928A}
 </style>
 </head>
 <body>
@@ -3645,6 +3673,7 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
       <div class="ug-g"><div class="ug-h">Fundament – was ist abgesichert?</div><div class="ug-chk" id="ugF"></div></div>
       <div class="ug-g"><div class="ug-h">Vermögen – was spart er/sie schon? <small>leer lassen = noch offen</small></div>
         <div class="ug-rows" id="ugR"></div></div>
+      <div class="ug-g"><div class="ug-h">Gespart &amp; geschenkt <small>nur anhaken, was zutrifft – Betrag rein, fertig</small></div><div class="ug-gn" id="ugGn"></div></div>
       <div class="ug-g ug-rd"><div class="ug-h">Rendite fürs Depot</div><div class="ug-chips" id="ugRd"></div><small>Bausparen und Kontenmanager werden ohne Zins gerechnet.</small></div>
     </div>
   </details>
@@ -13465,7 +13494,8 @@ var qrcode = function() {
 <script>(function(){ var b=document.getElementById("ctBtn"), d=document.getElementById("rlSet"); if(!b||!d) return; var w=document.createElement("div"); w.className="rl-ctw"; w.appendChild(b); d.appendChild(w); })();</script>
 <script>(function(){
   var K="tea-ug-v1", $=function(i){ return document.getElementById(i); };
-  var D={f:{vsp:0,kv:0,bu:0},km:{r:"",j:2},dp:{r:"",e:"",j:12},bs:{r:"",j:7},vo:{k:"",j:30},rd:6};
+  var D={f:{vsp:0,kv:0,bu:0},km:{r:"",j:2},dp:{r:"",e:"",j:12},bs:{r:"",j:7},vo:{k:"",j:30},rd:6,g:{}};
+  var GL=[["pkv","🩺","Wechsel in die PKV","weniger Beitrag als vorher","m","s"],["kmg","💳","Kontenmanager","automatisch gespart","m","s"],["avd","🏛","Altersvorsorgedepot","Zulage vom Staat","j","g"],["bsp","🏠","Bausparen","Prämie vom Staat","j","g"],["stb","🧾","Basisrente","mehr Steuer zurück","j","g"],["own","＋","Eigene Zeile","","m","s"]];
   var V; try{ V=JSON.parse(localStorage.getItem(K))||{}; }catch(e){ V={}; }
   function m(a,b){ for(var k in b){ if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])){ a[k]=a[k]||{}; m(a[k],b[k]); } else if(!(k in a)) a[k]=b[k]; } return a; }
   V=m(V,D); if(V.vo&&("r" in V.vo)) delete V.vo.r;
@@ -13474,6 +13504,10 @@ var qrcode = function() {
   var RL=[["km","Kontenmanager","Kurzfristig"],["dp","Depot","Mittelfristig"],["bs","Bausparen","Mittelfristig"],["vo","Vorsorge","Langfristig"]];
   function num(x){ x=String(x||"").replace(/\./g,"").replace(",","."); var n=parseFloat(x); return isFinite(n)&&n>0?n:0; }
   function fmt(n){ return Math.round(n).toLocaleString("de-DE")+" €"; }
+  function gI(k){ var o=(V.g||{})[k]||{}, d=GL.filter(function(x){ return x[0]===k; })[0]; return {on:!!o.on&&num(o.b)>0,b:num(o.b),u:o.u||d[4],f:num(o.f),t:(o.t||"").trim()}; }
+  function gList(){ return GL.map(function(d){ var o=gI(d[0]); return {k:d[0],ic:d[1],n:d[0]==="own"?(o.t||"Sonstiges"):d[2],sub:d[0]==="own"?"":d[3],grp:d[5],b:o.b,u:o.u,f:o.f,on:o.on,y:o.u==="m"?o.b*12:o.b}; }).filter(function(x){ return x.on; }); }
+  function gTot(){ return gList().reduce(function(a,x){ return a+x.y; },0); }
+  function esc2(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
   function fv(k){ var o=V[k], r=num(o.r), j=num(o.j); if(k==="vo") return num(o.k); if(k==="dp"){ var e=num(o.e); if((!r&&!e)||!j) return 0; var i=(V.rd||6)/1200, n=12*j; return (r?r*((Math.pow(1+i,n)-1)/i):0)+e*Math.pow(1+i,n); } if(!r||!j) return 0; return r*12*j; }
   function form(){
     $("ugF").innerHTML=FL.map(function(f){ return '<span data-f="'+f[0]+'" class="'+(V.f[f[0]]?"on":"")+'">'+f[1]+' <small style="opacity:.6">'+f[2]+'</small></span>'; }).join("");
@@ -13482,12 +13516,20 @@ var qrcode = function() {
         : k==="dp"? f("r","€ / Monat")+f("e","€ einmalig")+f("j","Jahre","")
         : f("r","€ / Monat")+f("j","Jahre","");
       return '<div class="ug-row'+(fv(k)>0?" on":"")+'" data-k="'+k+'"><em>'+r[2]+'</em><b>'+r[1]+'</b>'+body+'</div>'; }).join("");
+    $("ugGn").innerHTML=GL.map(function(d){ var o=(V.g||{})[d[0]]||{}, u=o.u||d[4]; return '<div class="ug-gr'+(o.on?" on":"")+'" data-g="'+d[0]+'"><label class="ck"><input type="checkbox" data-gc'+(o.on?" checked":"")+'></label><span class="n">'+d[1]+' '+(d[0]==="own"?'<input class="t" data-gt placeholder="Eigene Zeile, z. B. Kfz günstiger" value="'+esc2(o.t||"")+'">':d[2]+' <small>'+d[3]+'</small>')+(d[0]==="kmg"?'<small class="fz">gefühlt nur <input data-gf inputmode="decimal" value="'+(o.f||"")+'" placeholder="–"> €</small>':'')+'</span><input class="b" data-gb inputmode="decimal" value="'+(o.b||"")+'" placeholder="€"><span class="u"><i data-gu="m" class="'+(u==="m"?"on":"")+'">Monat</i><i data-gu="j" class="'+(u==="j"?"on":"")+'">Jahr</i></span></div>'; }).join("");
     $("ugRd").innerHTML=[4,6,8].map(function(x){ return '<span data-rd="'+x+'" class="'+(V.rd==x?"on":"")+'">'+x+' %</span>'; }).join("");
   }
   var T=null;
   function bind(){
     $("ugF").addEventListener("click",function(e){ var t=e.target.closest("[data-f]"); if(!t) return; V.f[t.dataset.f]=V.f[t.dataset.f]?0:1; t.classList.toggle("on"); save(); draw(false); });
     $("ugRd").addEventListener("click",function(e){ var t=e.target.closest("[data-rd]"); if(!t) return; V.rd=+t.dataset.rd; save(); form(); draw(false); });
+    var gUp=function(row){ V.g=V.g||{}; var k=row.dataset.g, o=V.g[k]=V.g[k]||{}; return o; };
+    $("ugGn").addEventListener("input",function(e){ var t=e.target, row=t.closest("[data-g]"); if(!row) return; var o=gUp(row);
+      if(t.hasAttribute("data-gb")){ o.b=t.value; if(num(t.value)>0&&!o.on){ o.on=true; row.querySelector("[data-gc]").checked=true; } }
+      else if(t.hasAttribute("data-gf")) o.f=t.value; else if(t.hasAttribute("data-gt")) o.t=t.value; else if(t.hasAttribute("data-gc")) o.on=t.checked;
+      row.classList.toggle("on",!!o.on); save(); clearTimeout(T); T=setTimeout(function(){ draw(false); },250); });
+    $("ugGn").addEventListener("change",function(e){ var t=e.target; if(!t.hasAttribute("data-gc")) return; var row=t.closest("[data-g]"), o=gUp(row); o.on=t.checked; row.classList.toggle("on",o.on); save(); draw(false); });
+    $("ugGn").addEventListener("click",function(e){ var t=e.target.closest("[data-gu]"); if(!t) return; var row=t.closest("[data-g]"), o=gUp(row); o.u=t.dataset.gu; [].forEach.call(row.querySelectorAll("[data-gu]"),function(x){ x.classList.toggle("on",x===t); }); save(); draw(false); });
     $("ugR").addEventListener("input",function(e){ var t=e.target, row=t.closest("[data-k]"); if(!row) return; V[row.dataset.k][t.dataset.i]=t.value; row.classList.toggle("on",fv(row.dataset.k)>0); save(); clearTimeout(T); T=setTimeout(function(){ draw(false); },250); });
   }
   function coin(x,y,r,cl,dl){ return '<g class="'+cl+'" style="animation-delay:'+dl+'s"><ellipse cx="'+x+'" cy="'+(y+7)+'" rx="'+r+'" ry="'+(r*.32)+'" fill="#8A6629"/><rect x="'+(x-r)+'" y="'+y+'" width="'+(2*r)+'" height="7" fill="url(#ugCv)"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*.32)+'" fill="url(#ugCt)" stroke="#B58C42" stroke-width=".8"/></g>'; }
@@ -13543,12 +13585,31 @@ var qrcode = function() {
       h+='</g>';
     });
     [[160,330],[1290,300],[470,420],[960,330],[1330,600],[110,600]].forEach(function(p,i){ h+=star(p[0],p[1],8+i%3*6); });
-    h+='<text x="720" y="884" text-anchor="middle" font-family="Inter,Arial" font-size="11" fill="#9A8C74">Modellrechnung: Depot mit '+(V.rd||6)+' % p. a., Vorsorge laut Hochrechnung des Angebots, Bausparen und Kontenmanager ohne Zins. Keine Garantie – Werte können schwanken, Kapitalverlust ist möglich. Maßgeblich sind die Produktinformationen.</text>';
-    svg.innerHTML=h; svg.classList.toggle("ug-a",!!anim);
+    var GT=gTot(), GLs=gList(), H=GT>0?1010:900;
+    if(GT>0){ var by=872, bx=150, bw=1140, bh=104, gd=(anim?5.3:0).toFixed(2);
+      h+='<g id="ugGain" class="'+(anim?'ug-card':'')+'" style="animation-delay:'+gd+'s;cursor:pointer"><g filter="url(#ugSh)"><rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="24" fill="url(#ugBar)"/></g><rect x="'+(bx+2)+'" y="'+(by+2)+'" width="'+(bw-4)+'" height="'+(bh/2)+'" rx="22" fill="#fff" opacity=".10"/>';
+      for(var q=0;q<5;q++) h+=coin(bx+52+(q%2)*1.5,by+82-q*9,26,"",0); for(var q2=0;q2<3;q2++) h+=coin(bx+104,by+86-q2*9,22,"",0);
+      h+='<text x="'+(bx+142)+'" y="'+(by+38)+'" font-family="Inter,Arial" font-size="12" font-weight="800" letter-spacing="2.6" fill="#FFF3CF">SCHON GEWONNEN</text><text x="'+(bx+140)+'" y="'+(by+80)+'" font-family="\'Source Serif 4\',Georgia,serif" font-size="38" font-weight="700" fill="#fff">+ '+fmt(GT)+' <tspan font-size="22" font-weight="600">im Jahr</tspan></text>';
+      var cx0=bx+470, cx=cx0, cy=by+19, cmax=bx+bw-146;
+      var SN={pkv:"PKV",kmg:"Kontenmanager",avd:"AVD-Zulage",bsp:"Bausparen",stb:"Steuer zurück"}; GLs.forEach(function(x){ var tx=(SN[x.k]||x.n)+' '+(x.k==="pkv"||(x.grp==="s"&&x.k==="own")?"−":"+")+fmt(x.b)+(x.u==="m"?"/Mon.":"/Jahr"), w=Math.round(tx.length*6.9+24); if(cx+w>cmax){ cx=cx0; cy+=34; } if(cy>by+60) return; h+='<rect x="'+cx+'" y="'+cy+'" width="'+w+'" height="27" rx="13.5" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".5"/><text x="'+(cx+13)+'" y="'+(cy+18.5)+'" font-family="Inter,Arial" font-size="12.5" font-weight="600" fill="#fff">'+esc2(tx)+'</text>'; cx+=w+8; });
+      h+='<rect x="'+(bx+bw-132)+'" y="'+(by+bh/2-18)+'" width="112" height="36" rx="18" fill="#fff"/><text x="'+(bx+bw-76)+'" y="'+(by+bh/2+5)+'" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="800" fill="#8E6C38">Ansehen →</text></g>';
+      h=h.replace('</defs>','<linearGradient id="ugBar" x1="0" x2="1"><stop offset="0" stop-color="#7A5A26"/><stop offset=".55" stop-color="#B8955A"/><stop offset="1" stop-color="#DCC189"/></linearGradient></defs>'); }
+    h+='<text x="720" y="'+(H-16)+'" text-anchor="middle" font-family="Inter,Arial" font-size="11" fill="#9A8C74">Modellrechnung: Depot mit '+(V.rd||6)+' % p. a., Vorsorge laut Hochrechnung des Angebots, Bausparen und Kontenmanager ohne Zins. Keine Garantie – Werte können schwanken, Kapitalverlust ist möglich. Maßgeblich sind die Produktinformationen.</text>';
+    svg.setAttribute("viewBox","0 0 1440 "+H); $("ugStage").style.aspectRatio="1440/"+H; svg.innerHTML=h; svg.classList.toggle("ug-a",!!anim);
     clearInterval(cntT);
     if(anim&&tot>0){ var el=svg.querySelector("#ugTot"), t1=Date.now()+3600, dur=1400;
       cntT=setInterval(function(){ var p=(Date.now()-t1)/dur; if(p<0) return; if(p>=1){ p=1; clearInterval(cntT); boom(); } el.textContent=fmt(tot*(1-Math.pow(1-p,3))); },40); }
   }
+  function gOpen(){ var st=$("ugStage"), L=gList(), T2=gTot(); if(!L.length) return; var o=$("ugGo"); if(o) o.remove(); o=document.createElement("div"); o.id="ugGo"; o.className="ug-go";
+    var col=function(g,tt){ var A=L.filter(function(x){ return x.grp===g; }); if(!A.length) return ''; var m=A.filter(function(x){ return x.u==="m"; }).reduce(function(a,x){ return a+x.b; },0), y=A.reduce(function(a,x){ return a+x.y; },0);
+      return '<div class="ugc-c ugc-'+g+'"><h3>'+tt+'</h3>'+A.map(function(x){ return '<div class="ugc-r"><i>'+x.ic+'</i><span>'+esc2(x.n)+'<small>'+(x.k==="kmg"&&x.f?'spüren tust du nur '+fmt(x.f)+' – gespart werden '+fmt(x.b):esc2(x.sub))+'</small></span><b>'+fmt(x.b)+'<em>'+(x.u==="m"?"im Monat":"im Jahr")+'</em></b></div>'; }).join("")+'<div class="ugc-sum"><span>'+(m&&m*12!==y?fmt(m)+' im Monat · ':'')+'zusammen</span><span>'+fmt(y)+' im Jahr</span></div></div>'; };
+    var cs='<svg viewBox="0 0 70 80" class="ugc-cs">'+[0,1,2,3,4,5].map(function(j){ var y=66-j*9; return '<ellipse cx="35" cy="'+(y+6)+'" rx="28" ry="9" fill="#8A6629"/><rect x="7" y="'+y+'" width="56" height="6" fill="url(#ugCv2)"/><ellipse cx="35" cy="'+y+'" rx="28" ry="9" fill="url(#ugCt2)" stroke="#B58C42" stroke-width=".8"/>'; }).join("")+'</svg>';
+    o.innerHTML='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ugCv2" x1="0" x2="1"><stop offset="0" stop-color="#8A6629"/><stop offset=".3" stop-color="#E8C977"/><stop offset=".5" stop-color="#FFF3CF"/><stop offset=".7" stop-color="#D3AD5B"/><stop offset="1" stop-color="#7E5E2A"/></linearGradient><linearGradient id="ugCt2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4D2"/><stop offset="1" stop-color="#D8B464"/></linearGradient></defs></svg><div class="ugc-p"><button type="button" class="ugc-x" aria-label="Schließen">✕</button><small class="ugc-e">Schon gewonnen</small><div class="ugc-big">'+cs+'<span id="ugGoN">0 €</span>'+cs.replace('class="ugc-cs"','class="ugc-cs ugc-mir"')+'</div><div class="ugc-sub">mehr für dich – jedes Jahr</div><div class="ugc-cols">'+col("s","Gespart")+col("g","Vom Staat geschenkt")+'</div><div class="tea-fp ugc-fn">Werte laut Unterlagen. Kontenmanager = Geld, das jetzt automatisch gespart wird. Zulagen und Steuererstattung hängen von der persönlichen Situation ab.</div></div>';
+    st.appendChild(o); requestAnimationFrame(function(){ o.classList.add("in"); });
+    var el=$("ugGoN"), t0=Date.now(); (function f(){ var p=Math.min(1,(Date.now()-t0)/1300); el.textContent=fmt(T2*(1-Math.pow(1-p,3))); if(p<1&&el.isConnected) requestAnimationFrame(f); })();
+    o.addEventListener("click",function(e){ e.stopPropagation(); if(e.target===o||e.target.classList.contains("ugc-x")) gClose(); }); }
+  function gClose(){ var o=$("ugGo"); if(o) o.remove(); }
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&$("ugGo")) gClose(); if((e.key==="ArrowRight"||e.key===" ")&&document.body.classList.contains("pg-ug")&&!$("ugGo")&&gTot()>0&&!/INPUT|TEXTAREA/.test(e.target.tagName)){ e.preventDefault(); gOpen(); } });
   function boom(){ var st=$("ugStage"); if(!st) return; var c=["#C9A24E","#F3D88E","#8E6C38","#2F7A4F","#E8C977"]; for(var i=0;i<60;i++){ var s=document.createElement("i"); s.className="ug-cf"; s.style.left=(Math.random()*100)+"%"; s.style.background=c[i%c.length]; s.style.animationDelay=(Math.random()*.5)+"s"; st.appendChild(s); (function(s){ setTimeout(function(){ s.remove(); },3400); })(s); } }
   function show(){ document.body.classList.add("pg-ug"); [].forEach.call(document.querySelectorAll(".pgtabs button[data-pg]"),function(b){ b.classList.toggle("on",b.dataset.pg==="ug"); }); var hp=$("hdPg"); if(hp) hp.textContent="Das haben wir schon umgesetzt"; draw(true); window.scrollTo(0,0); }
   function init(){
@@ -13559,7 +13620,7 @@ var qrcode = function() {
       else document.body.classList.remove("pg-ug"); },true);
     var og=window.teaGo; if(og){ window.teaGo=function(p,n){ if(p==="ug"){ og("em",n); show(); return; } document.body.classList.remove("pg-ug"); return og(p,n); }; }
     $("ugReplay").onclick=function(){ draw(true); };
-    $("ugStage").addEventListener("click",function(){ draw(true); });
+    $("ugStage").addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#ugGain")){ gOpen(); return; } if(e.target.closest&&e.target.closest("#ugGo")) return; draw(true); });
     $("ugFull").onclick=function(){ var st=$("ugStage"); try{ (st.requestFullscreen||st.webkitRequestFullscreen).call(st); }catch(e){} setTimeout(function(){ draw(true); },300); };
     if(location.hash==="#ug"&&document.body.classList.contains("tm-serv")) setTimeout(function(){ window.teaGo("ug"); },300);
   }
