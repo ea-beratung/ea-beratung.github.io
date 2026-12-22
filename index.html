@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 02:05";</script>
+window.TEA_VER="23.12. 02:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3610,6 +3610,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
 .gmc-top{opacity:0;animation:kiUp .5s .2s ease forwards}.gmc-p{stroke-dashoffset:200;animation:gmcP .8s .7s ease forwards;opacity:0}.gmc-p.p1{stroke-dasharray:7 7}.gmc-p.p2{stroke-dasharray:200}
 @keyframes gmcP{from{opacity:1;stroke-dashoffset:200}to{opacity:1;stroke-dashoffset:0}}
 .gmc-l{opacity:0;animation:kiUp .5s 1.3s ease forwards}.gmc-r{opacity:0;animation:kiUp .5s 1.7s ease forwards}.gmc-ok{opacity:0;animation:kiUp .4s 2.3s ease forwards}
+.zp-top{margin:0 auto 4px}
 </style>
 </head>
 <body>
@@ -6574,7 +6575,7 @@ setTopic(topic);
        html:function(){ var x=st.basx, rL=v.aBasis>0?v.aBasis:x.rN, tot=rL+x.ent, pot=function(lab,cls){ return '<svg viewBox="0 0 220 200" class="zp-pot '+cls+'"><defs><linearGradient id="zpG'+cls+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9824A"/><stop offset=".5" stop-color="#D2B07A"/><stop offset="1" stop-color="#A9824A"/></linearGradient></defs><ellipse cx="110" cy="22" rx="100" ry="16" fill="#EFE5D2" stroke="#B8955A" stroke-width="3"/><path d="M12 24 L34 176 Q36 192 56 192 L164 192 Q184 192 186 176 L208 24 Q110 46 12 24 Z" fill="url(#zpG'+cls+')"/><text x="110" y="118" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="30" font-weight="700" fill="#fff">'+lab+'</text></svg>'; };
          var fld=function(k,val,ph){ return '<label class="zp-in"><input data-zz="'+k+'" inputmode="decimal" value="'+(v[k]>0?fmtNum.format(v[k]):'')+'" placeholder="'+ph+'"><em>€</em></label>'; };
          return '<div class="gs-c bs2 zz zp"><div class="zp-h"><div class="gs-eb">Schicht 1 · Basisrente + Depot</div><div class="zp-t">Rente <span>2:1</span></div><p>Zwei Fliegen mit einer Klappe: lebenslange Rente – plus Kapital, das der Staat dir aufbaut.</p></div>'+
-           '<div class="zp-g"><div class="zp-c" data-st="1">'+pot("Basisrente","a")+'<div class="zp-r"><span>mtl. Rente</span><b>'+E(rL)+'</b></div>'+
+           '<div class="zp-g"><div class="zp-c" data-st="1"><div class="bv-top zp-top"><b>'+E(x.bc)+'</b><span>mtl. Beitrag</span><i></i></div>'+pot("Basisrente","a")+'<div class="zp-r"><span>mtl. Rente</span><b>'+E(rL)+'</b></div>'+
              '<div class="zp-sm" data-st="2"><div><span>Investition im Jahr</span><b>'+E(x.bc*12)+'</b></div><div><span>Steuerrückerstattung im Jahr</span><b class="g">'+E(x.refM*12)+'</b></div></div></div>'+
            '<div class="zp-ar" data-st="3"><svg viewBox="0 0 200 90"><path d="M10 70 C 60 10, 140 10, 185 52" fill="none" stroke="#B8955A" stroke-width="9" stroke-linecap="round"/><polygon points="170,30 196,58 162,62" fill="#B8955A"/></svg><div class="zp-rv"><b>'+E(x.refM)+'</b><span>mtl. Reinvestition der Steuerrückerstattung</span>'+(x.refM>0?'':'<div class="zp-need no-print">Einkommen fehlt – bitte in der Vorbereitung eintragen.</div>')+'</div></div>'+
            '<div class="zp-c" data-st="4">'+pot("Depot","b")+'<div class="zp-r"><span>Kapital mit '+v.ret+' <button type="button" class="zp-i" data-spx="1" title="Wie entwickelt sich ein Depot langfristig?">i</button></span><b class="g">'+E(x.fv)+'</b></div></div>'+
