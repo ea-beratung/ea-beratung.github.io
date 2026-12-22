@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 01:25";</script>
+window.TEA_VER="23.12. 01:35";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3598,6 +3598,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
 .bkk-lim small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8E6C38}.bkk-lim b{font-family:"Source Serif 4",Georgia,serif;font-size:28px;color:#1B1915}
 .bkk-req{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;max-width:980px;margin:14px auto 0;font-size:13px}.bkk-req b{width:100%;text-align:center;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#8E6C38}.bkk-req span{border:1px solid #E2D3B5;border-radius:999px;padding:4px 10px;background:#fff}
 @media(max-width:800px){.bkk-steps{grid-template-columns:1fr}}
+.wz-amt input{width:100%!important;max-width:100%!important}.wz-amt input.txt{font-size:clamp(26px,2.8vw,38px)!important}
 </style>
 </head>
 <body>
@@ -3701,7 +3702,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
       <button type="button" class="wz-add no-print" id="wzAdd">+ Wunsch hinzufügen</button>
       <div class="wz-sug no-print"><span>Schnell hinzufügen:</span><div id="wzSug"></div></div></div>
     <div class="wz-side">
-      <div class="wz-goal"><small>Dein wichtigstes Ziel</small><div class="wz-amt"><input id="wzAmt" inputmode="decimal" placeholder="0"><span>€</span></div><input id="wzAmtT" class="wz-amtt" placeholder="z. B. im Monat – auch im Ruhestand richtig „leben“"></div>
+      <div class="wz-goal"><small>Dein wichtigstes Ziel</small><div class="wz-amt"><input id="wzAmt" placeholder="z. B. 3.000 € oder: eigenes Haus" autocomplete="off"></div><input id="wzAmtT" class="wz-amtt" placeholder="z. B. im Monat – auch im Ruhestand richtig „leben“"></div>
       <div class="wz-exp"><i>💡</i><b>Welche Erwartungshaltung hast du heute?</b><textarea id="wzExp" rows="5" placeholder="Hier eintragen …"></textarea></div>
     </div>
   </div>
@@ -9431,11 +9432,11 @@ module.exports = QRCode;
         [].forEach.call($("wzList").querySelectorAll("input"),function(inp){ inp.addEventListener("input",function(){ d.items[+inp.dataset.i][+inp.dataset.f]=inp.value; inp.setAttribute("value",inp.value); save(); var f=d.items.filter(function(x){ return (x[0]||"").trim(); }).length; $("wzSug").parentNode.style.display = f>=4 ? "none" : ""; }); inp.addEventListener("change",draw); });
         [].forEach.call($("wzList").querySelectorAll("[data-x]"),function(b){ b.addEventListener("click",function(){ d.items.splice(+b.dataset.x,1); save(); draw(); }); });
         [].forEach.call($("wzSug").querySelectorAll("[data-s]"),function(b){ b.addEventListener("click",function(){ var sg=SUG.filter(function(x){return x[0]===b.dataset.s;})[0], e=-1; d.items.forEach(function(x,i){ if(e<0 && !x[0] && !x[1]) e=i; }); if(e<0) d.items.push([sg[0],sg[1]]); else d.items[e]=[sg[0],sg[1]]; save(); draw(); }); });
-        $("wzAmt").value=d.amt?fmtNum.format(d.amt):""; fitAmt(); $("wzAmtT").value=d.amtT; $("wzExp").value=d.exp; }
-      function fitAmt(){ var el=$("wzAmt"); el.style.width=Math.max(2,(el.value||el.placeholder).length+0.6)+"ch"; }
+        $("wzAmt").value=d.amt==null?"":String(typeof d.amt==="number"?fmtNum.format(d.amt):d.amt); fitAmt(); $("wzAmtT").value=d.amtT; $("wzExp").value=d.exp; }
+      function fitAmt(){ var el=$("wzAmt"); el.classList.toggle("txt",!/^[\d.,\s€]*$/.test(el.value)||!el.value); }
       $("wzAmt").addEventListener("input",fitAmt);
       $("wzAdd").addEventListener("click",function(){ d.items.push(["",""]); save(); draw(); var l=$("wzList").querySelectorAll("input.t"); l[l.length-1].focus(); });
-      $("wzAmt").addEventListener("change",function(){ d.amt=parseDe($("wzAmt").value)||""; save(); $("wzAmt").value=d.amt?fmtNum.format(d.amt):""; fitAmt(); });
+      $("wzAmt").addEventListener("change",function(){ var v=$("wzAmt").value.trim(); if(/^\d[\d.]*(,\d+)?$/.test(v)){ var n=parseDe(v); v=n?fmtNum.format(n):v; } d.amt=v; save(); $("wzAmt").value=v; fitAmt(); });
       $("wzAmtT").addEventListener("input",function(){ d.amtT=$("wzAmtT").value; save(); });
       $("wzExp").addEventListener("input",function(){ d.exp=$("wzExp").value; save(); });
       $("wzNew").addEventListener("click",function(){ if(!confirm("Alle Wünsche & Ziele leeren?")) return; d={items:[["",""],["",""],["",""]],amt:"",amtT:"",exp:""}; save(); draw(); });
