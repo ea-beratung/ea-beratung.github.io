@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 01:35";</script>
+window.TEA_VER="23.12. 01:45";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3599,6 +3599,9 @@ body:not(.dp-sp) .dp-sttr{display:none}
 .bkk-req{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;max-width:980px;margin:14px auto 0;font-size:13px}.bkk-req b{width:100%;text-align:center;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#8E6C38}.bkk-req span{border:1px solid #E2D3B5;border-radius:999px;padding:4px 10px;background:#fff}
 @media(max-width:800px){.bkk-steps{grid-template-columns:1fr}}
 .wz-amt input{width:100%!important;max-width:100%!important}.wz-amt input.txt{font-size:clamp(26px,2.8vw,38px)!important}
+#kzCard.full .kz-story{min-height:calc(100vh - 190px);display:flex;flex-direction:column;justify-content:center}#kzCard.full .kz-story>*{zoom:1.15}#kzCard.full #kzPrep,#kzCard.full .kz-fn{display:none!important}#kzCard.full #kzSol{zoom:1.08}
+#kzCard.full #kzSol{max-width:1280px;margin:0 auto}
+#kzCard.full .ak-head .lb-g{display:none}
 </style>
 </head>
 <body>
@@ -3830,7 +3833,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
 </section></section>
 <section class="wrap kz-sec"><section class="card ak-card" id="kzCard">
   <div class="ak-head"><div><div class="eyebrow">Das KIDZ-Konzept</div><h2 id="kzH">Für euer Kind</h2></div>
-    <div class="ak-hbtn no-print"><label class="lb-g">Kind <input id="kzName" placeholder="Name" style="width:110px;text-align:left"></label><label class="lb-g">Alter <input id="kzAge" inputmode="decimal" value="3"></label><button class="btn ghost" type="button" id="kzNotes">Sprechzettel</button></div></div>
+    <div class="ak-hbtn no-print"><label class="lb-g">Kind <input id="kzName" placeholder="Name" style="width:110px;text-align:left"></label><label class="lb-g">Alter <input id="kzAge" inputmode="decimal" value="3"></label><button class="btn ghost" type="button" id="kzNotes">Sprechzettel</button><button class="btn" type="button" id="kzFull">▶ Vollbild</button></div></div>
   <details class="ak-prep no-print" id="kzPrep"><summary>⚙ Einstellungen</summary>
     <div class="kz-prepg"><div><b>Gesundheit</b><label><input type="checkbox" data-pp="sta"> PlanStationär</label><label><input type="checkbox" data-pp="jun"> PlanJunior</label><label><input type="checkbox" data-pp="amb"> PlanAmbulant</label></div>
     <div><b>Vermögensaufbau</b><label><input type="radio" name="kzO" data-po="1"> Möglichkeit 1 – Mein Zukunftsplan</label><label><input type="radio" name="kzO" data-po="2"> Möglichkeit 2 – plus Depotsparplan</label><label><input type="radio" name="kzO" data-po="3"> Möglichkeit 3 – nur Depotsparplan</label><label class="kz-depend">Depot auszahlen mit <select id="kzDepEnd"><option value="18">18</option><option value="30">30</option></select></label></div>
@@ -14048,6 +14051,11 @@ var qrcode = function() {
   draw();
   function mark(){ var bc=document.body.classList, other=[].some.call(bc,function(c){ return c.indexOf("pg-")===0&&c!=="xx"; }); var want=!other&&!bc.contains("area-ta")&&!bc.contains("tm-wb"); if(want!==bc.contains("on-depot")) bc.toggle("on-depot",want); }
   new MutationObserver(mark).observe(document.body,{attributes:true,attributeFilter:["class"]}); mark();
+})();</script>
+<script>(function(){ var b=document.getElementById("kzFull"), c=document.getElementById("kzCard"); if(!b||!c) return;
+  function set(on){ c.classList.toggle("full",on); b.textContent=on?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=on?"hidden":""; window.scrollTo(0,0); c.scrollTop=0; }
+  b.addEventListener("click",function(e){ e.stopPropagation(); set(!c.classList.contains("full")); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&c.classList.contains("full")) set(false); });
 })();</script>
 </body>
 </html>
