@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 17:50";</script>
+window.TEA_VER="22.12. 18:10";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3431,6 +3431,17 @@ body.dp-sp #settings{display:none!important}
 
 .dps-pick .dps-done{background:linear-gradient(135deg,#C9A24E,#8E6C38);color:#fff;border:0;font-weight:700;padding:9px 18px;box-shadow:0 6px 16px rgba(142,108,56,.3)}.dps-pick .dps-done::after{content:none!important}
 .dps-pick.dn{justify-content:flex-end;margin-bottom:6px}.dps-pick .dps-edit{color:#8E6C38;border-style:dashed;font-size:12.5px;padding:6px 12px}.dps-pick .dps-edit::after{content:none!important}
+
+.dpe-row{padding:4px 0 10px;border-bottom:1px solid #F2EADB}.dpe-row:last-of-type{border-bottom:0}
+.dpe-so{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0 0 22px;font-size:12px;color:var(--ink-soft)}
+.dpe-so span{font-weight:700;color:#8E6C38;margin-right:2px}
+.dpe-so button{border:1.5px solid #E2D3B5;background:#fff;border-radius:999px;padding:3px 9px;font:600 12px Inter,system-ui,sans-serif;color:#8E6C38;cursor:pointer}
+.dpe-so button.on{background:#8E6C38;color:#fff;border-color:#8E6C38}
+.dpe-so em{font-style:normal;margin-left:6px}
+.dpe-open{margin-top:10px;padding:10px 14px;border-radius:12px;background:#FFF8E8;border:1.5px solid #E3CC9A;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dpe-open.neg{background:#FBEFEC;border-color:#E3B3A8}
+.dpe-open button{border:0;background:#8E6C38;color:#fff;border-radius:999px;padding:6px 12px;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+body:not(.dp-sp) #stLeg{margin-top:12px}
 </style>
 </head>
 <body>
@@ -5763,7 +5774,7 @@ setTopic(topic);
     save();
     if(window.dpSpPost) try{ window.dpSpPost(rows,colors,sumPct,esc,ibtn,pct); }catch(x){ console.error(x); }
   }
-  window.dpRender=render;
+  window.dpRender=render; window.dpState=state;
 
   // Einstellungen
   function renderSettings(){
@@ -13590,10 +13601,35 @@ var qrcode = function() {
   var L0={}; ["kSofort","kRate","kRest","k4"].forEach(function(id){ var k=$(id).parentNode.querySelector(".k"); L0[id]=k.textContent; });
   var TH0=$("thead").innerHTML, H0=$("stH").textContent, S0=$("stSub").textContent, T0=$("tblH").textContent;
   function lab(id,t){ $(id).parentNode.querySelector(".k").textContent=t; }
+  function einC(){ var o; try{ o=JSON.parse(localStorage.getItem("tea-dp-ein")); }catch(e){} return o||{}; }
+  function einS(o){ try{ localStorage.setItem("tea-dp-ein",JSON.stringify(o)); }catch(e){} }
+  function einPost(rows,colors,sumPct,esc,ibtn,pct){
+    var st=window.dpState, S=st.sum||0, C=einC(), sel=rows.filter(function(r){ return (+r.it.pct||0)>0; }), dn=C.done&&sel.length;
+    $("stSub").textContent=dn?"Deine Fonds – wie viel sofort angelegt und wie viel per Sparplan nachgekauft wird.":"Fonds antippen, dann je Fonds Betrag und Sofort-Anteil festlegen.";
+    var mx=Math.max.apply(null,sel.map(function(r){ return r.total; }).concat([1])), sumT=sel.reduce(function(t,r){ return t+r.total; },0), open=Math.round(S-sumT);
+    var pick=dn?'<div class="dps-pick dn"><button type="button" class="dps-edit" data-eedit="1">✎ Fonds ändern</button></div>':'<div class="dps-pick">'+rows.map(function(r){ var on=(+r.it.pct||0)>0; return '<button type="button" class="'+(on?'on':'')+'" data-ef="'+r.it.id+'"><i style="background:'+colors[r.it.id]+'"></i>'+esc(r.it.name)+'</button>'; }).join("")+(sel.length?'<button type="button" class="dps-done" data-edone="1">Fertig ✓</button>':'')+'</div>';
+    var SO=[100,75,50,25,0];
+    var list=sel.map(function(r){ var it=r.it, cash=r.isCash;
+      var inner=cash?'<i class="ca" style="width:'+(r.total/mx*100)+'%"></i>':'<i class="so" style="width:'+(r.sofort/mx*100)+'%"></i><i class="na" style="width:'+(r.rest/mx*100)+'%"></i>';
+      return '<div class="dpe-row"><div class="row"><span class="sw" style="background:'+colors[it.id]+'"></span><span class="nm">'+esc(it.name)+'<small>'+pct(it.pct)+'</small>'+ibtn(it.name)+'</span><div class="bar">'+inner+'</div><span class="amt num dps-in"><input data-ea="'+it.id+'" inputmode="decimal" value="'+Math.round(r.total).toLocaleString("de-DE")+'"> €</span></div>'+
+        (cash?'<div class="dpe-so"><span>Liquidität – bleibt auf dem Konto</span></div>':'<div class="dpe-so"><span>Sofort:</span>'+SO.map(function(x){ return '<button type="button" data-eso="'+it.id+'" data-v="'+x+'" class="'+((+it.sofort)===x?'on':'')+'">'+x+' %</button>'; }).join("")+'<em>'+Math.round(r.sofort).toLocaleString("de-DE")+' € sofort · '+Math.round(r.rest).toLocaleString("de-DE")+' € Sparplan'+(r.rest>0?' ('+r.months+' Mon.)':'')+'</em></div>')+'</div>'; }).join("");
+    var bal=sel.length&&Math.abs(open)>=1?'<div class="dpe-open'+(open<0?' neg':'')+'">'+(open>0?'Noch zu verteilen: <b>'+open.toLocaleString("de-DE")+' €</b>':'<b>'+(-open).toLocaleString("de-DE")+' € zu viel</b> verteilt')+' <button type="button" data-ebal="1">Auf '+Math.round(S).toLocaleString("de-DE")+' € anpassen</button></div>':'';
+    $("rows").innerHTML=pick+(sel.length?list+bal:'<p class="dps-empty">Oben die Fonds antippen, die ins Depot sollen.</p>');
+    // Tabelle: nur gewählte
+    var trs=$("tbody").querySelectorAll("tr"); rows.forEach(function(r,i){ if(trs[i]) trs[i].style.display=(+r.it.pct||0)>0?"":"none"; });
+  }
+  function einAct(e){ var st=window.dpState; if(!st) return false; var t;
+    if((t=e.target.closest("[data-edone],[data-eedit]"))){ var C=einC(); C.done=!!t.dataset.edone; einS(C); window.dpRender(); return true; }
+    if((t=e.target.closest("[data-ef]"))){ var id=t.dataset.ef, it=st.items.filter(function(x){ return x.id===id; })[0]; if(!it) return true;
+      var C2=einC(); C2.prev=C2.prev||{}; if((+it.pct||0)>0){ C2.prev[id]=it.pct; it.pct=0; } else { it.pct=1; }
+      var on=st.items.filter(function(x){ return (+x.pct||0)>0; }); var each=Math.floor(10000/Math.max(1,on.length))/100; on.forEach(function(x,i){ x.pct=i===0?Math.round((100-each*(on.length-1))*100)/100:each; }); einS(C2); st.profile=""; window.dpRender(); return true; }
+    if((t=e.target.closest("[data-eso]"))){ var it2=st.items.filter(function(x){ return x.id===t.dataset.eso; })[0]; if(it2){ it2.sofort=+t.dataset.v; window.dpRender(); } return true; }
+    if((t=e.target.closest("[data-ebal]"))){ var on2=st.items.filter(function(x){ return (+x.pct||0)>0; }), sp=on2.reduce(function(a,x){ return a+(+x.pct); },0); if(sp>0){ on2.forEach(function(x){ x.pct=Math.round(x.pct/sp*10000)/100; }); var d=Math.round((100-on2.reduce(function(a,x){ return a+x.pct; },0))*100)/100; on2[0].pct=Math.round((on2[0].pct+d)*100)/100; } window.dpRender(); return true; }
+    return false; }
   window.dpSpPost=function(rows,colors,sumPct,esc,ibtn,pct){
     var sp=mode()==="sp"; document.body.classList.toggle("dp-sp",sp);
     [].forEach.call($("dpMode").children,function(b){ b.classList.toggle("on",b.dataset.dm===(sp?"sp":"ein")); });
-    if(!sp){ ["kSofort","kRate","kRest"].forEach(function(id){ lab(id,L0[id]); }); $("thead").innerHTML=TH0; $("stH").textContent=H0; $("stSub").textContent=S0; $("tblH").textContent=T0; return; }
+    if(!sp){ ["kSofort","kRate","kRest"].forEach(function(id){ lab(id,L0[id]); }); $("thead").innerHTML=TH0; $("stH").textContent=H0; $("tblH").textContent=T0; einPost(rows,colors,sumPct,esc,ibtn,pct); return; }
     var P2=sp2(), all=rows.filter(function(r){ return !r.isCash; }), sel=all.filter(function(r){ return P2.sel.indexOf(r.it.id)>=0; });
     var amt=function(r){ var v=+P2.amt[r.it.id]; return isFinite(v)&&v>0?v:0; }, T=sel.reduce(function(t,r){ return t+amt(r); },0);
     if(document.activeElement!==$("dpSp")) $("dpSp").value=T?Math.round(T).toLocaleString("de-DE"):"";
@@ -13627,11 +13663,11 @@ var qrcode = function() {
   $("dpSp").addEventListener("change",function(){ var r=rate(); split(r); window.dpRender(); });
   $("dpSp").addEventListener("keydown",function(e){ if(e.key==="Enter") this.blur(); });
   document.querySelector(".dp-spbox .quick").addEventListener("click",function(e){ var b=e.target.closest("[data-sv]"); if(!b) return; split(+b.dataset.sv); window.dpRender(); });
-  $("rows").addEventListener("click",function(e){ if(mode()!=="sp") return; var d=e.target.closest("[data-sdone],[data-sedit]"); if(d){ var oo=sp2(); oo.done=!!d.dataset.sdone; sv2(oo); window.dpRender(); return; } var b=e.target.closest("[data-sf]"); if(!b) return; var o=sp2(), id=b.dataset.sf, i=o.sel.indexOf(id), T=o.sel.reduce(function(t,k){ return t+(+o.amt[k]||0); },0);
+  $("rows").addEventListener("click",function(e){ if(mode()!=="sp"){ einAct(e); return; } var d=e.target.closest("[data-sdone],[data-sedit]"); if(d){ var oo=sp2(); oo.done=!!d.dataset.sdone; sv2(oo); window.dpRender(); return; } var b=e.target.closest("[data-sf]"); if(!b) return; var o=sp2(), id=b.dataset.sf, i=o.sel.indexOf(id), T=o.sel.reduce(function(t,k){ return t+(+o.amt[k]||0); },0);
     if(i>=0){ o.sel.splice(i,1); delete o.amt[id]; } else { o.sel.push(id); }
     sv2(o); if(T>0&&i<0){ split(T); } else if(i<0){ var oo=sp2(); oo.amt[id]=50; sv2(oo); } window.dpRender(); });
-  $("rows").addEventListener("change",function(e){ var t=e.target; if(!t.dataset.sa) return; var o=sp2(), v=parseFloat(String(t.value).replace(/\./g,"").replace(",",".")); o.amt[t.dataset.sa]=isFinite(v)&&v>0?v:0; sv2(o); window.dpRender(); });
-  $("rows").addEventListener("keydown",function(e){ if(e.target.dataset&&e.target.dataset.sa&&e.key==="Enter") e.target.blur(); });
+  $("rows").addEventListener("change",function(e){ var t=e.target; if(t.dataset.ea&&window.dpState){ var st=window.dpState, it=st.items.filter(function(x){ return x.id===t.dataset.ea; })[0], v=parseFloat(String(t.value).replace(/\./g,"").replace(",",".")); if(it&&st.sum>0){ it.pct=Math.max(0,Math.round((isFinite(v)?v:0)/st.sum*10000)/100); st.profile=""; window.dpRender(); } return; } if(!t.dataset.sa) return; var o=sp2(), v=parseFloat(String(t.value).replace(/\./g,"").replace(",",".")); o.amt[t.dataset.sa]=isFinite(v)&&v>0?v:0; sv2(o); window.dpRender(); });
+  $("rows").addEventListener("keydown",function(e){ if(e.target.dataset&&(e.target.dataset.sa||e.target.dataset.ea)&&e.key==="Enter") e.target.blur(); });
   window.dpRender();
 })();
 /* Teil 3: Aufteilung + Anleitung hinter Zahnrad */
