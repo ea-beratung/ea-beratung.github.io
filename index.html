@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 02:55";</script>
+window.TEA_VER="23.12. 03:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3632,6 +3632,38 @@ body:not(.dp-sp) .dp-sttr{display:none}
 #vaCard.full.va-cv .va-cover{min-height:calc(100vh - 140px);display:flex;align-items:center}
 @media(max-width:800px){.vc2-cols{grid-template-columns:1fr}.vc2-r{grid-template-columns:1fr auto}.vc2-r .q{grid-column:1/-1}}
 .vc2-h.vc2-g{margin-top:0;background:linear-gradient(90deg,#7A5A26,#D7BC84 55%,#8E6C38);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}.vc2-bonus b{white-space:nowrap;flex:none}#vaCard.va-cv{background:#FFFDF8!important}
+.vcs{display:none}.va-cover[data-sl="1"] .vcs1,.va-cover[data-sl="2"] .vcs2{display:block;animation:kiUp .45s ease both}
+.vn,.vb{text-align:center;padding:18px 0 6px;max-width:1240px;margin:0 auto}.vn .ey,.vb .ey{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8E6C38}
+.vn-h,.vb-h{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(28px,3.6vw,50px);line-height:1.08;margin-top:8px}.vn-h span{color:#8A8478}
+.vb-h span{background:linear-gradient(90deg,#7A5A26,#D7BC84 55%,#8E6C38);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vn-tl{width:100%;max-width:1100px;margin:18px auto 0;display:block;font-family:Inter,system-ui,sans-serif}
+.vn-c{animation:vnDrop .4s ease both}@keyframes vnDrop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.vn-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px;text-align:left}
+.vn-r{position:relative;border-radius:24px;padding:22px 70px 22px 26px;border:2px solid}.vn-r .q{display:block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B6358;margin-bottom:6px}
+.vn-r b{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.2vw,28px)}.vn-r small{display:block;font-size:16px;margin-top:4px}.vn-r .big{font-size:clamp(34px,3.6vw,48px)}
+.vn-r .m{position:absolute;right:22px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}
+.vn-r.ok{background:#EEF5EF;border-color:#8DBB9C;color:#1F4D31}.vn-r.ok .m{background:#2F7A4F}.vn-r.no{background:#FBEFEC;border-color:#EBC9C1;color:#8E3B2F}.vn-r.no .m{background:#C9776A}
+.vn-ft{margin-top:20px;border-radius:18px;background:#F4F1EC;border:2px solid #E2DACD;padding:14px 20px;font-size:19px;color:#4F4A42}.vn-ft b{color:#8E3B2F}
+.vn-s1,.vn-s2,.vb-s1,.vb-s2,.vb-s3{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.va-cover[data-cs="1"] .vn-s1,.va-cover[data-cs="2"] .vn-s1,.va-cover[data-cs="2"] .vn-s2,
+.va-cover[data-cs="4"] .vb-s1,.va-cover[data-cs="5"] .vb-s1,.va-cover[data-cs="6"] .vb-s1,.va-cover[data-cs="5"] .vb-s2,.va-cover[data-cs="6"] .vb-s2,.va-cover[data-cs="6"] .vb-s3{opacity:1;transform:none}
+.vb-sc{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;margin-top:20px}
+.vb-half{padding:18px 26px 22px;position:relative}.vb-half.l{background:linear-gradient(180deg,#DDE5EC,#EEF2F3);padding-right:120px}.vb-half.r{background:linear-gradient(180deg,#FFE9B8,#FFF7E4);padding-left:120px}
+.vb-half.l,.vb-half.r{opacity:1;transform:none}.vb-half.vb-s1>*,.vb-half.vb-s2>*{transition:opacity .45s}.va-cover:not([data-cs="4"]):not([data-cs="5"]):not([data-cs="6"]) .vb-half.l>*,.va-cover:not([data-cs="5"]):not([data-cs="6"]) .vb-half.r>*{opacity:0}
+.vb-half .lab{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#4F5B66;background:rgba(255,255,255,.75);padding:7px 16px;border-radius:99px}.vb-half.r .lab{color:#8E6C38}
+.vb-half svg{width:100%;max-width:300px;height:auto;display:block;margin:6px auto 0}
+.vb-half .t{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,2.4vw,32px)}.vb-half.l .t{color:#1F4D31}.vb-half.r .t{color:#7A5A26}.vb-half .s{font-size:15px;color:#5E574C;margin-top:2px}
+.vb-half .bf{display:inline-flex;flex-direction:column;margin-top:12px;background:#FFF6E2;border:2px solid #C9A65E;border-radius:14px;padding:8px 16px}.vb-half .bf b{font-family:"Source Serif 4",Georgia,serif;font-size:19px;color:#7A5A26}.vb-half .bf span{font-size:13px;color:#6B6358}
+.vb-half .k{font-size:14px;color:#8A8478;margin-top:12px}.vb-half .k s{color:#B0675B;font-weight:700}
+.vb-shield{position:absolute;left:50%;top:50%;width:210px;transform:translate(-50%,-55%)}.vb-shield svg{width:100%;display:block}
+.vb-bon{display:inline-flex;align-items:center;gap:12px;margin-top:18px;background:#2F7A4F;color:#fff;border-radius:18px;padding:9px 22px;box-shadow:0 10px 26px rgba(47,122,79,.3);font-weight:600;font-size:15.5px}.vb-bon b{font-family:"Source Serif 4",Georgia,serif;font-size:30px}
+.vb-ft{margin-top:16px;border-radius:20px;background:linear-gradient(90deg,#7A5A26,#B8955A 60%,#D7BC84);color:#fff;padding:15px;font-size:19px}.vb-ft b{font-family:"Source Serif 4",Georgia,serif;font-size:25px;margin-right:6px}
+.va-cvbox{background:#FBF6EC;border:1px solid #E6D9C0;border-radius:14px;padding:8px 14px;margin:6px 0 12px}.va-nbin{font-size:13.5px;color:#5E574C;margin:2px 0 4px 25px}.va-nbin input{width:72px;padding:4px 6px;border:1px solid #D9CBB0;border-radius:8px;font:inherit;margin:0 3px}
+#vaCard.full.va-cv .va-cover{min-height:calc(100vh - 140px);display:block}
+@media(max-width:800px){.vn-cols,.vb-sc{grid-template-columns:1fr}.vb-shield{display:none}.vb-half.l,.vb-half.r{padding:18px}}
+.va-cover .vn-h span,.va-cover .vb-h span{font-size:inherit!important;display:inline!important;font-weight:inherit;letter-spacing:0;text-transform:none}
+.va-cover .vn-r b span,.va-cover .vn-r small span{display:inline!important;font-size:inherit;letter-spacing:0;text-transform:none;margin:0}.va-cover .vn-r .big{font-size:clamp(34px,3.6vw,48px)!important}
+.va-cover .vn-r .q{display:block!important}.va-cover .vn-r .m{display:grid!important}
 </style>
 </head>
 <body>
@@ -3927,20 +3959,37 @@ body:not(.dp-sp) .dp-sttr{display:none}
 <section class="wrap va-sec"><section class="card ak-card" id="vaCard">
   <div class="ak-head"><div><div class="eyebrow">Vermögensaufbau &amp; Sicherheitsplan</div><h2>Alles in einer Police</h2></div>
     <div class="ak-hbtn no-print"><button class="btn ghost" type="button" id="vaNotes">Sprechzettel</button><button class="btn ghost" type="button" id="vaCvBtn">Titelfolie</button><button class="btn" type="button" id="vaFull">▶ Vollbild</button></div></div>
-    <div class="va-cover" id="vaCover" data-cs="0"><div class="vc2">
+    <div class="va-cover" id="vaCover" data-cs="0">
+<div class="vcs vcs1"><div class="vn">
+<div class="ey">Zum Vergleich</div>
+<div class="vn-h">So funktioniert eine <span>normale BU.</span></div>
+<svg class="vn-tl" viewBox="0 0 1200 150"><line x1="60" y1="108" x2="1140" y2="108" stroke="#D8CFC0" stroke-width="4" stroke-linecap="round"/>
+<g fill="#E9E3D8" stroke="#BDB4A6" stroke-width="1"><g class="vn-c" style="animation-delay:0.00s"><ellipse cx="70" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.05s"><ellipse cx="97" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.10s"><ellipse cx="124" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.15s"><ellipse cx="151" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.20s"><ellipse cx="178" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.25s"><ellipse cx="205" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.30s"><ellipse cx="232" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.35s"><ellipse cx="259" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.40s"><ellipse cx="286" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.45s"><ellipse cx="313" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.50s"><ellipse cx="340" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.55s"><ellipse cx="367" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.60s"><ellipse cx="394" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.65s"><ellipse cx="421" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.70s"><ellipse cx="448" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.75s"><ellipse cx="475" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.80s"><ellipse cx="502" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.85s"><ellipse cx="529" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.90s"><ellipse cx="556" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:0.95s"><ellipse cx="583" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.00s"><ellipse cx="610" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.05s"><ellipse cx="637" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.10s"><ellipse cx="664" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.15s"><ellipse cx="691" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.20s"><ellipse cx="718" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.25s"><ellipse cx="745" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.30s"><ellipse cx="772" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.35s"><ellipse cx="799" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.40s"><ellipse cx="826" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.45s"><ellipse cx="853" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.50s"><ellipse cx="880" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.55s"><ellipse cx="907" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.60s"><ellipse cx="934" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.65s"><ellipse cx="961" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.70s"><ellipse cx="988" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.75s"><ellipse cx="1015" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.80s"><ellipse cx="1042" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.85s"><ellipse cx="1069" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.90s"><ellipse cx="1096" cy="92" rx="10" ry="4"/></g><g class="vn-c" style="animation-delay:1.95s"><ellipse cx="1123" cy="92" rx="10" ry="4"/></g></g>
+<text x="60" y="140" font-size="17" font-weight="700" fill="#6B6358">Alter <tspan class="vnA0">27</tspan></text><text x="1140" y="140" text-anchor="end" font-size="17" font-weight="700" fill="#6B6358">Alter 67</text>
+<text x="600" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#4F4A42">Jeden Monat <tspan class="vnB">80 €</tspan> Beitrag – <tspan class="vnY">40</tspan> Jahre lang</text></svg>
+<div class="vn-cols">
+<div class="vn-r ok vn-s1"><span class="q">⚡ Es passiert etwas</span><b>Du bekommst deine BU-Rente</b><small>jeden Monat, solange du berufsunfähig bist – bis zum Vertragsende</small><span class="m">✓</span></div>
+<div class="vn-r no vn-s2"><span class="q">☀ Es passiert nichts</span><b><span class="big">0 €</span> zurück</b><small><span class="vnSum">38.400 €</span> eingezahlt – das Geld ist weg.</small><span class="m">✕</span></div></div>
+<div class="vn-ft vn-s2">Du zahlst für den Fall der Fälle. <b>Passiert nichts, ist das Geld weg.</b></div>
+<div class="vc2-hint no-print">tippen oder › weiter</div></div></div>
+<div class="vcs vcs2"><div class="vb">
 <div class="ey">Vermögensaufbau &amp; Sicherheitsplan</div>
-<div class="vc2-h">Abgesichert, wenn etwas passiert.</div><div class="vc2-h vc2-g">Vermögen, wenn nichts passiert.</div>
-<div class="vc2-cols">
-<div class="vc2-c a"><div class="vc2-hd"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="35" fill="#E7E1D8"/><path d="M37 14 L56 21 L56 38 C56 51 47 59 37 63 C27 59 18 51 18 38 L18 21 Z" fill="#BDB4A6"/></svg><div><small>Nur Absicherung</small><b>Klassisch</b></div></div>
-<div class="vc2-r"><span class="q">⚡ Es passiert etwas</span><span class="t">Du bist abgesichert</span><span class="m ok">✓</span></div>
-<div class="vc2-r bad vc-s1"><span class="q">☀ Es passiert nichts</span><span class="t"><span class="big">0 €</span><small>Beiträge sind verbraucht</small></span><span class="m no">✕</span></div></div>
-<div class="vc2-c b"><div class="vc2-hd"><svg viewBox="0 0 74 74"><defs><linearGradient id="vc2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6C878"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs><circle cx="37" cy="37" r="35" fill="#F6E7C4"/><path d="M30 12 L47 18 L47 33 C47 45 39 52 30 55 C21 52 13 45 13 33 L13 18 Z" fill="url(#vc2g)"/><ellipse cx="54" cy="58" rx="13" ry="4.5" fill="#8A6629"/><ellipse cx="54" cy="56" rx="13" ry="4.5" fill="#F3D88E" stroke="#B58C42" stroke-width=".7"/><ellipse cx="54" cy="51" rx="13" ry="4.5" fill="#8A6629"/><ellipse cx="54" cy="49" rx="13" ry="4.5" fill="#F3D88E" stroke="#B58C42" stroke-width=".7"/><ellipse cx="54" cy="44" rx="13" ry="4.5" fill="#8A6629"/><ellipse cx="54" cy="42" rx="13" ry="4.5" fill="#F3D88E" stroke="#B58C42" stroke-width=".7"/></svg><div><small>Sicherheitsplan + Vermögensaufbau</small><b>VASP – beides in einem</b></div></div>
-<div class="vc2-r win"><span class="q">⚡ Es passiert etwas</span><span class="t">Du bist abgesichert<small>Arbeitskraft · Familie · Krankheit · Pflege</small></span><span class="m ok">✓</span></div>
-<div class="vc2-r win vc-s1"><span class="q">☀ Es passiert nichts</span><span class="t"><span class="big">Dein Vermögen</span><small>wird dir ausgezahlt – dein Geld ist nicht weg</small></span><span class="m ok">✓</span></div>
-<div class="vc2-bonus vc-s2"><b>+15 %</b><span>Kundenbonus ab 3 Absicherungen – erhöht die Leistung, wenn du sie brauchst</span></div></div></div>
-<div class="vc2-foot vc-s2"><b>Ein Vertrag.</b> Zwei Gewinner-Szenarien – du gewinnst in jedem Fall.</div>
-<p class="vc2-fn tea-fp">Kundenbonus aus der Überschussbeteiligung, nicht dauerhaft garantiert. Vermögensaufbau zuwählbar; Wertentwicklung nicht garantiert. Maßgeblich sind Produktunterlagen und Bedingungen.</p>
-<div class="vc2-hint no-print">tippen oder › zum Aufdecken</div></div></div>
+<div class="vb-h">Abgesichert, wenn etwas passiert.<br><span>Vermögen, wenn nichts passiert.</span></div>
+<div class="vb-sc">
+<div class="vb-half l vb-s1"><div class="lab">⚡ Es passiert etwas</div>
+<svg viewBox="0 0 300 200"><g transform="translate(140,98) scale(.92)"><ellipse cx="0" cy="0" rx="95" ry="46" fill="#A9B6C2"/><circle cx="-40" cy="-22" r="44" fill="#B7C3CE"/><circle cx="30" cy="-36" r="56" fill="#BFCAD4"/><path d="M-8 30 L-30 85 L-6 85 L-22 135 L28 66 L4 66 L20 30Z" fill="#E9B949"/><g stroke="#8FA4B6" stroke-width="5" stroke-linecap="round"><path d="M-70 45 l-10 26"/><path d="M-45 60 l-10 26"/><path d="M50 45 l-10 26"/><path d="M75 60 l-10 26"/></g></g><g transform="translate(265,180)" fill="#F3D88E" stroke="#B58C42" stroke-width="1.2"><ellipse cx="0" cy="0" rx="22" ry="7"/><ellipse cx="0" cy="-12" rx="22" ry="7"/><ellipse cx="0" cy="-24" rx="22" ry="7"/></g></svg>
+<div class="res"><b class="t">Du bist abgesichert ✓</b><div class="s">Arbeitskraft · Familie · Krankheit · Pflege</div>
+<div class="bf"><b>+ Dein Vermögen wächst weiter</b><span>Bei BU übernimmt die Generali deine Beiträge</span></div></div></div>
+<div class="vb-half r vb-s2"><div class="lab">☀ Es passiert nichts</div>
+<svg viewBox="0 0 300 200"><g transform="translate(225,70) scale(.62)"><g stroke="#F2B84B" stroke-width="7" stroke-linecap="round" opacity=".7"><path d="M0 -92 v-22"/><path d="M0 92 v22"/><path d="M-92 0 h-22"/><path d="M92 0 h22"/><path d="M65 -65 l16 -16"/><path d="M-65 65 l-16 16"/><path d="M-65 -65 l-16 -16"/><path d="M65 65 l16 16"/></g><circle r="70" fill="#F2BE55"/></g><g transform="translate(40,185)" fill="#F3D88E" stroke="#B58C42" stroke-width="1.2"><ellipse cx="0" cy="0" rx="30" ry="9"/><ellipse cx="0" cy="-12" rx="30" ry="9"/><ellipse cx="70" cy="0" rx="30" ry="9"/><ellipse cx="70" cy="-12" rx="30" ry="9"/><ellipse cx="70" cy="-24" rx="30" ry="9"/><ellipse cx="70" cy="-36" rx="30" ry="9"/><ellipse cx="140" cy="0" rx="30" ry="9"/><ellipse cx="140" cy="-12" rx="30" ry="9"/><ellipse cx="140" cy="-24" rx="30" ry="9"/><ellipse cx="140" cy="-36" rx="30" ry="9"/><ellipse cx="140" cy="-48" rx="30" ry="9"/><ellipse cx="140" cy="-60" rx="30" ry="9"/><ellipse cx="140" cy="-72" rx="30" ry="9"/></g></svg>
+<div class="res"><b class="t">Dein Vermögen ✓</b><div class="s">wird dir ausgezahlt – dein Geld ist nicht weg</div><div class="k">Bei der normalen BU wären es hier: <s>0 €</s></div></div></div>
+<div class="vb-shield"><svg viewBox="0 0 200 220"><circle cx="100" cy="110" r="100" fill="#FFFDF8" opacity=".92"/><defs><linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAD08A"/><stop offset="1" stop-color="#8E6C38"/></linearGradient></defs><path d="M100 22 L170 46 L170 108 C170 158 139 184 100 200 C61 184 30 158 30 108 L30 46 Z" fill="url(#vbg)" stroke="#FFF8E6" stroke-width="5"/><text x="100" y="112" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-weight="700" font-size="32" fill="#FFF8E6">VASP</text><text x="100" y="138" text-anchor="middle" font-weight="700" font-size="11" letter-spacing="2" fill="#FFF3D6">EIN VERTRAG</text></svg></div>
+</div>
+<div class="vb-bon vb-s3"><b>+15 %</b>Kundenbonus ab 3 Absicherungen</div>
+<div class="vb-ft vb-s3"><b>Ein Vertrag.</b> In beiden Fällen baust du Vermögen auf.</div>
+<p class="vc2-fn tea-fp">Beitragsbefreiung bei Berufsunfähigkeit, wenn eingeschlossen. Wertentwicklung nicht garantiert; Kundenbonus aus der Überschussbeteiligung, nicht dauerhaft garantiert. Normale BU: Beispielrechnung, Beitrag ohne Überschussverrechnung. Maßgeblich sind Produktunterlagen und Bedingungen.</p>
+<div class="vc2-hint no-print">tippen oder › weiter</div></div></div>
+</div>
   <p class="va-lead">Alles absichern, was dir wichtig ist – in einem Vertrag. Und wenn du willst, baust du nebenbei Vermögen auf. Tipp an, was für dich zählt.</p>
   <div class="va-grid">
     <div>
@@ -3952,7 +4001,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
     <div class="va-det" id="vaDet"></div>
   </div>
   <div class="va-h">Meine Empfehlung</div>
-  <details class="va-ed no-print" id="vaEd"><summary>⚙ Zahlen eintragen</summary><label class="va-cvt"><input type="checkbox" id="vaCvOn"> Titelfolie zeigen („Abgesichert, wenn etwas passiert. Vermögen, wenn nichts passiert.“)</label><div class="va-off" id="vaOff"></div><div class="va-edh">Vermögensaufbau</div><div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div></details>
+  <details class="va-ed no-print" id="vaEd"><summary>⚙ Zahlen eintragen</summary><div class="va-cvbox"><label class="va-cvt"><input type="checkbox" id="vaCvOn"> Titelfolie „Zwei Welten“ zeigen</label><label class="va-cvt"><input type="checkbox" id="vaNbOn"> Vorher Folie „So funktioniert eine normale BU“ zeigen</label><div class="va-nbin">Beispiel normale BU: <input type="number" id="vaNbB" min="5" step="5"> € im Monat ab Alter <input type="number" id="vaNbA" min="15" max="60"> bis 67</div></div><div class="va-off" id="vaOff"></div><div class="va-edh">Vermögensaufbau</div><div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div></details>
   <div class="va-show" id="vaShow"></div>
   <div class="va-only">
   <div class="va-h">Wenn nichts passiert: Vermögensaufbau</div>
@@ -14101,22 +14150,37 @@ var qrcode = function() {
   b.addEventListener("click",function(e){ e.stopPropagation(); set(!c.classList.contains("full")); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&c.classList.contains("full")) set(false); });
 })();</script>
-<script>(function(){ var c=document.getElementById("vaCard"), cb=document.getElementById("vaCvOn"), cv=document.getElementById("vaCover"), fb=document.getElementById("vaFull"), tb=document.getElementById("vaCvBtn"); if(!c||!cb||!cv) return; var K="tea-va-cover";
-  function on(){ try{ return localStorage.getItem(K)!=="0"; }catch(e){ return true; } }
-  cb.checked=on(); cb.addEventListener("change",function(){ try{ localStorage.setItem(K,cb.checked?"1":"0"); }catch(e){} if(!cb.checked) hide(); });
-  function setS(n){ cv.dataset.cs=n; }
-  function show(force){ if(!force&&!on()) return; setS(0); c.classList.add("va-cv"); cv.style.animation="none"; cv.offsetHeight; cv.style.animation=""; }
+<script>(function(){ var c=document.getElementById("vaCard"), cb=document.getElementById("vaCvOn"), nb=document.getElementById("vaNbOn"), cv=document.getElementById("vaCover"), fb=document.getElementById("vaFull"), tb=document.getElementById("vaCvBtn"); if(!c||!cb||!cv) return;
+  function g(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } } function p(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function onC(){ return g("tea-va-cover","1")!=="0"; } function onN(){ return g("tea-va-nbu","1")!=="0"; }
+  cb.checked=onC(); nb.checked=onN();
+  cb.addEventListener("change",function(){ p("tea-va-cover",cb.checked?"1":"0"); if(!cb.checked&&!nb.checked) hide(); });
+  nb.addEventListener("change",function(){ p("tea-va-nbu",nb.checked?"1":"0"); if(!cb.checked&&!nb.checked) hide(); });
+  var bI=document.getElementById("vaNbB"), aI=document.getElementById("vaNbA");
+  function nv(){ var o={}; try{ o=JSON.parse(g("tea-va-nb","{}"))||{}; }catch(e){} return {b:+o.b>0?+o.b:80,a:+o.a>0?+o.a:27}; }
+  function fmt(n){ return Math.round(n).toLocaleString("de-DE")+" €"; }
+  function draw(){ var v=nv(), y=Math.max(1,67-v.a); bI.value=v.b; aI.value=v.a;
+    cv.querySelectorAll(".vnB").forEach(function(e){ e.textContent=fmt(v.b); }); cv.querySelectorAll(".vnY").forEach(function(e){ e.textContent=y; });
+    cv.querySelectorAll(".vnA0").forEach(function(e){ e.textContent=v.a; }); cv.querySelectorAll(".vnSum").forEach(function(e){ e.textContent=fmt(v.b*12*y); }); }
+  function sv(){ p("tea-va-nb",JSON.stringify({b:+bI.value||80,a:Math.min(60,Math.max(15,+aI.value||27))})); draw(); }
+  bI.addEventListener("change",sv); aI.addEventListener("change",sv); draw();
+  /* steps: 0-2 normale BU, 3-6 Zwei Welten */
+  function first(){ return onN()?0:3; } function last(){ return onC()?6:2; }
+  function setS(n){ cv.dataset.cs=n; cv.dataset.sl=n<3?1:2; }
+  function show(force){ if(!force&&!onC()&&!onN()) return; setS(force&&!onN()&&!onC()?0:first()); c.classList.add("va-cv"); }
   function hide(){ c.classList.remove("va-cv"); }
-  function adv(){ var n=+cv.dataset.cs; if(n<2) setS(n+1); else { hide(); var el=document.getElementById("vaCard"); if(el&&!el.classList.contains("full")) window.scrollTo(0,0); else el.scrollTop=0; } }
+  function adv(){ var n=+cv.dataset.cs; if(n<last()) setS(n+1); else { hide(); if(c.classList.contains("full")) c.scrollTop=0; else window.scrollTo(0,0); } }
+  function back(){ var n=+cv.dataset.cs; if(n>first()) setS(n-1); }
   cv.addEventListener("click",function(e){ if(e.target.closest("button,a,input")) return; adv(); });
   if(tb) tb.addEventListener("click",function(e){ e.stopPropagation(); show(true); });
-  var was=false; new MutationObserver(function(){ var now=document.body.classList.contains("pg-vasp"); if(now&&!was) show(); if(!now&&was&&c.classList.contains("full")) setFull(false); was=now; }).observe(document.body,{attributes:true,attributeFilter:["class"]}); if(document.body.classList.contains("pg-vasp")){ was=true; show(); }
   function setFull(f){ c.classList.toggle("full",f); fb.textContent=f?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=f?"hidden":""; c.scrollTop=0; }
   fb.addEventListener("click",function(e){ e.stopPropagation(); setFull(!c.classList.contains("full")); });
+  var was=false; new MutationObserver(function(){ var now=document.body.classList.contains("pg-vasp"); if(now&&!was) show(); if(!now&&was&&c.classList.contains("full")) setFull(false); was=now; }).observe(document.body,{attributes:true,attributeFilter:["class"]}); if(document.body.classList.contains("pg-vasp")){ was=true; show(); }
   document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-vasp")) return; if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if(e.key==="Escape"&&c.classList.contains("full")){ setFull(false); return; }
-    if(c.classList.contains("va-cv")&&(e.key==="ArrowRight"||e.key===" "||e.key==="Enter")){ e.preventDefault(); e.stopImmediatePropagation(); adv(); }
-    else if(c.classList.contains("va-cv")&&e.key==="ArrowLeft"){ var n=+cv.dataset.cs; if(n>0){ e.preventDefault(); setS(n-1); } } },true);
+    if(!c.classList.contains("va-cv")) return;
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="Enter"){ e.preventDefault(); e.stopImmediatePropagation(); adv(); }
+    else if(e.key==="ArrowLeft"){ e.preventDefault(); e.stopImmediatePropagation(); back(); } },true);
 })();</script>
 </body>
 </html>
