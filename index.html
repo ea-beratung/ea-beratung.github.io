@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 19:30";</script>
+window.TEA_VER="22.12. 19:45";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3453,6 +3453,7 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
 .um-gnext{margin-top:10px;border:1.5px solid #C9A96E;background:#FFF8E8;color:#8E6C38;border-radius:999px;padding:8px 16px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
 .an-pend{margin-top:22px;justify-content:center;gap:12px;flex-wrap:wrap}
 #kzCard.kz-o3 .kz-tlh,#kzCard.kz-o3 .kz-tl,#kzCard.kz-o3 .kz-promo{display:none}
+.tsl-sub{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin:8px 0 2px}.tsl-sub.off{color:var(--ink-faint);margin-top:16px}#tselL .tsr-off label{color:var(--ink-faint)}
 </style>
 </head>
 <body>
@@ -8954,9 +8955,14 @@ module.exports = QRCode;
         $("tselBtn").classList.toggle("on",tabs.some(function(b){ return off[b.dataset.pg]; }));
         var cur=tabs.filter(function(b){ return b.classList.contains("on"); })[0];
         if(cur && off[cur.dataset.pg]){ var first=tabs.filter(function(b){ return !off[b.dataset.pg]; })[0]; if(first) go(first.dataset.pg); } }
-      function move(k,d){ ord=tabs.map(function(b){ return b.dataset.pg; }); var i=ord.indexOf(k), n=i+d; if(n<0||n>=ord.length) return; ord.splice(i,1); ord.splice(n,0,k); save(); sortTabs(); list(); var el=$("tselL").querySelector('[data-mv="'+k+'"][data-d="'+d+'"]'); if(el) el.focus(); }
-      function list(){ $("tselL").innerHTML=tabs.map(function(b,i){ return '<div class="tsr"><label><input type="checkbox" data-t="'+b.dataset.pg+'"'+(off[b.dataset.pg]?'':' checked')+'> '+b.textContent+'</label><span class="mv"><button type="button" data-mv="'+b.dataset.pg+'" data-d="-1"'+(i===0?' disabled':'')+' aria-label="nach oben">▲</button><button type="button" data-mv="'+b.dataset.pg+'" data-d="1"'+(i===tabs.length-1?' disabled':'')+' aria-label="nach unten">▼</button></span></div>'; }).join("");
-        [].forEach.call($("tselL").querySelectorAll("input"),function(c){ c.addEventListener("change",function(){ if(c.checked) delete off[c.dataset.t]; else off[c.dataset.t]=1; if(tabs.every(function(b){ return off[b.dataset.pg]; })){ delete off[c.dataset.t]; c.checked=true; } save(); apply(); }); });
+      function mh(t){ var sv=document.body.classList.contains("tm-serv"); return (sv&&(t==="wz"||t==="lb"||t==="py"))||(!sv&&t==="ug"); }
+      function vis(b){ return !off[b.dataset.pg]&&!mh(b.dataset.pg); }
+      function move(k,d){ ord=tabs.map(function(b){ return b.dataset.pg; }); var i=ord.indexOf(k), j=i+d; while(j>=0&&j<tabs.length&&!vis(tabs[j])) j+=d; if(j<0||j>=tabs.length) return; ord.splice(i,1); ord.splice(j,0,k); save(); sortTabs(); list(); var el=$("tselL").querySelector('[data-mv="'+k+'"][data-d="'+d+'"]'); if(el&&!el.disabled) el.focus(); }
+      function toEnd(k){ ord=tabs.map(function(b){ return b.dataset.pg; }); var last=-1; tabs.forEach(function(b,x){ if(vis(b)&&b.dataset.pg!==k) last=x; }); var i=ord.indexOf(k); ord.splice(i,1); if(last>i) last--; ord.splice(last+1,0,k); save(); sortTabs(); }
+      function row(b,first,last){ var on=!off[b.dataset.pg]; return '<div class="tsr'+(on?'':' tsr-off')+'"><label><input type="checkbox" data-t="'+b.dataset.pg+'"'+(on?' checked':'')+'> '+b.textContent+'</label>'+(on?'<span class="mv"><button type="button" data-mv="'+b.dataset.pg+'" data-d="-1"'+(first?' disabled':'')+' aria-label="nach oben">▲</button><button type="button" data-mv="'+b.dataset.pg+'" data-d="1"'+(last?' disabled':'')+' aria-label="nach unten">▼</button></span>':'')+'</div>'; }
+      function list(){ var A=tabs.filter(function(b){ return !off[b.dataset.pg]; }), V=A.filter(vis), O=tabs.filter(function(b){ return off[b.dataset.pg]; });
+        $("tselL").innerHTML='<div class="tsl-sub">Im Termin · Reihenfolge mit ▲▼</div>'+A.map(function(b){ return row(b,b===V[0],b===V[V.length-1]); }).join("")+(O.length?'<div class="tsl-sub off">Ausgeblendet · anhaken zum Einblenden</div>'+O.map(function(b){ return row(b); }).join(""):'');
+        [].forEach.call($("tselL").querySelectorAll("input"),function(c){ c.addEventListener("change",function(){ if(c.checked){ delete off[c.dataset.t]; toEnd(c.dataset.t); } else off[c.dataset.t]=1; if(tabs.every(function(b){ return off[b.dataset.pg]; })){ delete off[c.dataset.t]; c.checked=true; } save(); apply(); list(); }); });
         [].forEach.call($("tselL").querySelectorAll("[data-mv]"),function(b){ b.addEventListener("click",function(){ move(b.dataset.mv,+b.dataset.d); }); }); }
       function toggle(){ var p=$("tselP"); var mob=window.matchMedia&&window.matchMedia("(max-width:800px)").matches; if(mob&&p.parentNode!==document.body) document.body.appendChild(p); else if(!mob&&p.parentNode===document.body){ var w=document.querySelector(".pgtabs .wrap"), n=w&&w.querySelector(".ntgl"); if(w) w.insertBefore(p,n); } p.hidden=!p.hidden; if(!p.hidden) list(); }
       $("tselBtn").addEventListener("click",function(e){ e.stopPropagation(); toggle(); });
@@ -8965,6 +8971,7 @@ module.exports = QRCode;
         if(t.dataset.all==="1"){ off={}; save(); apply(); list(); } else if(t.dataset.all==="0"){ off={}; tabs.forEach(function(b,i){ if(i>0) off[b.dataset.pg]=1; }); save(); apply(); list(); } else if(t.dataset.reset){ ord=[]; save(); sortTabs(); list(); } else if(t.dataset.close){ $("tselP").hidden=true; } });
       document.addEventListener("click",function(){ $("tselP").hidden=true; });
       sortTabs(); setTimeout(apply,0);
+      var lastSv=null; new MutationObserver(function(){ var sv=document.body.classList.contains("tm-serv"); if(sv!==lastSv){ lastSv=sv; if(!$("tselP").hidden) list(); } }).observe(document.body,{attributes:true,attributeFilter:["class"]});
     })();
     // ===== globaler Sprechzettel =====
     (function(){ var on=false; try{ on=localStorage.getItem("tea-notes")==="1"; }catch(e){}
