@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 04:45";</script>
+window.TEA_VER="23.12. 05:15";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3683,6 +3683,12 @@ body:not(.dp-sp) .dp-sttr{display:none}
 .va-bs button i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F6EEDD;color:#8E6C38;font-style:normal;font-weight:800;flex:none}.va-bs b{display:block;font-size:14px}.va-bs small{font-size:12px;color:#7A7266}
 .va-bs button.on{border-color:#8E6C38;background:#FFF8EA}.va-bs button.on i{background:#8E6C38;color:#fff}.va-bs button.va{border-style:dashed}
 .va-bsn{grid-column:1/-1;font-size:13px;font-weight:700;color:#7A7266;padding:2px 2px}.va-bsn.ok{color:#2F7A4F}.va-bsh{font-size:12.5px;color:#7A7266;margin:6px 0 0}
+.wz-grid>*,.wz-side>*,.wz-goal,.wz-exp,.wz-list,.wz-item{min-width:0}.wz-side input,.wz-side textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:1100px){.wz-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:700px){.ak-prep,.ak-prep *{min-width:0}.ak-prep input:not([type=checkbox]):not([type=radio]){max-width:100%}.ak-prep h4{white-space:normal}.kz-prepg{grid-template-columns:minmax(0,1fr)!important}.kz-prepg>div{min-width:0}.bsx-row>*{max-width:100%}.wz-item{grid-template-columns:auto minmax(0,1fr) auto!important}}
+#pyStage:not(.done) .py-badge{display:none}
+#pyStage .py-badge{right:auto;left:16px;top:60px;text-align:left}
+@media(max-width:700px){html,body{overflow-x:clip}}
 </style>
 </head>
 <body>
@@ -9406,7 +9412,7 @@ module.exports = QRCode;
         "„Und was gibt dir die gesetzliche Rentenversicherung? Rund 48 Prozent – und das ist schon die Rechengröße vor Steuern.“ Auf die Lücke zeigen und schweigen.",
         "„Meine Aufgabe als dein Vermögensberater: Diese Lücke schließen – und dein Leben im Ruhestand sogar noch verbessern.“" ];
       var step=0, M=N.length-1, st=$("lbStage"), gP=48;
-      function svg(){ var sm=function(a){ var t=(a-22)/45; return 20+80*(1-Math.pow(1-t,1.6)); }, bu=function(a){ var v=sm(a); [[31,24],[43,30],[55,22]].forEach(function(d){ var c=d[0],dp=d[1]; if(a>=c&&a<c+0.4) v-=dp*(a-c)/0.4; else if(a>=c+0.4&&a<c+6) v-=dp*(1-(a-c-0.4)/5.6); }); return v; }, pth=function(fn){ var d=""; for(var a=22;a<=67.001;a+=0.2){ d+=(d?" L":"M")+X(a).toFixed(1)+","+Y(fn(a)).toFixed(1); } return d; };
+      function svg(){ var sm=function(a){ var t=Math.min(1,Math.max(0,(a-22)/45)); return 20+80*(1-Math.pow(1-t,1.6)); }, bu=function(a){ var v=sm(a); [[31,24],[43,30],[55,22]].forEach(function(d){ var c=d[0],dp=d[1]; if(a>=c&&a<c+0.4) v-=dp*(a-c)/0.4; else if(a>=c+0.4&&a<c+6) v-=dp*(1-(a-c-0.4)/5.6); }); return v; }, pth=function(fn){ var d=""; for(var a=22;a<=67.001;a+=0.2){ d+=(d?" L":"M")+X(a).toFixed(1)+","+Y(fn(a)).toFixed(1); } return d; };
         var L=70,R=960,B=390,T=140, X=function(a){ return L+a/90*(R-L); }, Y=function(p){ return B-p/100*(B-T); }, g=[], f="font-family=\"'Source Serif 4',Georgia,serif\"";
         g.push('<line x1="'+L+'" x2="'+(R+10)+'" y1="'+B+'" y2="'+B+'" stroke="#1B1915" stroke-width="2.5"/><polygon points="'+(R+10)+','+(B-6)+' '+(R+22)+','+B+' '+(R+10)+','+(B+6)+'" fill="#1B1915"/>');
         [0,20,40,60,67,80,90].forEach(function(a){ g.push('<line x1="'+X(a)+'" x2="'+X(a)+'" y1="'+B+'" y2="'+(B+7)+'" stroke="#1B1915"/><text x="'+X(a)+'" y="'+(B+26)+'" text-anchor="middle" font-size="14" fill="#6B6358"'+(a===67?' font-weight="700"':'')+'>'+a+'</text>'); });
@@ -14219,11 +14225,18 @@ var qrcode = function() {
   function setFull(f){ c.classList.toggle("full",f); fb.textContent=f?"✕ Vollbild beenden":"▶ Vollbild"; document.body.style.overflow=f?"hidden":""; c.scrollTop=0; }
   fb.addEventListener("click",function(e){ e.stopPropagation(); var f=!c.classList.contains("full"); setFull(f); if(f){ document.getElementById("vaEd").open=false; show(); } });
   var was=false; new MutationObserver(function(){ var now=document.body.classList.contains("pg-vasp"); if(now&&!was) show(); if(!now&&was&&c.classList.contains("full")) setFull(false); was=now; }).observe(document.body,{attributes:true,attributeFilter:["class"]}); if(document.body.classList.contains("pg-vasp")){ was=true; show(); }
-  document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-vasp")) return; if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  function secs(){ return [c.querySelector(".ak-head")].concat([].slice.call(c.querySelectorAll(".va-grid,.va-h,.va-combo"))).filter(function(el){ return el&&el.offsetParent!==null; }); }
+  function scrollStep(dir){ var full=c.classList.contains("full"), top0=full?c.getBoundingClientRect().top:0, L=secs(), off=90;
+    var ys=L.map(function(el){ return el.getBoundingClientRect().top-top0; }), t=null;
+    if(dir>0){ for(var i=0;i<ys.length;i++) if(ys[i]>off+8){ t=ys[i]; break; } if(t===null){ var rest=(full?c.scrollHeight-c.clientHeight-c.scrollTop:document.documentElement.scrollHeight-innerHeight-scrollY); if(rest>4) t=Math.min(rest,innerHeight*.7)+off; } }
+    else { for(var j=ys.length-1;j>=0;j--) if(ys[j]<off-8){ t=ys[j]; break; } }
+    if(t===null) return; var dy=t-off; if(full) c.scrollBy({top:dy,behavior:"smooth"}); else window.scrollBy({top:dy,behavior:"smooth"}); }
+  document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-vasp")) return; var tg=e.target; if(/TEXTAREA|SELECT/.test(tg.tagName)||(tg.tagName==="INPUT"&&!/checkbox|radio|button/.test(tg.type))) return;
     if(e.key==="Escape"&&c.classList.contains("full")){ setFull(false); return; }
-    if(!c.classList.contains("va-cv")) return;
-    if(e.key==="ArrowRight"||e.key===" "||e.key==="Enter"){ e.preventDefault(); e.stopImmediatePropagation(); adv(); }
-    else if(e.key==="ArrowLeft"){ e.preventDefault(); e.stopImmediatePropagation(); back(); } },true);
+    var fw=e.key==="ArrowRight"||e.key==="PageDown"||e.key===" ", bw=e.key==="ArrowLeft"||e.key==="PageUp";
+    if(!fw&&!bw&&e.key!=="Enter") return;
+    if(c.classList.contains("va-cv")){ e.preventDefault(); e.stopImmediatePropagation(); if(bw) back(); else adv(); return; }
+    if(fw||bw){ e.preventDefault(); e.stopImmediatePropagation(); if(tg.blur&&tg!==document.body) tg.blur(); scrollStep(fw?1:-1); } },true);
 })();</script>
 <script>(function(){ var box=document.getElementById("vaBs"); if(!box||!window.vaOn) return;
   var L=[["ak","⚡","Arbeitskraft","BU oder Grundfähigkeit"],["hb","♥","Hinterbliebene","Todesfallabsicherung"],["sk","✚","Schwere Krankheiten","Geld bei Diagnose"],["pf","☂","Pflege","Pflegeoption"],["va","€","Vermögensaufbau","zuwählbar"]];
