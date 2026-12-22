@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 05:15";</script>
+window.TEA_VER="23.12. 05:40";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3689,6 +3689,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
 #pyStage:not(.done) .py-badge{display:none}
 #pyStage .py-badge{right:auto;left:16px;top:60px;text-align:left}
 @media(max-width:700px){html,body{overflow-x:clip}}
+.va-pib{margin-top:10px}.va-pib p{font-size:12.5px;color:#7A7266;margin:6px 0 0}#vaCard.va-haspib .va-rate{display:none}
 </style>
 </head>
 <body>
@@ -3999,7 +4000,7 @@ body:not(.dp-sp) .dp-sttr{display:none}
 <div class="va-ps"><div class="va-pn"><b>3</b>Bausteine für die Empfehlung</div><div class="va-bs" id="vaBs"></div><p class="va-bsh">Mindestens 3 Absicherungen = +15 % Kundenbonus. Auf der Seite kann der Mandant weiterhin selbst antippen.</p></div>
 <div class="va-ps"><div class="va-pn"><b>4</b>Zahlen aus der Empfehlung</div>
 <div class="va-off" id="vaOff"></div></div>
-<div class="va-ps"><div class="va-pn"><b>5</b>Vermögensaufbau</div><div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div></div>
+<div class="va-ps"><div class="va-pn"><b>5</b>Vermögensaufbau</div><div class="va-in va-in3 no-print"><label>Alter<input id="vaAge" inputmode="decimal" value="30"></label><label>Auszahlung ab<input id="vaEnd" inputmode="decimal" value="67"></label><label>Für den Vermögensaufbau<input id="vaSp" inputmode="decimal" placeholder="Betrag eintragen"><em>€/Monat</em></label></div><div class="va-in va-pib no-print"><label>Endbetrag laut Produktinformation<input id="vaPib" inputmode="decimal" placeholder="optional – z. B. 98.500"><em>€</em></label><p>Trägst du hier den Wert aus der Produktinfo ein, zeigen Grafik, „Dein Geld ist nicht weg“ und Steuervorteil genau diese Zahl. Leer = Beispielrechnung mit 3/5/7 %.</p></div></div>
 </details>
     <div class="va-cover" id="vaCover" data-cs="0">
 <div class="vcs vcs1"><div class="vn">
@@ -9525,11 +9526,11 @@ module.exports = QRCode;
       function calcV(){ var E=function(n){ return fmtEUR.format(Math.round(n)); }, num=function(id){ return Math.max(0,parseDe($(id).value)||0); };
         vaAng(); var vOn=window.vaOn||{}, age=num("vaAge"), end=Math.max(age+1,num("vaEnd")||67), sp=num("vaSp"), rk=["ak","hb","sk","pf"].reduce(function(t,k){ return t+(vOn[k]?(+QV[k].b||0):0); },0), bu=vOn.ak?(+QV.ak.l||0):0, cost=0, yrs=end-age, tot=sp+rk;
         $("vaSpRes").style.display=sp>0?"":"none"; $("vaSpHint").style.display=sp>0?"none":""; if(!(sp>0)) return;
-        var gross=fvm(sp,yrs,vRate/100), net=cost>0?fvm(sp,yrs,Math.max(0,vRate-cost)/100):null, ein=sp*12*yrs, val=net!==null?net:gross;
+        var gross=fvm(sp,yrs,vRate/100), net=cost>0?fvm(sp,yrs,Math.max(0,vRate-cost)/100):null, ein=sp*12*yrs, val=net!==null?net:gross, pib=Math.max(0,parseDe(($("vaPib")||{}).value)||0), kf=1; if(pib>0){ kf=pib/Math.max(1,gross); val=pib; cost=0; net=null; } $("vaCard").classList.toggle("va-haspib",pib>0); var CA=pib>0?"":"ca. ";
         $("vaMix").innerHTML='<div class="bar">'+(rk>0?'<div class="rk" style="flex:'+rk+'"><span>Absicherung</span><b>'+E(rk)+'</b></div>':'')+'<div class="sp" style="flex:'+Math.max(1,sp)+'"><span>Vermögensaufbau</span><b>'+E(sp)+'</b></div></div><p>Dein Beitrag: <b>'+E(tot)+' im Monat</b> – davon '+E(rk)+' für die Absicherung und '+E(sp)+' für deinen Vermögensaufbau.'+(cost>0?' Kosten lt. Produktinformationsblatt: '+fmtNum.format(cost)+' % p. a.':'')+'</p>';
         // chart
         var W=960,H=280,L=60,R=930,T=34,B=232, pts=[], mx=1;
-        for(var t=0;t<=yrs+0.001;t+=0.5){ var g1=fvm(sp,t,vRate/100), n1=cost>0?fvm(sp,t,Math.max(0,vRate-cost)/100):null; pts.push([t,g1,n1,sp*12*t]); mx=Math.max(mx,g1); }
+        for(var t=0;t<=yrs+0.001;t+=0.5){ var g1=fvm(sp,t,vRate/100)*kf, n1=cost>0?fvm(sp,t,Math.max(0,vRate-cost)/100):null; pts.push([t,g1,n1,sp*12*t]); mx=Math.max(mx,g1); }
         var X=function(t){ return L+t/Math.max(1,yrs)*(R-L); }, Y=function(v){ return B-v/mx*(B-T); };
         var line=function(k){ return "M"+pts.map(function(p,i){ return (i?" L":"")+X(p[0]).toFixed(1)+","+Y(p[k]).toFixed(1); }).join(""); };
         var g=['<path d="'+line(1)+' L'+X(yrs)+','+B+' L'+X(0)+','+B+' Z" fill="#F2E7D3"/>','<path d="'+line(1)+'" fill="none" stroke="#B8955A" stroke-width="3"/>'];
@@ -9537,14 +9538,14 @@ module.exports = QRCode;
         g.push('<path d="'+line(3)+'" fill="none" stroke="#1B1915" stroke-width="2" stroke-dasharray="6 5"/><line x1="'+L+'" x2="'+R+'" y1="'+B+'" y2="'+B+'" stroke="#1B1915"/>');
         var a62=62-age; if(a62>0 && a62<yrs) g.push('<line x1="'+X(a62)+'" x2="'+X(a62)+'" y1="'+T+'" y2="'+B+'" stroke="#2E5E63" stroke-dasharray="4 4"/><text x="'+(X(a62)-6)+'" y="'+(T+12)+'" text-anchor="end" font-size="12.5" font-weight="700" fill="#2E5E63">ab 62: Steuervorteil</text>');
         [0,Math.round(yrs/2),yrs].forEach(function(t){ g.push('<text x="'+X(t)+'" y="'+(B+20)+'" text-anchor="middle" font-size="13" fill="#6B6358">'+fmtNum.format(age+t)+' J.</text>'); });
-        g.push('<text x="'+(R-4)+'" y="'+(Y(val)-10)+'" text-anchor="end" font-size="15" font-weight="700" fill="#6E5229">ca. '+E(val)+'</text>');
-        g.push('<g font-size="12.5"><rect x="'+L+'" y="4" width="14" height="4" fill="#B8955A"/><text x="'+(L+20)+'" y="10" fill="#1B1915">'+(cost>0?'vor Kosten':'mögliches Guthaben')+'</text>'+(cost>0?'<rect x="'+(L+110)+'" y="4" width="14" height="4" fill="#8E6C38"/><text x="'+(L+130)+'" y="10" fill="#1B1915">nach Kosten</text>':'')+'<line x1="'+(L+(cost>0?230:190))+'" x2="'+(L+(cost>0?252:212))+'" y1="6" y2="6" stroke="#1B1915" stroke-dasharray="5 4" stroke-width="2"/><text x="'+(L+(cost>0?258:218))+'" y="10" fill="#1B1915">eingezahlt</text></g>');
-        $("vaChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="font-family:Inter,Arial,sans-serif;width:100%;height:auto;display:block">'+g.join("")+'</svg><p class="gs-fine" style="text-align:left">Beispielrechnung mit '+vRate+' % p. a. angenommener Rendite auf den Vermögensaufbau'+(cost>0?', abzüglich '+fmtNum.format(cost)+' % Effektivkosten':', ohne Kosten')+', ohne Steuern, nicht garantiert. Eingezahlt: '+E(ein)+'.</p>';
+        g.push('<text x="'+(R-4)+'" y="'+(Y(val)-10)+'" text-anchor="end" font-size="15" font-weight="700" fill="#6E5229">'+CA+E(val)+'</text>');
+        g.push('<g font-size="12.5"><rect x="'+L+'" y="4" width="14" height="4" fill="#B8955A"/><text x="'+(L+20)+'" y="10" fill="#1B1915">'+(cost>0?'vor Kosten':(pib>0?'laut Produktinfo':'mögliches Guthaben'))+'</text>'+(cost>0?'<rect x="'+(L+110)+'" y="4" width="14" height="4" fill="#8E6C38"/><text x="'+(L+130)+'" y="10" fill="#1B1915">nach Kosten</text>':'')+'<line x1="'+(L+(cost>0?230:190))+'" x2="'+(L+(cost>0?252:212))+'" y1="6" y2="6" stroke="#1B1915" stroke-dasharray="5 4" stroke-width="2"/><text x="'+(L+(cost>0?258:218))+'" y="10" fill="#1B1915">eingezahlt</text></g>');
+        $("vaChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="font-family:Inter,Arial,sans-serif;width:100%;height:auto;display:block">'+g.join("")+'</svg>'+(pib>0?'<p class="gs-fine" style="text-align:left">Endbetrag laut Produktinformation der Generali: '+E(pib)+' mit '+fmtNum.format(end)+' – Hochrechnung, nicht garantiert. Verlauf vereinfacht dargestellt. Eingezahlt: '+E(ein)+'.</p>':'<p class="gs-fine" style="text-align:left">Beispielrechnung mit '+vRate+' % p. a. angenommener Rendite auf den Vermögensaufbau'+(cost>0?', abzüglich '+fmtNum.format(cost)+' % Effektivkosten':', ohne Kosten')+', ohne Steuern, nicht garantiert. Eingezahlt: '+E(ein)+'.</p>');
         // Kombi
         var rkSum=rk*12*yrs;
         $("vaKombi").innerHTML='<div class="x"><small>Nur Absicherung</small><h4>Du bleibst gesund</h4><b class="big">0 €</b><p>Du hast '+E(rkSum)+' für Schutz bezahlt – zu Recht. Aber am Ende bleibt nichts übrig.</p></div>'+
           '<div class="a"><small>Mit VASP</small><h4>Du wirst berufsunfähig</h4><b class="big">'+(bu>0?E(bu)+' / Monat':'BU-Rente')+'</b><p>Dein Einkommen ist gesichert – genau dafür ist die Absicherung da.</p></div>'+
-          '<div class="b"><small>Mit VASP</small><h4>Du bleibst gesund</h4><b class="big">ca. '+E(val)+'</b><p>Du warst '+fmtNum.format(yrs)+' Jahre abgesichert – <b>und</b> hast mit '+fmtNum.format(end)+' Vermögen aufgebaut.</p></div>';
+          '<div class="b"><small>Mit VASP</small><h4>Du bleibst gesund</h4><b class="big">'+CA+E(val)+'</b><p>Du warst '+fmtNum.format(yrs)+' Jahre abgesichert – <b>und</b> hast mit '+fmtNum.format(end)+' Vermögen aufgebaut.</p></div>';
         // Steuer
         var ertrag=Math.max(0,val-ein), half=ertrag*0.5*vSt/100, full=ertrag*vSt/100, mxT=Math.max(1,full);
         $("vaTax").innerHTML='<div><div class="bars"><div class="vtr"><span>Erträge voll versteuert</span><div class="full" style="width:'+Math.max(18,full/mxT*100)+'%">'+E(full)+' Steuer</div></div><div class="vtr"><span>Mit VASP ab 62: nur die Hälfte der Erträge</span><div class="half" style="width:'+Math.max(18,half/mxT*100)+'%">'+E(half)+' Steuer</div></div></div>'+
@@ -14245,5 +14246,11 @@ var qrcode = function() {
   window.vaSetSync=sync;
   box.addEventListener("click",function(e){ var b=e.target.closest("[data-bk]"); if(!b) return; var k=b.dataset.bk; window.vaOn[k]=!window.vaOn[k]; try{ localStorage.setItem("tea-va-on",JSON.stringify(window.vaOn)); }catch(x){} window.vaDraw(); });
   sync(); })();</script>
+<script>(function(){ var i=document.getElementById("vaPib"); if(!i) return; try{ i.value=localStorage.getItem("tea-va-pib")||""; }catch(e){}
+  i.addEventListener("input",function(){ try{ localStorage.setItem("tea-va-pib",i.value); }catch(e){} if(window.vaCalc) window.vaCalc(); });
+  i.addEventListener("change",function(){ var n=parseFloat(String(i.value).replace(/[^\d,]/g,"").replace(",",".")); if(n>0){ i.value=Math.round(n).toLocaleString("de-DE"); try{ localStorage.setItem("tea-va-pib",i.value); }catch(e){} } });
+  var IN=["vaAge","vaEnd","vaSp"], st={}; try{ st=JSON.parse(localStorage.getItem("tea-va-in"))||{}; }catch(e){}
+  IN.forEach(function(id){ var el=document.getElementById(id); if(!el) return; if(st[id]!=null&&st[id]!=="") el.value=st[id]; el.addEventListener("input",function(){ st[id]=el.value; try{ localStorage.setItem("tea-va-in",JSON.stringify(st)); }catch(e){} }); });
+  setTimeout(function(){ if(window.vaCalc) window.vaCalc(); },50); })();</script>
 </body>
 </html>
