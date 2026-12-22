@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="22.12. 22:50";</script>
+window.TEA_VER="22.12. 23:00";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3534,6 +3534,7 @@ body:not(.dp-sp) #stLeg{margin-top:12px}
 body:not(.dp-sp) .dp-sttr{display:none}
 @media(max-width:800px){.dp-sttr{position:static;width:auto;margin-bottom:10px}}
 #profile button{padding:6px 12px!important;font-size:13px!important}#profile{padding:3px!important}
+.dpg.ro{padding:2px 10px;background:#FBF4E4}
 </style>
 </head>
 <body>
@@ -13837,14 +13838,14 @@ var qrcode = function() {
     return false; }
   function pgS(){ var o; try{ o=JSON.parse(localStorage.getItem("tea-dp-prog")); }catch(e){} o=o||{}; o.p=o.p||{}; o.h=o.h||10; return o; }
   function pgV(o,r){ var v=o.p[r.it.id]; return v==null?(r.isCash?0:6):+v; }
-  function pgCtl(o,r){ var v=pgV(o,r); return '<span class="dpg" title="Angenommene Prognose für diesen Fonds"><em>Prognose</em><button type="button" data-pgd="'+r.it.id+'" data-d="-0.5" aria-label="weniger">−</button><b>'+String(v).replace(".",",")+' %</b><button type="button" data-pgd="'+r.it.id+'" data-d="0.5" aria-label="mehr">+</button></span>'; }
+  function pgCtl(o,r,ro){ var v=pgV(o,r), t=String(v).replace(".",",")+' %'; if(ro) return '<span class="dpg ro"><em>Prognose</em><b>'+t+'</b></span>'; return '<span class="dpg" title="Angenommene Prognose für diesen Fonds"><em>Prognose</em><button type="button" data-pgd="'+r.it.id+'" data-d="-0.5" aria-label="weniger">−</button><b>'+t+'</b><button type="button" data-pgd="'+r.it.id+'" data-d="0.5" aria-label="mehr">+</button></span>'; }
   function fvM(a,p,n){ var m=p/1200; return m?a*(Math.pow(1+m,n)-1)/m:a*n; }
   function grow(x,p,n){ return x*Math.pow(1+p/1200,n); }
   function progBox(avg,val,inv,H,has){ var b=$("dpProg"); if(!b){ b=document.createElement("div"); b.id="dpProg"; b.className="dp-prog no-print-x"; var k=document.querySelector("main .kpis"); k.parentNode.insertBefore(b,k.nextSibling); }
     b.style.display=has?"":"none"; if(!has) return;
     b.innerHTML='<div class="l"><small>Angenommene Prognose</small><b>Ø '+avg.toLocaleString("de-DE",{maximumFractionDigits:1})+' % p. a.</b><span>je Fonds unten einstellbar</span></div><div class="m"><small>In '+H+' Jahren ca.</small><b>'+E0(val)+'</b><span>eingesetzt '+E0(inv)+(val>inv?' · Zuwachs ca. '+E0(val-inv):'')+'</span></div><div class="h">'+[5,10,15,20,25].map(function(x){ return '<button type="button" data-pgh="'+x+'" class="'+(x===H?'on':'')+'">'+x+' J.</button>'; }).join("")+'</div><p>Modellrechnung mit selbst angenommenen Werten – keine Garantie, Fonds können schwanken und Verluste bringen.</p>'; }
   function progSp(sel,amt,T,esc){ var o=pgS(), H=o.h, n=H*12, val=0, wsum=0;
-    [].forEach.call($("rows").querySelectorAll(".dps-row"),function(el,i){ var r=sel[i]; if(!r) return; var nm=el.querySelector(".nm"); if(nm&&!nm.querySelector(".dpg")) nm.insertAdjacentHTML("beforeend",pgCtl(o,r)); });
+    [].forEach.call($("rows").querySelectorAll(".dps-row"),function(el,i){ var r=sel[i]; if(!r) return; var nm=el.querySelector(".nm"); if(nm&&!nm.querySelector(".dpg")) nm.insertAdjacentHTML("beforeend",pgCtl(o,r,!!sp2().done)); });
     sel.forEach(function(r){ var a=amt(r), p=pgV(o,r); val+=fvM(a,p,n); wsum+=a*p; });
     lab("kRest","In "+H+" Jahren"); $("kRest").textContent=E0(T*n); $("kRestS").textContent="selbst eingezahlt";
     $("thead").innerHTML="<tr><th>Fonds</th><th>Anteil</th><th>Rate / Monat</th><th>Pro Jahr</th><th>Prognose</th><th>In "+H+" J. eingezahlt</th><th>In "+H+" J. ca.</th></tr>";
@@ -13852,7 +13853,7 @@ var qrcode = function() {
     $("tfoot").innerHTML='<tr><td>Gesamt</td><td class="num">'+(T?"100 %":"–")+'</td><td class="num">'+E2(T)+'</td><td class="num">'+E0(T*12)+'</td><td class="num">'+(T?"Ø "+(wsum/T).toLocaleString("de-DE",{maximumFractionDigits:1})+" %":"–")+'</td><td class="num">'+E0(T*n)+'</td><td class="num">'+E0(val)+'</td></tr>';
     progBox(T?wsum/T:0,val,T*n,H,T>0); }
   function progEin(rows,esc){ var o=pgS(), H=o.h, N=H*12, sel=rows.filter(function(r){ return (+r.it.pct||0)>0; }), val=0, inv=0, wsum=0, per={};
-    [].forEach.call($("rows").querySelectorAll(".dpe-row"),function(el,i){ var r=sel[i]; if(!r) return; var nm=el.querySelector(".nm"); if(nm&&!nm.querySelector(".dpg")) nm.insertAdjacentHTML("beforeend",pgCtl(o,r)); });
+    [].forEach.call($("rows").querySelectorAll(".dpe-row"),function(el,i){ var r=sel[i]; if(!r) return; var nm=el.querySelector(".nm"); if(nm&&!nm.querySelector(".dpg")) nm.insertAdjacentHTML("beforeend",pgCtl(o,r,!!einC().done)); });
     sel.forEach(function(r){ var p=pgV(o,r), x; if(r.isCash){ x=grow(r.total,p,N); } else { var mo=Math.max(1,Math.min(N,+r.months||1)), rt=(r.rest||0)/mo; x=grow(r.sofort||0,p,N)+(r.rest>0?grow(fvM(rt,p,mo),p,N-mo):0); } per[r.it.id]=x; val+=x; inv+=r.total; wsum+=r.total*p; });
     var th=$("thead").querySelector("tr"); if(th){ th.insertAdjacentHTML("beforeend",'<th class="dpg-c">Prognose</th><th class="dpg-c">In '+H+' J. ca.</th>'); }
     var trs=$("tbody").querySelectorAll("tr"); rows.forEach(function(r,i){ var tr=trs[i]; if(!tr) return; [].forEach.call(tr.querySelectorAll(".dpg-c"),function(c){ c.remove(); }); var on=(+r.it.pct||0)>0; tr.insertAdjacentHTML("beforeend",'<td class="num dpg-c">'+(on?String(pgV(o,r)).replace(".",",")+' %':'')+'</td><td class="num dpg-c"><b>'+(on?E0(per[r.it.id]||0):'')+'</b></td>'); });
