@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 05:40";</script>
+window.TEA_VER="23.12. 06:10";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3690,6 +3690,14 @@ body:not(.dp-sp) .dp-sttr{display:none}
 #pyStage .py-badge{right:auto;left:16px;top:60px;text-align:left}
 @media(max-width:700px){html,body{overflow-x:clip}}
 .va-pib{margin-top:10px}.va-pib p{font-size:12.5px;color:#7A7266;margin:6px 0 0}#vaCard.va-haspib .va-rate{display:none}
+.ak-vsp-t{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #E6D9C0;border-radius:12px;padding:9px 12px;margin:10px 0 12px;cursor:pointer;font-size:14.5px}.ak-vsp-t input{width:17px;height:17px;accent-color:#8E6C38;margin-top:2px}.ak-vsp-t small{display:block;color:#7A7266;font-size:12.5px}
+#akCard.ak-novasp .ak-vaspw{display:none!important}
+#pyStage:not(.py-sb) .py-badge{display:none!important}
+#pyStage.py-sb .py-badge{left:auto!important;right:0!important;top:36%!important;transform:translateY(-50%);text-align:center!important;padding:26px 34px!important;border-radius:26px!important;min-width:280px;box-shadow:0 24px 60px rgba(142,108,56,.3),inset 0 0 0 2px #D9BC7E!important;animation:pySb .7s cubic-bezier(.3,1.4,.5,1) both}
+#pyStage.py-sb .py-badge small{font-size:13px!important;letter-spacing:.2em}#pyStage.py-sb .py-badge b{font-size:clamp(48px,5.2vw,72px)!important;line-height:1.05;margin:6px 0 2px}#pyStage.py-sb .py-badge i{font-size:17px;font-style:normal;color:#6B6358}
+#pyStage.py-sb .py-l{opacity:.3;transition:opacity .5s}
+@keyframes pySb{from{opacity:0;transform:translateY(-50%) scale(.7)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.ak-set-in{display:flex;flex-direction:column;gap:8px}.ak-set-in label:has(#akVasp){order:-1;background:#FFF8EA;border:1.5px solid #D9BC7E;border-radius:12px;padding:9px 12px}
 </style>
 </head>
 <body>
@@ -5204,7 +5212,7 @@ setTopic(topic);
 </html></script>
 
 <section class="wrap ak-sec"><section class="card ak-card" id="akCard">
-  <div class="ak-set no-print"><label title="Zwei Folien für einen bestehenden Vertrag ein-/ausblenden"><input type="checkbox" id="akQc"><i></i>Quick-Check Bestand: zwei Folien für einen bestehenden Vertrag zeigen</label><label title="Goldener Button auf der letzten Folie"><input type="checkbox" id="akVasp"><i></i>Letzte Folie: goldener Button „Beitragsvorteil mit VASP“</label></div>
+  <div class="ak-set no-print"><label title="Zwei Folien für einen bestehenden Vertrag ein-/ausblenden"><input type="checkbox" id="akQc"><i></i>Quick-Check Bestand: zwei Folien für einen bestehenden Vertrag zeigen</label><label title="Goldener Button auf der letzten Folie"><input type="checkbox" id="akVasp"><i></i><b>VASP in Gold zeigen</b>&nbsp;– letzter Button „Beitragsvorteil mit VASP“ (aus bei reiner BU)</label></div>
   <div class="ak-head"><div><div class="eyebrow" id="akEb">Arbeitskraftabsicherung</div><h2>Dein wertvollstes Kapital: deine Arbeitskraft</h2></div>
     <div class="ak-hbtn no-print"><div class="ak-prod" id="akProd"><button type="button" data-akp="bu">Berufsunfähigkeit</button><button type="button" data-akp="gf">Grundfähigkeit</button></div><button class="btn ghost" type="button" id="akNotes">Sprechzettel</button><button class="btn" type="button" id="akFull">▶ Vollbild</button></div></div>
   <details class="ak-prep no-print"><summary>Vorbereitung · Zahlen des Mandanten</summary>
@@ -9951,7 +9959,7 @@ module.exports = QRCode;
       [].forEach.call(document.querySelectorAll("#akProd [data-akp]"),function(b){ b.addEventListener("click",function(){ a.prod=b.dataset.akp; saveA(); if(step>=S0.length) step=S0.length; render(); }); });
       window.akRender=render;
       $("akQc").addEventListener("change",function(){ a.qc=this.checked; saveA(); step=a.qc?S0.length:Math.min(step,S0.length-1); render(); });
-      var akP=teaVis.ctx.ak=function(){ return c(); }; teaVis.panel("ak","akCard",function(){ return S0.concat(a.qc?QC:[],a.prod==="gf"?SGF:SBU); },function(){ render(); },'<div class="tv-h">Zahlen des Mandanten</div><div id="akPrepSlot"></div><div class="tv-h">Bestand</div><div id="akQcSlot"></div>',"⚙ Einstellungen");
+      var akP=teaVis.ctx.ak=function(){ return c(); }; teaVis.panel("ak","akCard",function(){ return S0.concat(a.qc?QC:[],a.prod==="gf"?SGF:SBU); },function(){ render(); },'<div class="tv-h">Zahlen des Mandanten</div><div id="akPrepSlot"></div><div class="tv-h">VASP &amp; Bestand</div><div id="akQcSlot"></div>',"⚙ Einstellungen");
       (function(){ var c=$("akCard"), old=c.querySelector("details.ak-prep:not(.tv-prep)"), inn=old&&old.querySelector(".ak-in"), qc=c.querySelector(".ak-set"); if(inn) $("akPrepSlot").appendChild(inn); if(old) old.parentNode.removeChild(old); if(qc){ $("akQcSlot").appendChild(qc); qc.classList.add("ak-set-in"); } })();
       document.querySelector("#akCard .ak-next").addEventListener("click",function(){ if(step<S.length-1){ step++; render(); } });
       document.querySelector("#akCard .ak-prev").addEventListener("click",function(){ if(step>0){ step--; render(); } });
@@ -14252,5 +14260,20 @@ var qrcode = function() {
   var IN=["vaAge","vaEnd","vaSp"], st={}; try{ st=JSON.parse(localStorage.getItem("tea-va-in"))||{}; }catch(e){}
   IN.forEach(function(id){ var el=document.getElementById(id); if(!el) return; if(st[id]!=null&&st[id]!=="") el.value=st[id]; el.addEventListener("input",function(){ st[id]=el.value; try{ localStorage.setItem("tea-va-in",JSON.stringify(st)); }catch(e){} }); });
   setTimeout(function(){ if(window.vaCalc) window.vaCalc(); },50); })();</script>
+<script>(function(){ var st=document.getElementById("pyStage"), card=document.getElementById("pyCard"); if(!st||!card) return;
+  /* Sparbetrag = eigener letzter Klick nach "Mittelfristig" */
+  function badge(){ return document.getElementById("pyBadge"); }
+  function can(){ return st.classList.contains("done")&&badge()&&!st.classList.contains("py-sb"); }
+  function fw(e){ if(can()){ st.classList.add("py-sb"); if(e){ e.preventDefault(); e.stopImmediatePropagation(); } return true; } return false; }
+  function bw(e){ if(st.classList.contains("py-sb")){ st.classList.remove("py-sb"); if(e){ e.preventDefault(); e.stopImmediatePropagation(); } return true; } return false; }
+  new MutationObserver(function(){ if(!st.classList.contains("done")) st.classList.remove("py-sb"); }).observe(st,{attributes:true,attributeFilter:["class"]});
+  document.addEventListener("keydown",function(e){ if(!document.body.classList.contains("pg-py")) return; var t=e.target.tagName; if(t==="INPUT"||t==="TEXTAREA") return;
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown") fw(e); else if(e.key==="ArrowLeft"||e.key==="PageUp") bw(e); },true);
+  var nx=card.querySelector(".ak-next"), pv=card.querySelector(".ak-prev");
+  if(pv) pv.addEventListener("click",function(e){ bw(e); },true);
+  st.addEventListener("click",function(e){ if(e.target.closest(".py-b[data-go]")) return; if(e.target.closest("svg")||e.target.closest(".py-badge")) fw(e); },true);
+  new MutationObserver(function(){ if(nx) nx.style.visibility=(can()?"visible":nx.style.visibility); }).observe(st,{attributes:true,attributeFilter:["class","data-step"]});
+  if(nx) nx.addEventListener("click",function(e){ fw(e); },true);
+})();</script>
 </body>
 </html>
