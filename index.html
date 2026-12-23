@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 20:25";</script>
+window.TEA_VER="23.12. 20:30";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3906,6 +3906,7 @@ button.fp2-inf{border:0;padding:0;cursor:pointer}
 .fp2-pmb textarea{width:100%;box-sizing:border-box;font:13.5px/1.5 Inter,system-ui,sans-serif;border:1.5px solid #E6D9C0;border-radius:12px;padding:12px;background:#fff;resize:vertical;color:#2A241C}
 .fp2-pmc{align-self:flex-start;border:0;cursor:pointer;background:#8E6C38;color:#fff;font:700 15px Inter,system-ui,sans-serif;padding:12px 20px;border-radius:999px}
 .fp2-pmx{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;color:#8A7F6E;cursor:pointer}
+.fp2-cm{border:0;cursor:pointer;margin-left:8px;background:#25A35A;color:#fff;font:700 12.5px/1 Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;vertical-align:1px;box-shadow:0 4px 12px rgba(37,163,90,.25)}.fp2-cm:hover{background:#1E8A4B}
 </style>
 </head>
 <body>
@@ -13669,7 +13670,7 @@ var qrcode = function() {
     ["Fürsprecherliste anlegen: Wer aus deiner Potenzialliste mag dich, kennt viele Leute und würde dich weiterempfehlen? Diese Namen trägst du ein – der goldene Button unten bringt dich direkt hin.","Nicht bewerten – „der hat kein Geld“ ist eine Vermutung, kein Fakt","Mindestens 100 Namen zusammentragen – zwei Abende à 60 Minuten","Zwei Netzwerk-Termine für die nächsten drei Monate aussuchen<button type=\"button\" class=\"fp2-inf\" data-tprompt=\"net\" title=\"Prompt für Claude oder ChatGPT\" aria-label=\"Prompt für die Terminsuche anzeigen\">i</button>","Umfeld nach Lebenssituation sortieren: Berufsstart, Familie, Immobilie, Selbstständigkeit","Ergebnis mit deinem Coach besprechen","Bootcamp<a class=\"fp2-inf\" href=\"https://myablefy.com/payer/s/tim.wolff.dvag/courses/boot-camp-qualitaet-vom-ersten-tag?course_session_id=12010436&amp;lesson_id=1999950\" target=\"_blank\" rel=\"noopener\" title=\"Zum Bootcamp-Videokurs\" aria-label=\"Bootcamp-Videokurs öffnen\">i</a> · Videokurs: Arbeitskreislauf I"]],
    ["Vom Nebenberuf in den Hauptberuf","Wie der Übergang geplant wird","Monat 1",
     "Nebenberuflich anfangen ist kein halber Einstieg, sondern der sichere: Du behältst dein Einkommen, während du lernst. Zuerst machen wir deine eigene Analyse – so erlebst du die Beratung aus Mandantensicht. Nebenberuflich (Monat 1–6) → Übergang (Monat 7–11) → Hauptberuf (ab Monat 12). Der Wechsel kommt, wenn vier Bedingungen erfüllt sind: Einkommen trägt stabil, Rücklage steht, Sachkunde läuft und du führst Termine sicher allein, Stufen erreicht. Ehrlich gesagt: Wer nebenberuflich keine 8–12 Stunden pro Woche findet, schafft den Übergang nicht.",
-    ["Wunscheinkommen bestimmen – mit der Businessplan-Mappe<button type=\"button\" class=\"fp2-inf\" data-tbiz title=\"Businessplan-Mappe herunterladen (Excel)\" aria-label=\"Businessplan-Mappe herunterladen\">i</button> in Termine umrechnen","Die ersten Fürsprecher-Gespräche mit deinem Coach vereinbaren"]],
+    ["Wunscheinkommen bestimmen – mit der Businessplan-Mappe<button type=\"button\" class=\"fp2-inf\" data-tbiz title=\"Businessplan-Mappe herunterladen (Excel)\" aria-label=\"Businessplan-Mappe herunterladen\">i</button> in Termine umrechnen","Die ersten Fürsprecher-Gespräche mit deinem Coach vereinbaren <button type=\"button\" class=\"fp2-cm\" data-tcoachmsg=\"fs\">💬 Coach informieren</button>"]],
    ["Rücklagen & Startkapital","Finanzielle Absicherung – gemeinsam mit deinem Coach","Monat 1–2",
     "Selbstständige verdienen unregelmäßig – tragbar wird das nur mit einem Puffer. Wer die Miete vom nächsten Abschluss abhängig macht, berät nicht mehr frei. Ziel: 3–6 Monatsausgaben Reserve, aufgebaut in den 6 Monaten vor dem Wechsel. Eintrittsgebühr oder Warenlager gibt es nicht. Jeden Punkt gehst du Zahl für Zahl mit deinem Coach durch.",
     ["Fixkosten aufschreiben – ehrlich, mit Kontoauszug daneben","Monatsbedarf berechnen","Reserve aufbauen: 3–6 Monatsausgaben auf einem getrennten Konto","Startkosten einplanen: Ausbildung, Fahrtkosten, Technik, Beiträge","Steuerrücklage einrichten – separates Konto ab dem ersten Euro","Eigene Absicherung prüfen: KV, Berufsunfähigkeit, Altersvorsorge"]],
@@ -13739,6 +13740,10 @@ var qrcode = function() {
       try{ navigator.clipboard.writeText(t.value).then(ok,function(){ t.select(); document.execCommand("copy"); ok(); }); }catch(e){ t.select(); try{ document.execCommand("copy"); }catch(_){} ok(); } }); }
   if(!window.__fpPrompt){ window.__fpPrompt=1; document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-tprompt]"); if(!b) return; e.preventDefault(); e.stopPropagation(); promptBox(); },true); }
 
+  if(!window.__fpCm){ window.__fpCm=1; document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-tcoachmsg]"); if(!b) return; e.preventDefault(); e.stopPropagation();
+    var d=String(T.ctel||"").replace(/[^\d+]/g,""); if(d.indexOf("+")===0) d=d.slice(1); else if(d.indexOf("00")===0) d=d.slice(2); else if(d.indexOf("0")===0) d="49"+d.slice(1);
+    var t="Hey, ich bin bei Schritt 4 in meinem Fahrplan 🚀\n\nIch möchte die ersten Fürsprecher-Gespräche mit dir vereinbaren. Wann passt es dir? Bei mir gehen zum Beispiel: [Tage / Uhrzeiten eintragen]";
+    var u="https://wa.me/"+d+"?text="+encodeURIComponent(t), w=null; try{ w=window.open(u,"_blank"); }catch(x){} if(!w) location.href=u; },true); }
   function doneUrl(cur){ var s=STEPS[cur], nx=STEPS[cur+1], d=String(T.ctel||"").replace(/[^\d+]/g,""); if(d.indexOf("+")===0) d=d.slice(1); else if(d.indexOf("00")===0) d=d.slice(2); else if(d.indexOf("0")===0) d="49"+d.slice(1);
     var t="Hey, kurzes Update aus meinem Fahrplan ✅\n\nSchritt "+(cur+1)+" „"+s[0]+"“ ist geschafft – alle "+s[4].length+" Aufgaben erledigt."+(nx?"\n\nAls Nächstes: Schritt "+(cur+2)+" „"+nx[0]+"“. Wann können wir kurz sprechen?":"\n\nDamit habe ich alle Schritte geschafft! 🎉 Wann sprechen wir über den nächsten Schritt?");
     return "https://wa.me/"+d+"?text="+encodeURIComponent(t); }
@@ -13756,7 +13761,7 @@ var qrcode = function() {
         return '<button type="button" class="fp2-n'+(x.done?' done':'')+(i===cur?' cur':'')+(i===first&&!x.done?' next':'')+(lock[i]?' lock':'')+'" data-tstep="'+i+'"'+(lock[i]?' disabled':'')+' title="'+(lock[i]?'Gesperrt – erst alle Aufgaben im Schritt davor abhaken':s[0].replace(/"/g,''))+'"><i>'+(lock[i]?'🔒':x.done?'✓':(i+1))+'</i><span>'+s[0]+'</span></button>'; }).join("")+'</div></div>'; }).join('<div class="fp2-arr">›</div>')+'</div>';
     var s=STEPS[cur], x=sd[cur];
     var card='<div class="fp2-card"><div class="fp2-ch"><div class="fp2-cn">'+(cur+1)+'</div><div><small>'+(cur===first&&!x.done?'Dein nächster Schritt':'Schritt '+(cur+1)+' von 10')+' · '+s[2]+'</small><h3>'+s[0]+'</h3><em>'+s[1]+'</em></div>'+(x.tot?'<div class="fp2-ring" style="--p:'+(x.tot?x.d/x.tot*100:0)+'"><b>'+x.d+'/'+x.tot+'</b></div>':'')+'</div><p>'+s[3]+'</p>'+
-      (x.tot?'<div class="fp2-todo">'+s[4].map(function(t,j){ return '<label class="ta-ck"><input type="checkbox" data-ttodo="'+cur+'-'+j+'"'+(T.todo[cur+"-"+j]?' checked':'')+'><span>'+t+'</span></label>'; }).join("")+'</div>':'')+(x.tot&&x.d===x.tot?doneBox(cur):'')+
+      (x.tot?'<div class="fp2-todo">'+s[4].map(function(t,j){ return '<label class="ta-ck"><input type="checkbox" data-ttodo="'+cur+'-'+j+'"'+(T.todo[cur+"-"+j]?' checked':'')+'><span>'+t+'</span></label>'; }).join("")+'</div>':'')+(x.tot&&x.d===x.tot&&cur!==3?doneBox(cur):'')+
       '<div class="fp2-act">'+(cur===1||cur===2?'<button type="button" class="fp2-gold" data-tgo="'+(cur===1?'pot':'fs')+'"><span>✦</span> Jetzt zur '+(cur===1?'Potenzialliste':'Fürsprecherliste')+' <em>Reiter „Netzwerk“ ›</em></button>':'')+(cur===7?'<button type="button" class="btn ghost" data-ttab="kr">→ Zur Karriereleiter</button>':'')+(cur===9?'<button type="button" class="btn ghost" data-ttab="ck">→ Zur Checkliste</button>':'')+
       '<span class="fp2-nav">'+(cur>0?'<button type="button" data-tstep="'+(cur-1)+'">‹ Schritt '+cur+'</button>':'')+(cur<9?(lock[cur+1]?'<button type="button" class="fp2-lk" disabled title="Erst alle Haken in diesem Schritt setzen">🔒 Schritt '+(cur+2)+' – erst alle Haken</button>':'<button type="button" data-tstep="'+(cur+1)+'">Schritt '+(cur+2)+' ›</button>'):'')+'</span></div></div>';
     /* 12 Monate als Route */
