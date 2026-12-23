@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 10:10";</script>
+window.TEA_VER="23.12. 10:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -13972,9 +13972,9 @@ function foView(){ var card=function(t,big,txt,tag){ return '<div class="fo-c"><
   ["paN1","paN2"].forEach(function(id,ix){ var el=document.getElementById(id); if(!el) return; el.addEventListener("click",function(e){ e.stopPropagation(); }); el.addEventListener("input",function(){ P[ix?"n2":"n1"]=el.value.trim(); save(); ui(); }); });
   new MutationObserver(ui).observe(document.body,{attributes:true,attributeFilter:["class"]}); ui();
   window.teaPaarRes=openRes;
-  var DUPDEF=["life","staat","bavtopf","avdtopf","priv","loesung"];
+  var DUPDEF=["life","staat","basisinfo","bavtopf","avdtopf","priv","loesung"]; if(Array.isArray(P.rlDup)&&!P.bMig){ if(P.rlDup.indexOf("basisinfo")<0) P.rlDup.push("basisinfo"); P.bMig=1; save(); }
   window.teaPaar=function(){ return {on:!!P.on,cur:P.cur||1,nm:nm,akDup:!!P.akDup,rlDup:Array.isArray(P.rlDup)?P.rlDup:DUPDEF}; };
-  var RLD=[["life","Dein Wunsch"],["staat","Gesetzliche Rente & was schon da ist"],["luecke","Deine Lücke"],["bavtopf","Betriebsrente"],["avdtopf","Altersvorsorgedepot (Grafik)"],["avx","AVD: bis 85 oder lebenslang"],["priv","Private Vorsorge"],["entn","Entnahmeplan"],["loesung","Die Lösung – deine Empfehlung"],["toepfe","Zwei Töpfe"],["zahl","Dein Betrag am Tag"]];
+  var RLD=[["life","Dein Wunsch"],["staat","Gesetzliche Rente & was schon da ist"],["luecke","Deine Lücke"],["basisinfo","Basisrente (Rente 2:1)"],["bavtopf","Betriebsrente"],["avdtopf","Altersvorsorgedepot (Grafik)"],["avx","AVD: bis 85 oder lebenslang"],["priv","Private Vorsorge"],["entn","Entnahmeplan"],["loesung","Die Lösung – deine Empfehlung"],["toepfe","Zwei Töpfe"],["zahl","Dein Betrag am Tag"]];
   var HOST={rente:"#rlSet",ak:"#akCard .ak-prep",vasp:"#vaEd",kv:"#kvCard .selprep"};
   function setHtml(p){ var h='<div class="pa-st-h">👥 Paar-Beratung</div><div class="pa-st-r"><span>Zahlen bearbeiten von</span><span class="pa-seg"><button type="button" data-pgo="1" class="'+(P.cur===1?'on':'')+'">'+esc(nm(1))+'</button><button type="button" data-pgo="2" class="'+(P.cur===2?'on':'')+'">'+esc(nm(2))+'</button></span></div>';
     if(p==="ak") h+='<label class="pa-ck"><input type="checkbox" data-pad="ak"'+(P.akDup?' checked':'')+'><span><b>BU für beide gewünscht</b><small>Dann kommt „Dein Einkommen bleibt“ zweimal – mit den Zahlen von '+esc(nm(1))+' und von '+esc(nm(2))+'. Alle anderen Folien nur einmal.</small></span></label>';
