@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="24.12. 00:55";</script>
+window.TEA_VER="24.12. 01:00";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3958,6 +3958,7 @@ abbr.gl{text-decoration:none;border-bottom:1.5px dotted #B8955A;cursor:help}abbr
 .fp3-gla{max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:6px}.fp3-gla p{margin:0;font-size:14px;line-height:1.5;color:#4F4A42}.fp3-gla p b{font:700 14px Inter,system-ui,sans-serif!important;color:#8E6C38;margin-right:4px}
 .fp3-gl{text-transform:none!important;letter-spacing:0!important;font-size:12.5px}
 .fp3-mb{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}.fp3-mb span{font-size:13.5px;color:#6B6358}.fp3-mb span button{border:1.5px solid #E2D2B2;background:#fff;cursor:pointer;font:700 13px Inter,system-ui,sans-serif;color:#8E6C38;padding:8px 14px;border-radius:999px;margin-left:4px}
+#taTabs .ta-glb{background:#FFF6E2!important;border-color:#D9BC7E!important;color:#8E6C38!important}
 </style>
 </head>
 <body>
@@ -14013,7 +14014,7 @@ function foView(){ var c3=function(ic,t,big,short,tag,more){ return '<div class=
     return '<div class="tah"><div class="tah-l"><div class="tah-ey">#TeamErfolgsakademie · Fahrplan für Starter</div><h1 class="tah-h">Arbeite für das,<br><span class="wbh-shine">was dir wirklich wichtig ist.</span></h1><p class="tah-sub">Dein Weg in die Königsklasse der Vermögensberatung – vom ersten Schritt bis in den Hauptberuf.</p>'+
       '<div class="tah-t">'+TL.map(function(t,i){ return '<button type="button" data-ttab="'+t[0]+'" style="animation-delay:'+(0.2+i*0.08)+'s"><i>'+t[1]+'</i><b>'+t[2]+'</b></button>'; }).join("")+'</div></div><div class="tah-r">'+svg+'</div></div>'; }
   function render(){ var sec=$("taStage"); if(!sec) return; document.body.classList.toggle("ta-home",T.tab==="home");
-    $("taTabs").innerHTML=TABS.map(function(x){ return '<button type="button" data-ttab="'+x[0]+'" class="'+(T.tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("");
+    $("taTabs").innerHTML=TABS.map(function(x){ return '<button type="button" data-ttab="'+x[0]+'" class="'+(T.tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("")+'<button type="button" class="ta-glb" data-tgl="all" title="Alle Fachbegriffe erklärt">📖 Glossar</button>';
     var v=T.tab==="home"?hoView():T.tab==="nw"?nwView():T.tab==="sk"?skView():T.tab==="kg"?kgView():T.tab==="kr"?krView():T.tab==="fo"?foView():T.tab==="ck"?ckView():fpView();
     var tl={fp:"Dein Fahrplan",nw:"Netzwerkanalyse",sk:"Deine Stärken",kg:"Das Kontaktgespräch",kr:"Karriere & Einkommen",fo:"Förderung & Extras 2026",ck:"Checkliste für den Start"}[T.tab];
     sec.innerHTML=(T.tab!=="nw"?'':'<div class="ta-coach no-print"><button type="button" data-tcoach="1">📤 Stand an meinen Coach</button><span>per WhatsApp · nur Zahlen, keine Namen</span></div>')+(T.tab==="fp"||T.tab==="home"?'':'<div class="ta-head"><small>Fahrplan · Starter</small><h2>'+tl+'</h2></div>')+v;
