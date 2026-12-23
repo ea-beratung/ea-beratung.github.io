@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 22:35";</script>
+window.TEA_VER="23.12. 22:45";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3937,6 +3937,13 @@ button.fp2-inf{border:0;padding:0;cursor:pointer}
 .pd-lg{display:inline-flex;align-items:center;gap:5px;margin:0 8px 0 2px;font-weight:600;white-space:nowrap}.pd-lg .pd{width:13px;height:13px;cursor:default;transform:none;box-shadow:none}
 tr.fsrow td{background:#FFF6E6}tr.fsrow i.pd{cursor:default;width:16px;height:16px}tr.fsrow i.pd:not(.on){opacity:.2}
 tr.fsrow td{text-align:left}
+.fp2-why2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px;text-align:center}
+.fp2-why2 div{background:#fff;border:1.5px solid #EADFCB;border-radius:20px;padding:16px 8px 14px;box-shadow:0 8px 22px rgba(142,108,56,.08);transition:transform .2s,box-shadow .2s,border-color .2s;animation:kiUp .5s both}
+.fp2-why2 div:hover{transform:translateY(-6px);border-color:#C9A24E;box-shadow:0 16px 30px rgba(142,108,56,.2)}
+.fp2-why2 svg{width:36px;height:36px;stroke:#A88449;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fp2-why2 b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;margin-top:6px;color:#1B1915}.fp2-why2 small{display:block;font-size:12.5px;color:#7A6F60;margin-top:3px}
+@media(max-width:760px){.fp2-why2{grid-template-columns:repeat(2,1fr)}.fp2-why2 div:last-child{grid-column:1/-1}}
+.fp2-why2 small{text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:12.5px!important;color:#7A6F60!important}
 </style>
 </head>
 <body>
@@ -13821,7 +13828,7 @@ var qrcode = function() {
         (key?'<text x="'+p[0]+'" y="'+(up?p[1]-60:p[1]+70)+'" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="1.5" fill="#A88449">'+t[0].toUpperCase()+'</text>':'')+'</g>'; });
     g+='<text x="38" y="132" font-size="12" font-weight="800" letter-spacing="2" fill="#A88449">START</text><text x="960" y="458" font-size="24">🏁</text></svg>';
     var sel=TL[rs], box='<div class="fp2-rb"><small>'+sel[0]+'</small><b>'+sel[1]+'</b><span>'+sel[2]+'</span></div>';
-    return '<div class="ta-hero fp2-hero"><small>Fahrplan & Ausbildungskonzept</small><h2>Arbeite für das,<br><span>was dir wirklich wichtig ist.</span></h2><p>Dein Weg in die Königsklasse der Vermögensberatung – Schritt für Schritt. Du musst nicht alles auf einmal machen: Immer nur der nächste Schritt zählt.</p><div class="fp2-why">'+["Familie","Eigenes Zuhause","Freiheit","Sicherheit","Selbstbestimmt"].map(function(x){ return '<span>'+x+'</span>'; }).join("")+'</div></div>'+
+    return '<div class="ta-hero fp2-hero"><small>Fahrplan & Ausbildungskonzept</small><h2>Arbeite für das,<br><span>was dir wirklich wichtig ist.</span></h2><p>Dein Weg in die Königsklasse der Vermögensberatung – Schritt für Schritt. Du musst nicht alles auf einmal machen: Immer nur der nächste Schritt zählt.</p><div class="fp2-why2">'+[["Familie","Zeit für die, die zählen",'<circle cx="8" cy="7" r="3"/><circle cx="16" cy="8" r="2.5"/><path d="M2 20c.5-4 3-6 6-6s5.5 2 6 6M13 20c.4-3 2-4.5 4-4.5s3.6 1.5 4 4.5"/>'],["Eigenes Zuhause","Ein Ort, der dir gehört",'<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/>'],["Freiheit","Du entscheidest, wann",'<path d="M3 18c4-1 6-6 9-12 3 6 5 11 9 12"/><circle cx="12" cy="4" r="1.5"/>'],["Sicherheit","Ein Polster für alles",'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'],["Selbstbestimmt","Dein Weg, dein Tempo",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>']].map(function(x,i){ return '<div style="animation-delay:'+(0.1+i*0.08)+'s"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'; }).join("")+'</div></div>'+
       '<div class="fp2-sum"><div class="fp2-seg">'+sd.map(function(x,i){ return '<i class="'+(x.done?'on':'')+(i===first?' nx':'')+'"></i>'; }).join("")+'</div><span><b>'+nDone+' von 10</b> Schritten geschafft</span></div>'+
       road+card+
       '<h3 class="ta-h3">Zwölf Monate in die Selbstständigkeit</h3><p class="fp2-sub">Deine Route durchs erste Jahr – tippe auf eine Station. ★ = großer Meilenstein.</p><div class="fp2-gw">'+g+'</div>'+box+
