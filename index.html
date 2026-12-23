@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 22:15";</script>
+window.TEA_VER="23.12. 22:35";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3930,6 +3930,13 @@ button.fp2-inf{border:0;padding:0;cursor:pointer}
 .hb4-c.ok{border-color:#2F7A4F;background:#F2F9F3}.hb4-c.ok .hb4-n{background:#2F7A4F}
 .hb4-f{margin-top:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.hb4-f b{font-size:15px;color:#4F4A42}.hb4-bar{flex:1 1 200px;height:12px;border-radius:99px;background:#fff;overflow:hidden;border:1px solid #E6D9C0}.hb4-bar i{display:block;height:100%;background:linear-gradient(90deg,#C9A24E,#2F7A4F);transition:width .4s}
 .hb4-f.go b{color:#2F7A4F;font-size:17px}
+.pdw{white-space:nowrap;min-width:150px}.pd-g{display:inline-flex;gap:5px;vertical-align:middle}
+.pd{all:unset;box-sizing:border-box;display:inline-block;width:20px;height:20px;border-radius:50%;cursor:pointer;opacity:.28;transition:all .15s;border:2px solid transparent}.pd:hover{opacity:.75;transform:scale(1.12)}.pd.on{opacity:1;transform:scale(1.18);border-color:#fff;box-shadow:0 0 0 2px currentColor}
+.pd.p0{background:#B5443A;color:#B5443A}.pd.p1{background:#C9776A;color:#C9776A}.pd.p2{background:#C9A86A;color:#C9A86A}.pd.p3{background:#9DAF83;color:#9DAF83}.pd.p4{background:#7C97AD;color:#7C97AD}
+.pd-l{display:inline-block;width:64px;font-style:normal;font-size:12px;font-weight:700;color:#5E574C;margin-left:8px;vertical-align:middle}
+.pd-lg{display:inline-flex;align-items:center;gap:5px;margin:0 8px 0 2px;font-weight:600;white-space:nowrap}.pd-lg .pd{width:13px;height:13px;cursor:default;transform:none;box-shadow:none}
+tr.fsrow td{background:#FFF6E6}tr.fsrow i.pd{cursor:default;width:16px;height:16px}tr.fsrow i.pd:not(.on){opacity:.2}
+tr.fsrow td{text-align:left}
 </style>
 </head>
 <body>
@@ -13678,7 +13685,7 @@ var qrcode = function() {
   var esc=function(t){ return String(t==null?"":t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
   function ld(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v||d; }catch(e){ return d; } }
   function sv(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-  var T=ld("tea-ta-v1",{}); ["todo","ck"].forEach(function(k){ if(!T[k]) T[k]={}; }); ["pot","fs","top","tel"].forEach(function(k){ if(!T[k]) T[k]=[]; }); if(!T.st) T.st={}; if(!T.tab) T.tab="fp"; if(!T.nw) T.nw="pot"; if(!T.kg) T.kg="mind";
+  var T=ld("tea-ta-v1",{}); ["todo","ck"].forEach(function(k){ if(!T[k]) T[k]={}; }); ["pot","fs","top","tel"].forEach(function(k){ if(!T[k]) T[k]=[]; }); if(!T.st) T.st={}; if(!T.tab) T.tab="fp"; if(!T.nw) T.nw="pyr"; if(!T.kg) T.kg="mind";
   function save(){ sv("tea-ta-v1",T); }
   var POT=["sehr heiß","heiß","warm","lauwarm","kalt"], POTQ=["1/1","2/1","3/1","5/1","20/1"];
   var STEPS=[
@@ -13724,7 +13731,9 @@ var qrcode = function() {
   var openStep=-1, showImp=false, impSeed=0;
   function nf(n,d){ return Number(n).toLocaleString("de-DE",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
   function chips(key,list,cur){ return '<div class="ta-chips">'+list.map(function(x){ return '<button type="button" data-tc="'+key+'" data-v="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("")+'</div>'; }
-  function potCount(){ return T.pot.filter(function(r){ return r&&(r[0]||"").trim(); }).length; }
+  function fsExtra(){ var inPot={}; T.pot.forEach(function(r){ if(r&&(r[0]||"").trim()) inPot[(r[0]||"").trim().toLowerCase()]=1; }); return T.fs.filter(function(r){ var n=r&&(r[0]||"").trim(); return n&&!inPot[n.toLowerCase()]; }); }
+  function potCount(){ return potCountRaw()+fsExtra().length; }
+  function potCountRaw(){ return T.pot.filter(function(r){ return r&&(r[0]||"").trim(); }).length; }
   function amp(n){ return n>100?"g":n>=50?"y":"r"; }
   function ampHTML(){ var n=potCount(), a=amp(n), msg=a==="g"?"Stark – du hast ein echtes Fundament. Ziel: 150.":a==="y"?"Gute Basis – aber da geht noch was. Über 100 wird’s grün.":"Das ist erst der Anfang – die meisten kennen viel mehr Menschen.";
     return '<div class="ta-amp '+a+'"><div class="ta-light"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="ta-ampt"><b>'+n+' Kontakte</b><span>'+msg+'</span><div class="ta-pb"><i style="width:'+Math.min(100,n/150*100)+'%"></i><em style="left:'+(50/150*100)+'%"></em><em style="left:'+(100/150*100)+'%"></em></div><small>rot unter 50 · gelb 50–100 · grün über 100 · Ziel 150</small></div><button type="button" class="btn" data-tdone="1">✓ Ich habe alle Kontakte raus</button></div>'; }
@@ -13735,22 +13744,23 @@ var qrcode = function() {
       '<div class="ta-why"><h4>Warum das so wichtig ist</h4><ul><li><b>Fast jeder kennt 150 bis 250 Menschen beim Namen.</b> Wer bei '+(n||30)+' aufhört, hat nicht zu Ende gedacht – nicht, weil es keine weiteren gibt.</li><li><b>Die Zahlen hinter dem Telefon:</b> Aus 12 Wählversuchen werden im Schnitt 4 Gespräche, 2 Termine und 1 Mandant. Wer wenige Namen hat, ist nach zwei Wochen „leer“ – und gerät unter Druck.</li><li><b>Druck spürt jeder Mandant.</b> Wer genug Namen hat, kann entspannt telefonieren und ein Nein leicht nehmen.</li><li><b>Die Kontaktpyramide:</b> Bei den warmen Kontakten liegt die größte Schnittmenge mit deinen künftigen Mandanten – aber nur, wenn sie auf der Liste stehen.</li><li><b>Nicht bewerten:</b> „Der hat kein Geld“ oder „die braucht das nicht“ sind Vermutungen. Erst aufschreiben, sortiert wird mit deinem Coach.</li></ul></div>'+
       '<h4>Hier findest du noch Kontakte</h4><div class="ta-impg">'+pick.map(function(x,k){ return '<div class="'+(k<3?'hot':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><em>'+x[2]+'</em></div>'; }).join("")+'</div><div class="ta-act"><button type="button" class="btn ghost" data-tgo="gs">💡 Gedankenstütze öffnen</button><button type="button" class="btn ghost" data-timp="1">🔀 Andere Impulse zuerst</button></div></div>'; }
   function rowsTable(key,cols,n0,step){ var L=T[key]; if(!T.rows) T.rows={}; var n=Math.max(n0,T.rows[key]||0,Math.ceil(L.length/step)*step);
-    return '<div class="ta-tw"><table class="ta-t"><thead><tr><th>#</th>'+cols.map(function(c){ return '<th>'+c[0]+'</th>'; }).join("")+'</tr></thead><tbody>'+Array.apply(null,Array(n)).map(function(_,i){ var r=L[i]||[];
+    var FX=key==="pot"?T.fs.filter(function(r){ return r&&(r[0]||"").trim(); }):[];
+    return '<div class="ta-tw"><table class="ta-t"><thead><tr><th>#</th>'+cols.map(function(c){ return '<th>'+c[0]+'</th>'; }).join("")+'</tr></thead><tbody>'+FX.map(function(r){ return '<tr class="fsrow"><td class="nr">🤝</td><td><b>'+esc(r[0])+'</b></td><td colspan="'+(cols.length-3)+'"><small>Fürsprecher'+(r[1]?' · '+esc(r[1]):'')+' – bearbeiten im Reiter „Fürsprecher“</small></td><td class="pdw"><span class="pd-g">'+POT.map(function(p,pi){ return '<i class="pd p'+pi+(pi===0?' on':'')+'"></i>'; }).join("")+'</span><em class="pd-l">sehr heiß</em></td><td></td></tr>'; }).join("")+Array.apply(null,Array(n)).map(function(_,i){ var r=L[i]||[];
       return '<tr><td class="nr">'+(i+1)+'</td>'+cols.map(function(c,j){ var v=r[j]==null?"":r[j];
-        if(c[1]==="pot") return '<td><select data-tr="'+key+'" data-i="'+i+'" data-j="'+j+'" class="p'+POT.indexOf(v)+'"><option value=""></option>'+POT.map(function(p){ return '<option'+(p===v?' selected':'')+'>'+p+'</option>'; }).join("")+'</select></td>';
+        if(c[1]==="pot") return '<td class="pdw"><span class="pd-g">'+POT.map(function(p,pi){ return '<button type="button" class="pd p'+pi+(p===v?' on':'')+'" data-tpot="'+key+'" data-i="'+i+'" data-j="'+j+'" data-v="'+p+'" title="'+p+'" aria-label="'+p+'"></button>'; }).join("")+'</span><em class="pd-l">'+(v||'')+'</em></td>';
         if(c[1]==="ck") return '<td class="c"><input type="checkbox" data-tr="'+key+'" data-i="'+i+'" data-j="'+j+'"'+(v?' checked':'')+'></td>';
         return '<td><input data-tr="'+key+'" data-i="'+i+'" data-j="'+j+'" value="'+esc(v)+'"'+(c[1]?' type="'+c[1]+'"':'')+(c[2]?' placeholder="'+c[2]+'"':'')+'></td>'; }).join("")+'</tr>'; }).join("")+'</tbody></table></div>'+
       '<div class="ta-act"><button type="button" class="btn ghost" data-tmore="'+key+'">＋ '+step+' Zeilen</button><button type="button" class="btn ghost" data-tprint="'+key+'">🖨 Drucken / PDF</button></div>'; }
   var COLS={pot:[["Name"],["Alter"],["Beruf"],["Familienstand"],["Kinder"],["Telefon","tel"],["Potenzial","pot"],["Termin","ck"]],fs:[["Name"],["Beziehung"],["Warum Fürsprecher?"],["Gespräch am","date"],["✓","ck"]],top:[["Name"],["Alter"],["Beruf"],["Bemerkung"]],tel:[["Datum","date"],["Gewählt","number"],["Erreicht","number"],["Termine","number"],["Notiz"]]};
-  function pyrHTML(){ var cnt=POT.map(function(p){ return T.pot.filter(function(r){ return r&&r[6]===p; }).length; }), W=[150,250,350,450,560], g='';
+  function pyrHTML(){ var cnt=POT.map(function(p,pi){ return T.pot.filter(function(r){ return r&&r[6]===p; }).length+(pi===0?fsExtra().length:0); }), W=[150,250,350,450,560], g='';
     POT.forEach(function(p,i){ var w=W[i], x=(600-w)/2, y=20+i*62; g+='<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="54" rx="10" class="pt'+i+'"/><text x="300" y="'+(y+25)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">'+p+' · '+POTQ[i]+'</text><text x="300" y="'+(y+45)+'" text-anchor="middle" font-size="13" fill="#fff">'+cnt[i]+' auf deiner Liste</text></g>'; });
     return '<svg viewBox="0 0 600 340" class="ta-pyr">'+g+'</svg>'; }
-  function nwView(){ var m=T.nw, h=ampHTML()+(showImp?impHTML():'')+'<div class="nw2-t">'+[["pot","📋","Potenzialliste","Alle Namen sammeln – Ziel 150","1"],["gs","💡","Gedankenstütze","Wen kennst du noch? Fragen, die erinnern","2"],["pyr","🔺","Kontaktpyramide","Wer ist heiß, warm, kalt?","3"],["fs","🤝","Fürsprecher","Die Menschen, die dich empfehlen","4"],["top","⭐","Top-20 Team","Wer passt zu dir ins Team?","5"]].map(function(x){ return '<button type="button" data-tc="nw" data-v="'+x[0]+'" class="'+(m===x[0]?'on':'')+'"><i>'+x[1]+'</i><small>Schritt '+x[4]+'</small><b>'+x[2]+'</b><span>'+x[3]+'</span></button>'; }).join("")+'</div>';
+  function nwView(){ var m=T.nw, h=ampHTML()+(showImp?impHTML():'')+'<div class="nw2-t">'+[["pyr","🔺","Kontaktpyramide","Wer ist heiß, warm, kalt?","1"],["fs","🤝","Fürsprecher","Die Menschen, die dich empfehlen","2"],["pot","📋","Potenzialliste","Alle Namen sammeln – Ziel 150","3"],["gs","💡","Gedankenstütze","Wen kennst du noch? Fragen, die erinnern","4"],["top","⭐","Top-20 Team","Wer passt zu dir ins Team?","5"]].map(function(x){ return '<button type="button" data-tc="nw" data-v="'+x[0]+'" class="'+(m===x[0]?'on':'')+'"><i>'+x[1]+'</i><small>Schritt '+x[4]+'</small><b>'+x[2]+'</b><span>'+x[3]+'</span></button>'; }).join("")+'</div>';
     if(m==="pyr") h+='<div class="ta-2"><div>'+pyrHTML()+'</div><div class="ta-txt"><h3>Die Kontaktpyramide</h3><p><b>„Dein Netzwerk ist dein Erfolg“</b> (Porter Gale)</p><p><b>Ganz oben – deine Fürsprecher:</b> die Menschen, die dir am nächsten sind. Sehr heiße Kontakte: Fast jedes Gespräch wird ein Termin (1 von 1).</p><p><b>In der Mitte – die größte Schnittmenge:</b> Bei den warmen Kontakten liegt die größte Schnittmenge mit deinen künftigen Mandanten.</p><p><b>Die Regel:</b> Je wärmer der Kontakt, desto leichter das Gespräch – 1 von 1 statt 1 von 20.</p><p class="ta-fine">Die Zahlen in der Pyramide kommen aus deiner Potenzialliste (Spalte „Potenzial“).</p></div></div>';
     else if(m==="gs") h+='<p class="ta-in">Geh die Fragen einzeln durch und schreib jeden Namen auf, der dir einfällt – ohne zu bewerten. So kommst du von 30 auf 100 Namen.</p><div class="ta-quick"><input id="taQuick" placeholder="Name eintippen und Enter – landet direkt in der Potenzialliste" autocomplete="off"><button type="button" class="btn" data-tq="1">＋ Hinzufügen</button></div><div class="ta-gs">'+GS.map(function(g){ return '<div><b>'+g[0]+' '+g[1]+'</b><ul>'+g[2].map(function(q){ return '<li>'+q+'</li>'; }).join("")+'</ul></div>'; }).join("")+'</div>';
     else if(m==="fs") h+='<p class="ta-in"><b>Sehr heiß: deine Fürsprecher.</b> Die Menschen aus deinem engsten Umfeld – Partner, Familie, engste Freunde. Gewinne ihre Unterstützung, bevor du Fremde berätst.</p>'+rowsTable("fs",COLS.fs,14,7);
     else if(m==="top") h+='<p class="ta-in"><b>Dein zukünftiges Team:</b> Wer aus deinem Netzwerk passt zu dir, hat Lust auf Neues und will Verantwortung übernehmen? Mit wem könntest du dich gemeinsam selbstständig machen?</p>'+rowsTable("top",COLS.top,20,10);
-    else h+='<p class="ta-in">Ziel: 150 Kontakte. Potenzial nach der Kontaktpyramide: sehr heiß · heiß · warm · lauwarm · kalt. <span class="ta-priv">🔒 Die Namen bleiben nur in diesem Browser.</span></p>'+rowsTable("pot",COLS.pot,30,30);
+    else h+='<p class="ta-in">Ziel: 150 Kontakte. Tippe beim Potenzial einfach die Farbe an: '+POT.map(function(p,pi){ return '<span class="pd-lg"><i class="pd p'+pi+' on"></i>'+p+'</span>'; }).join("")+' Deine Fürsprecher stehen automatisch oben als „sehr heiß“. <span class="ta-priv">🔒 Die Namen bleiben nur in diesem Browser.</span></p>'+rowsTable("pot",COLS.pot,30,30);
     return h; }
   function netPrompt(){ var d=new Date().toLocaleDateString("de-DE");
     return "Ich habe mich gerade als Vermögensberater selbstständig gemacht und möchte mein Netzwerk aufbauen.\n\nMeine Region: [DEINE STADT / PLZ eintragen]\nHeute ist der "+d+".\n\nBitte such mir konkrete Netzwerk-Veranstaltungen in den nächsten 3 Monaten – vor Ort im Umkreis von ca. 30 km und digital. Zum Beispiel: Unternehmer-Stammtische, Business-Frühstücke, Gründertreffen, IHK- oder Handwerkskammer-Veranstaltungen, Netzwerk-Chapter mit Gastbesuch, Messen, Vereins- und Sport-Events.\n\nGib mir pro Termin: Name, Datum, Uhrzeit, Ort (oder online), Kosten, Link zur Anmeldung und in einem Satz, warum er sich für mich lohnt.\nNimm nur Termine auf, die du mit einer Quelle belegen kannst – keine erfundenen Daten.\n\nZum Schluss: Welche 2 Termine empfiehlst du mir und warum?"; }
@@ -13945,6 +13955,8 @@ function foView(){ var c3=function(ic,t,big,short,tag,more){ return '<div class=
     on("[data-tq]",quickAdd);
     var q=$("taQuick"); if(q) q.addEventListener("keydown",function(e){ e.stopPropagation(); if(e.key==="Enter") quickAdd(); });
     [].forEach.call(root.querySelectorAll("[data-ttodo]"),function(c){ c.addEventListener("change",function(){ T.todo[c.dataset.ttodo]=c.checked; save(); var si=+c.dataset.ttodo.split("-")[0], st=STEPS[si]; justDone=(c.checked&&st&&st[4].every(function(z,j){ return T.todo[si+"-"+j]; }))?si:-1; if(justDone>=0) openStep=si; render(); if(justDone>=0){ var bx=document.querySelector(".fp2-done"); if(bx) bx.scrollIntoView({behavior:"smooth",block:"center"}); } justDone=-1; }); });
+    [].forEach.call(root.querySelectorAll("[data-tpot]"),function(b){ b.addEventListener("click",function(){ var k=b.dataset.tpot, i=+b.dataset.i, j=+b.dataset.j; while(T[k].length<=i) T[k].push([]); var r=T[k][i]||[], v=b.classList.contains("on")?"":b.dataset.v; r[j]=v; T[k][i]=r; save();
+      [].forEach.call(b.parentNode.children,function(x){ x.classList.toggle("on",x===b&&!!v); }); var l=b.parentNode.parentNode.querySelector(".pd-l"); if(l) l.textContent=v; }); });
     [].forEach.call(root.querySelectorAll("[data-thb]"),function(c){ c.addEventListener("click",function(){ T.hb=T.hb||{}; var k=c.dataset.thb; T.hb[k]=!T.hb[k]; save(); render(); }); });
     [].forEach.call(root.querySelectorAll("[data-tctel]"),function(c){ c.addEventListener("keydown",function(e){ e.stopPropagation(); }); c.addEventListener("change",function(){ T.ctel=c.value.trim(); save(); render(); }); });
     [].forEach.call(root.querySelectorAll(".fp2-qr[data-q]"),function(d){ if(typeof qrcode!=="function") return; try{ var q=qrcode(0,"L"); q.addData(d.dataset.q,"Byte"); q.make(); var n=q.getModuleCount(), m=3, cell=4, z=(n+2*m)*cell, cv=document.createElement("canvas"); cv.width=cv.height=z; var x=cv.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,z,z); x.fillStyle="#1B1915"; for(var r=0;r<n;r++) for(var k=0;k<n;k++) if(q.isDark(r,k)) x.fillRect((k+m)*cell,(r+m)*cell,cell,cell); d.innerHTML=""; d.appendChild(cv); }catch(e){} });
@@ -13963,10 +13975,13 @@ function foView(){ var c3=function(ic,t,big,short,tag,more){ return '<div class=
     try{ var zz=(JSON.parse(localStorage.getItem("tea-wbt-v1"))||{}).zz||{}; Object.keys(zz).forEach(function(w){ var z=zz[w]||{}; tel[0]+=+z.a||0; tel[1]+=+z.e||0; tel[2]+=+z.t||0; }); }catch(e){}
     var ck={A:[0,0],B:[0,0]}; ["A","B"].forEach(function(L){ CK[L].forEach(function(g,gi){ g[1].forEach(function(t,ti){ ck[L][1]++; if(T.ck[L+gi+"-"+ti]) ck[L][0]++; }); }); });
     var nm=""; try{ nm=((JSON.parse(localStorage.getItem("tea-wbx-v1"))||{}).name||"").trim(); }catch(e){}
-    var L=["📊 *Mein Stand – Teamaufbau*"+(nm?" ("+nm+")":"")+" · "+new Date().toLocaleDateString("de-DE"),"",
+    hot[0]+=fsExtra().length;
+    var L=["📊 *Meine Netzwerkanalyse*"+(nm?" ("+nm+")":"")+" · "+new Date().toLocaleDateString("de-DE"),"",
+      "🤝 Fürsprecher: *"+fs+"*"+(fs?" · Gespräch geführt: "+fsd:""),
       "👥 Kontakte: *"+n+"* "+em+" (Ziel 150)"+(n?"\n    sehr heiß "+hot[0]+" · heiß "+hot[1]+" · warm "+hot[2]+" · lauwarm "+hot[3]+" · kalt "+hot[4]+"\n    Termin vereinbart: "+ter:""),
-      "🤝 Fürsprecher: "+fs+(fs?" · Gespräch geführt: "+fsd:""),
-      "⭐ Top-20 Team: "+top,
+      "⭐ Top-20 Team: *"+top+"*"];
+    return L.join("\n");
+    var L0=[
       "🗺 Fahrplan: "+dn+" / "+all+" To-dos"+(next?"\n    als Nächstes: Schritt "+next:" ✅"),
       "📞 Telefon: "+tel[0]+" gewählt → "+tel[1]+" erreicht → "+tel[2]+" Termine",
       "✅ Checkliste Start: "+ck.A[0]+" / "+ck.A[1]+" · Hauptberuf: "+ck.B[0]+" / "+ck.B[1],
