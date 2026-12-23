@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 11:40";</script>
+window.TEA_VER="23.12. 15:20";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3881,6 +3881,8 @@ body.flow-on .ak-card.full{padding-bottom:28px!important}
 .cmp-r{padding:10px 4px;border-top:1px solid #F1E8D6;animation:kiUp .4s both}.cmp-r i{font-style:normal;font-size:22px}.cmp-r b{font-size:15px}.cmp-a{color:#9A8C74;font-size:14px;text-decoration:line-through;text-decoration-color:rgba(176,64,48,.35)}.cmp-b{background:#EAF4EC;color:#1F5A37;font-weight:700;font-size:14.5px;border-radius:12px;padding:8px 12px}
 .cmp .cmp-f{font-size:11.5px;color:#9A8C74;margin:12px 0 0}
 @media(max-width:700px){.cmp-h{display:none}.cmp-r{grid-template-columns:30px 1fr}.cmp-a,.cmp-b{grid-column:1/-1}}
+#umReset{opacity:.55}#umReset.has{opacity:1;border-color:#C9822E!important;color:#9A5A12!important;background:#FFF4E2!important}#umReset.sure{background:#B04030!important;color:#fff!important;border-color:#B04030!important}
+body.ak-full #umReset,.ak-card.full #umReset{display:none!important}
 </style>
 </head>
 <body>
@@ -4017,7 +4019,7 @@ body.flow-on .ak-card.full{padding-bottom:28px!important}
 </section></section>
 <section class="wrap um-sec"><section class="card ak-card" id="umCard">
   <div class="ak-head"><div><div class="eyebrow">Umfrage</div><h2>Finanzwissen</h2></div>
-    <div class="ak-hbtn no-print"><button class="btn" type="button" id="umFull">▶ Vollbild</button></div></div>
+    <div class="ak-hbtn no-print"><button class="btn ghost um-rs" type="button" id="umReset" title="Alle Antworten löschen – für einen neuen Mandanten">↺ Zurücksetzen</button><button class="btn" type="button" id="umFull">▶ Vollbild</button></div></div>
   <details class="ak-prep no-print um-set" id="umSet"><summary>⚙ Fragen auswählen</summary><div class="um-sh"><b id="umSelN"></b><span><button type="button" class="btn ghost" id="umSelDef">Standard (20)</button><button type="button" class="btn ghost" id="umSelAll">Alle</button></span></div><div class="um-sl" id="umSelL"></div></details>
   <div class="ak-nav"><button type="button" class="ak-prev" aria-label="Zurück">‹</button><div class="ak-dots"></div><button type="button" class="ak-next" aria-label="Weiter">›</button></div>
   <div class="ak-stage" id="umStage"></div>
@@ -10610,7 +10612,7 @@ module.exports = QRCode;
       if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,function(){ fb(); }); else fb();
       function fb(){ var ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(err){} ta.remove(); } }); });
     [].forEach.call(st.querySelectorAll("[data-umnew]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); if(!b.classList.contains("sure")){ b.classList.add("sure"); b.textContent="Sicher? Alle Antworten löschen – nochmal tippen"; setTimeout(function(){ if(b.isConnected){ b.classList.remove("sure"); b.textContent="↺ Neue Umfrage starten"; } },4000); return; } V={a:{}}; save(); step=0; openQ={}; render(); }); });
-    if(window.teaNotesApply) window.teaNotesApply(); }
+    umMark(); if(window.teaNotesApply) window.teaNotesApply(); }
   function nav(d){ var Pg=pages(); if(step+d<0||step+d>Pg.length-1) return; step+=d; openQ={}; render(); }
   document.querySelector("#umCard .ak-next").addEventListener("click",function(){ nav(1); });
   document.querySelector("#umCard .ak-prev").addEventListener("click",function(){ nav(-1); });
@@ -10655,6 +10657,8 @@ module.exports = QRCode;
     var html='<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Umfrage'+(nm?' – '+esc(nm):'')+'</title><style>body{font-family:Inter,Arial,sans-serif;color:#1B1915;margin:30px 40px}small{letter-spacing:.18em;font-size:10px;font-weight:700;color:#8E6C38;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:28px;margin:6px 0 2px}.m{color:#6B6358;margin-bottom:16px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #E6DCC8;padding:7px 8px;vertical-align:top;font-size:13px}td.q{width:44%;color:#6B6358}tr.s td{background:#F6EEDD;font-weight:800;color:#8E6C38;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.ok{color:#3F7F55;font-weight:700}.no{color:#B5443A;font-weight:700}.t{white-space:normal;margin-top:2px}.um-gl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}.um-gl div{border:1px solid #E6DCC8;border-radius:10px;padding:8px 10px;background:#FBF7EF}.um-gl small{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#8E6C38;font-weight:700;margin:0}.um-gl b{display:block;font-family:Georgia,serif;font-size:17px;margin-top:3px}.um-gl span{display:block;font-size:11px;color:#6B6358;margin-top:2px}tr{break-inside:avoid}@page{margin:12mm}</style></head><body><small>#TeamErfolgsakademie · Umfrage · '+esc(TIT[vr()][1])+'</small><h1>Zusammenfassung'+(nm?' – '+esc(nm):'')+'</h1><div class="m">'+d+'</div>'+glance()+'<table>'+rows+'</table><script>setTimeout(function(){print()},300)<\/script></body></html>';
     var w=null; try{ w=window.open("","_blank"); }catch(e){} if(w){ w.document.open(); w.document.write(html); w.document.close(); return; }
     var f=document.createElement("iframe"); f.style.cssText="position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0"; document.body.appendChild(f); var dd=f.contentWindow.document; dd.open(); dd.write(html.replace(/<script>[\s\S]*?<\/script>/,"")); dd.close(); setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){} setTimeout(function(){ f.remove(); },60000); },400); }
+  function umMark(){ var b=$("umReset"); if(!b) return; var n=Object.keys(V.a||{}).filter(function(x){ var v=V.a[x]; return v!==""&&v!=null&&!(Array.isArray(v)&&!v.length); }).length; b.classList.toggle("has",n>0); if(!b.classList.contains("sure")) b.textContent=n>0?"↺ Zurücksetzen ("+n+" Antworten gespeichert)":"↺ Zurücksetzen"; }
+  $("umReset").addEventListener("click",function(e){ e.stopPropagation(); var b=this; if(!b.classList.contains("has")) return; if(!b.classList.contains("sure")){ b.classList.add("sure"); b.textContent="Sicher? Alle Antworten löschen – nochmal tippen"; setTimeout(function(){ b.classList.remove("sure"); umMark(); },4000); return; } b.classList.remove("sure"); V={a:{}}; save(); step=0; openQ={}; render(); b.textContent="✓ Zurückgesetzt – bereit für neuen Mandanten"; setTimeout(umMark,2500); });
   $("umPrint").addEventListener("click",umPrint);
   window.umRender=function(){ V=null; try{ V=JSON.parse(localStorage.getItem("tea-um-v1")); }catch(e){} if(!V||!V.a) V={a:{}}; render(); };
   window.umSetVar=function(x){ try{ localStorage.setItem("tea-um-var",x); }catch(e){} step=0; [].forEach.call(document.querySelectorAll("#umVar [data-v]"),function(b){ b.classList.toggle("on",b.dataset.v===x); }); window.umHero(); render(); };
