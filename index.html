@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 09:40";</script>
+window.TEA_VER="23.12. 10:10";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3810,6 +3810,18 @@ body.flow-on .ak-card.full{padding-bottom:28px!important}
 .fo-t em{font-style:normal;font-size:10.5px;letter-spacing:.04em;background:#F6EEDD;color:#6E5229;border-radius:99px;padding:2px 8px;white-space:nowrap}
 .fo-b{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:700;margin:4px 0 4px;color:#2A241C}.fo-c p{font-size:13.5px;color:#5E574C;margin:0;line-height:1.45}
 .ta-t.fo-tl td:last-child,.ta-t.fo-tl th:last-child{text-align:left}.ta-t.fo-tl td:nth-child(2){white-space:nowrap}
+.pa-st{border:1.5px dashed #D9BC7E;border-radius:12px;padding:10px 12px;margin:8px 0 12px;background:#FFFDF6;font-size:13.5px}
+.pa-st-h{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8E6C38;margin-bottom:6px}
+.pa-st-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pa-st-r>span:first-child{font-weight:700;color:#6B6358}
+.pa-st .pa-seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;color:#6E5229}.pa-st .pa-seg button.on{background:#fff;box-shadow:0 2px 6px rgba(110,82,41,.2);color:#1B1915}
+.pa-ck{display:flex;gap:9px;align-items:flex-start;margin-top:10px;cursor:pointer}.pa-ck input,.pa-dl input{accent-color:#8E6C38;width:16px;height:16px;margin-top:2px;flex:none}.pa-ck small{display:block;color:#7A7266;font-size:12px}
+.pa-st-s{margin-top:10px;font-weight:700;color:#6B6358}.pa-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px;margin-top:6px}.pa-dl label{display:flex;gap:7px;align-items:flex-start;cursor:pointer}
+.pa-tag{display:inline-block;margin:0 auto 6px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8E6C38;background:#F6EEDD;border:1px solid #E3CC9A;border-radius:99px;padding:3px 12px}
+.ak-scr>.pa-tag,.gs-scr>.pa-tag{display:table;margin:0 auto 6px}
+.pa-ro input,.pa-ro button,.pa-ro [data-akm]{pointer-events:none}
+.pa-badge{top:auto!important;bottom:14px!important;left:14px!important;right:auto!important;transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:0!important}
+.pa-badge .pa-r{all:unset;cursor:pointer;font:600 11px Inter,system-ui,sans-serif;color:#8E6C38;background:rgba(255,253,246,.85);border:1px solid #E3CC9A;border-radius:99px;padding:4px 10px;opacity:.55;transition:opacity .2s}.pa-badge .pa-r:hover{opacity:1}
+.pa-badge{left:96px!important;bottom:22px!important}
 </style>
 </head>
 <body>
@@ -6979,7 +6991,10 @@ setTopic(topic);
     ];
     window.rlInfo=function(){ try{ calc(); var pi=planInfo(); return {v:v,st:st,pi:pi}; }catch(e){ return null; } };
     function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
-    function gsList(){ var sk=v.skip||{}; return gsOrdered().filter(function(x){ return !sk[x.k] && (!x.show||x.show()); }); }
+    function gsList(){ var sk=v.skip||{}, L=gsOrdered().filter(function(x){ return !sk[x.k] && (!x.show||x.show()); }), PP=window.teaPaar&&window.teaPaar();
+      if(!PP||!PP.on) return L; var out=[]; L.forEach(function(x){ if(PP.rlDup.indexOf(x.k)>=0){ out.push(rlMk(x,1,PP)); out.push(rlMk(x,2,PP)); } else out.push(x); }); return out; }
+    function rlWith(who,PP,fn){ if(who===PP.cur) return fn(); var keep=v, raw=null; try{ raw=JSON.parse(localStorage.getItem("tea-p"+who+":tea-rl-v1")||"null"); }catch(e){} v=Object.assign({},d,raw||{}); var r; try{ calc(); r=fn(); } finally { v=keep; calc(); } return r; }
+    function rlMk(x,who,PP){ return {k:x.k+"~"+who, note:x.note, show:x.show, enter:x.enter?function(d){ return rlWith(who,PP,function(){ return x.enter(d); }); }:null, step:x.step?function(d){ return rlWith(who,PP,function(){ return x.step(d); }); }:null, html:function(){ return rlWith(who,PP,function(){ return '<div class="pa-tag">'+esc(PP.nm(who))+'</div>'+x.html(); }); }, after:x.after?function(m){ rlWith(who,PP,function(){ x.after(m); }); }:null}; }
     function gsRender(dir){ var L=gsList(); GSI=Math.max(0,Math.min(L.length-1,GSI)); var sc=L[GSI], m=$("gsMain");
       m.innerHTML='<div class="gs-scr '+(dir<0?'back':'')+'">'+sc.html()+'</div>'; if(sc.after) sc.after(m); grow(m);
       $("gsDots").innerHTML=L.map(function(x,i){ return '<i class="'+(i===GSI?'on':(i<GSI?'done':''))+'"></i>'; }).join("");
@@ -10059,7 +10074,12 @@ module.exports = QRCode;
       function house(x){ var g=['<svg viewBox="0 0 300 260"><polygon points="150,10 290,90 10,90" fill="#8E6C38"/><rect x="30" y="90" width="240" height="160" fill="#F7F0E2" stroke="#8E6C38" stroke-width="3"/>'];
         for(var r=0;r<3;r++) for(var cI=0;cI<2;cI++){ var x0=55+cI*120, y0=105+r*48; g.push('<rect x="'+x0+'" y="'+y0+'" width="70" height="36" rx="4" fill="#fff" stroke="#B8955A" stroke-width="2"/><text x="'+(x0+35)+'" y="'+(y0+23)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#6E5229" font-family="Inter,Arial,sans-serif">'+(LV.rent?Eu(a.rent):'?')+'</text>'); }
         g.push('</svg>'); return g.join(""); }
-      function render(keep){ var x=c(), st0=$("akStage"); if(!st0) return; var pr=a.prod==="gf"?"gf":"bu"; S=teaVis.filter("ak",S0.concat(a.qc?QC:[],pr==="gf"?SGF:SBU)); $("akQc").checked=!!a.qc; if(step>=S.length) step=S.length-1;
+      function render(keep){ var x=c(), st0=$("akStage"); if(!st0) return; var pr=a.prod==="gf"?"gf":"bu"; S=teaVis.filter("ak",S0.concat(a.qc?QC:[],pr==="gf"?SGF:SBU));
+        var PP=window.teaPaar&&window.teaPaar(); if(PP&&PP.on&&PP.akDup){ var di=-1; S.forEach(function(o,i){ if(o.t==="Dein Einkommen bleibt"||o.t==="Wir zahlen – auch wenn du weiterarbeitest") di=i; });
+          if(di>=0){ var o0=S[di], mk=function(who){ return {t:o0.t+" · "+PP.nm(who), note:o0.note, h:function(x){ var tg='<div class="pa-tag">'+String(PP.nm(who)).replace(/</g,"&lt;")+'</div>'; if(who===PP.cur) return tg+o0.h(x);
+              var keep=a, raw=null; try{ raw=JSON.parse(localStorage.getItem("tea-p"+who+":tea-ak-v1")||"null"); }catch(e){} a=Object.assign({},d,raw||{}); a.akM=keep.akM; var r=""; try{ r=tg+'<div class="pa-ro">'+o0.h(c())+'</div>'; } finally { a=keep; } return r; }}; };
+            S=S.slice(0,di).concat([mk(1),mk(2)],S.slice(di+1)); } }
+        $("akQc").checked=!!a.qc; if(step>=S.length) step=S.length-1;
         $("akEb").textContent="Arbeitskraftabsicherung · "+(pr==="gf"?"Grundfähigkeit":"Berufsunfähigkeit"); [].forEach.call(document.querySelectorAll("#akProd [data-akp]"),function(b){ b.classList.toggle("on",b.dataset.akp===pr); });
         st0.innerHTML='<div class="ak-scr">'+S[step].h(x)+'</div>';
         $("akDots").innerHTML=S.map(function(o,i){ return '<button type="button" data-i="'+i+'" class="'+(i===step?'on':(i<step?'done':''))+'" aria-label="Schritt '+(i+1)+'"></button>'; }).join("");
@@ -13944,7 +13964,7 @@ function foView(){ var card=function(t,big,txt,tag){ return '<div class="fo-c"><
     M.innerHTML=h; M.classList.add("on"); }
   function ui(){ var B=document.getElementById("paBox"); if(B){ [].forEach.call(B.querySelectorAll("[data-pa]"),function(x){ x.classList.toggle("on",(x.dataset.pa==="1")===!!P.on); }); B.classList.toggle("on",!!P.on); var a=document.getElementById("paN1"), b=document.getElementById("paN2"); if(a&&document.activeElement!==a) a.value=P.n1||""; if(b&&document.activeElement!==b) b.value=P.n2||""; }
     var G=document.getElementById("paBadge"); if(!G) return; var p=pg(), bc=document.body.classList, show=P.on&&PG.indexOf(p)>=0&&(bc.contains("tm-erst")||bc.contains("tm-serv")); G.classList.toggle("on",show); if(!show) return;
-    G.innerHTML='<span class="pa-lb">✎ Zahlen von</span><span class="pa-seg"><button type="button" data-pgo="1" class="'+(P.cur===1?'on':'')+'">'+esc(nm(1))+'</button><button type="button" data-pgo="2" class="'+(P.cur===2?'on':'')+'">'+esc(nm(2))+'</button></span><button type="button" class="pa-r" data-pres="1">👥 Ergebnis</button>'; }
+    G.innerHTML='<button type="button" class="pa-r" data-pres="1" title="Ergebnis für beide">👥 Ergebnis</button>'; }
   document.addEventListener("click",function(e){ var t=e.target.closest&&e.target.closest("[data-pa],[data-pgo],[data-pres],[data-prx],[data-prall]"); if(!t) return; e.stopPropagation();
     if(t.dataset.pgo){ swap(+t.dataset.pgo); return; }
     if(t.dataset.pres){ openRes(pg()); return; } if(t.dataset.prall){ openRes("all"); return; } if(t.dataset.prx){ document.getElementById("paRes").classList.remove("on"); return; }
@@ -13952,6 +13972,23 @@ function foView(){ var card=function(t,big,txt,tag){ return '<div class="fo-c"><
   ["paN1","paN2"].forEach(function(id,ix){ var el=document.getElementById(id); if(!el) return; el.addEventListener("click",function(e){ e.stopPropagation(); }); el.addEventListener("input",function(){ P[ix?"n2":"n1"]=el.value.trim(); save(); ui(); }); });
   new MutationObserver(ui).observe(document.body,{attributes:true,attributeFilter:["class"]}); ui();
   window.teaPaarRes=openRes;
+  var DUPDEF=["life","staat","bavtopf","avdtopf","priv","loesung"];
+  window.teaPaar=function(){ return {on:!!P.on,cur:P.cur||1,nm:nm,akDup:!!P.akDup,rlDup:Array.isArray(P.rlDup)?P.rlDup:DUPDEF}; };
+  var RLD=[["life","Dein Wunsch"],["staat","Gesetzliche Rente & was schon da ist"],["luecke","Deine Lücke"],["bavtopf","Betriebsrente"],["avdtopf","Altersvorsorgedepot (Grafik)"],["avx","AVD: bis 85 oder lebenslang"],["priv","Private Vorsorge"],["entn","Entnahmeplan"],["loesung","Die Lösung – deine Empfehlung"],["toepfe","Zwei Töpfe"],["zahl","Dein Betrag am Tag"]];
+  var HOST={rente:"#rlSet",ak:"#akCard .ak-prep",vasp:"#vaEd",kv:"#kvCard .selprep"};
+  function setHtml(p){ var h='<div class="pa-st-h">👥 Paar-Beratung</div><div class="pa-st-r"><span>Zahlen bearbeiten von</span><span class="pa-seg"><button type="button" data-pgo="1" class="'+(P.cur===1?'on':'')+'">'+esc(nm(1))+'</button><button type="button" data-pgo="2" class="'+(P.cur===2?'on':'')+'">'+esc(nm(2))+'</button></span></div>';
+    if(p==="ak") h+='<label class="pa-ck"><input type="checkbox" data-pad="ak"'+(P.akDup?' checked':'')+'><span><b>BU für beide gewünscht</b><small>Dann kommt „Dein Einkommen bleibt“ zweimal – mit den Zahlen von '+esc(nm(1))+' und von '+esc(nm(2))+'. Alle anderen Folien nur einmal.</small></span></label>';
+    if(p==="rente"){ var dd=window.teaPaar().rlDup; h+='<div class="pa-st-s">Diese Folien kommen für beide (alle anderen nur einmal):</div><div class="pa-dl">'+RLD.map(function(r){ return '<label><input type="checkbox" data-prd="'+r[0]+'"'+(dd.indexOf(r[0])>=0?' checked':'')+'> '+r[1]+'</label>'; }).join("")+'</div>'; }
+    return h; }
+  function mount(){ var p=pg(); Object.keys(HOST).forEach(function(k){ var host=document.querySelector(HOST[k]); if(!host) return; var box=host.querySelector(":scope > .pa-st");
+      if(!P.on||k!==p){ if(box) box.remove(); return; }
+      if(!box){ box=document.createElement("div"); box.className="pa-st no-print"; var sm=host.querySelector(":scope > summary"); if(sm) sm.insertAdjacentElement("afterend",box); else host.insertBefore(box,host.firstChild); }
+      if(!box.contains(document.activeElement)) box.innerHTML=setHtml(k); }); }
+  document.addEventListener("change",function(e){ var t=e.target;
+    if(t.matches&&t.matches(".pa-st [data-pad]")){ P.akDup=t.checked; save(); var n=document.getElementById("akNetto"); if(n) n.dispatchEvent(new Event("input",{bubbles:true})); mount(); }
+    else if(t.matches&&t.matches(".pa-st [data-prd]")){ var dd=window.teaPaar().rlDup.slice(), k=t.dataset.prd, i=dd.indexOf(k); if(t.checked&&i<0) dd.push(k); if(!t.checked&&i>=0) dd.splice(i,1); P.rlDup=dd; save(); } },true);
+  new MutationObserver(mount).observe(document.body,{attributes:true,attributeFilter:["class"]}); setTimeout(mount,300); document.addEventListener("toggle",function(){ mount(); },true);
+  [].forEach.call(document.querySelectorAll("[data-pa]"),function(x){ x.addEventListener("click",function(){ setTimeout(mount,0); }); });
   try{ sessionStorage.removeItem("tea-pa-deck"); }catch(e){}
 })();</script>
 <script>(function(){
