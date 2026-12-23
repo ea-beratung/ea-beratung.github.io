@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 22:10";</script>
+window.TEA_VER="23.12. 22:15";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -13927,7 +13927,7 @@ function foView(){ var c3=function(ic,t,big,short,tag,more){ return '<div class=
     $("taTabs").innerHTML=TABS.map(function(x){ return '<button type="button" data-ttab="'+x[0]+'" class="'+(T.tab===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join("");
     var v=T.tab==="home"?hoView():T.tab==="nw"?nwView():T.tab==="sk"?skView():T.tab==="kg"?kgView():T.tab==="kr"?krView():T.tab==="fo"?foView():T.tab==="ck"?ckView():fpView();
     var tl={fp:"Dein Fahrplan",nw:"Netzwerkanalyse",sk:"Deine Stärken",kg:"Das Kontaktgespräch",kr:"Karriere & Einkommen",fo:"Förderung & Extras 2026",ck:"Checkliste für den Start"}[T.tab];
-    sec.innerHTML=(T.tab==="home"?'':'<div class="ta-coach no-print"><button type="button" data-tcoach="1">📤 Stand an meinen Coach</button><span>per WhatsApp · nur Zahlen, keine Namen</span></div>')+(T.tab==="fp"||T.tab==="home"?'':'<div class="ta-head"><small>Fahrplan · Starter</small><h2>'+tl+'</h2></div>')+v;
+    sec.innerHTML=(T.tab!=="nw"?'':'<div class="ta-coach no-print"><button type="button" data-tcoach="1">📤 Stand an meinen Coach</button><span>per WhatsApp · nur Zahlen, keine Namen</span></div>')+(T.tab==="fp"||T.tab==="home"?'':'<div class="ta-head"><small>Fahrplan · Starter</small><h2>'+tl+'</h2></div>')+v;
     [].forEach.call($("taTabs").querySelectorAll("[data-ttab]"),function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); T.tab=b.dataset.ttab; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); }); });
     bind(); }
   function bind(){ var root=document.getElementById("taSec");
