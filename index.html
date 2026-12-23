@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="24.12. 00:30";</script>
+window.TEA_VER="24.12. 00:55";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3957,6 +3957,7 @@ tr.fsrow td{text-align:left}
 abbr.gl{text-decoration:none;border-bottom:1.5px dotted #B8955A;cursor:help}abbr.gl:hover,abbr.gl:focus{background:#FBF1DC;outline:none;border-radius:3px}
 .fp3-gla{max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:6px}.fp3-gla p{margin:0;font-size:14px;line-height:1.5;color:#4F4A42}.fp3-gla p b{font:700 14px Inter,system-ui,sans-serif!important;color:#8E6C38;margin-right:4px}
 .fp3-gl{text-transform:none!important;letter-spacing:0!important;font-size:12.5px}
+.fp3-mb{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}.fp3-mb span{font-size:13.5px;color:#6B6358}.fp3-mb span button{border:1.5px solid #E2D2B2;background:#fff;cursor:pointer;font:700 13px Inter,system-ui,sans-serif;color:#8E6C38;padding:8px 14px;border-radius:999px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -13818,7 +13819,7 @@ var qrcode = function() {
       '<label>Start deiner Selbstständigkeit<input type="date" data-tmef="d" value="'+(m.d||new Date().toISOString().slice(0,10))+'"></label>'+
       '<label>Vorname deines Coaches<input data-tmef="cn" value="'+(m.cn||"").replace(/"/g,"")+'" placeholder="z. B. Max" autocomplete="off"></label>'+
       '<label>WhatsApp-Nummer deines Coaches<input type="tel" data-tmef="tel" value="'+String(T.ctel||"").replace(/[^\d+ \/-]/g,"")+'" placeholder="z. B. 0176 …" autocomplete="off"></label>'+
-      '</div><button type="button" class="fp3-go" data-tme="save">Los geht’s ›</button></div>';
+      '</div><div class="fp3-mb"><button type="button" class="fp3-go" data-tme="save">Los geht’s ›</button><span>Neues Handy oder Daten weg? <button type="button" data-tres>📂 Sicherung laden</button><input type="file" accept=".json,application/json" data-tresf hidden></span></div></div>';
     var st=meStart(), wk=st?Math.max(1,Math.floor((Date.now()-st.getTime())/6048e5)+1):null;
     return '<div class="fp3-hi"><b>Hallo '+m.n.replace(/</g,"")+' 👋</b>'+(wk?'<span>Woche '+wk+' deiner Selbstständigkeit</span>':'')+(m.cn?'<span>Dein Coach: '+m.cn.replace(/</g,"")+'</span>':'')+'<button type="button" data-tme="edit" title="Angaben ändern">✎ ändern</button><button type="button" data-tgl="all" title="Alle Fachbegriffe erklärt">📖 Glossar</button></div>'; }
   function bakBox(){ var t=T.bak?new Date(T.bak):null, old=!t||(Date.now()-t.getTime())>12096e5;
