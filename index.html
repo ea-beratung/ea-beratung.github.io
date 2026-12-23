@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script>
 var UNT="Hey, anbei wie besprochen die Unterlagen, die ich für deine Vermögensplanung brauche:\n\n• Aktuelle Gehaltsabrechnung – als Selbstständiger der letzte Steuerbescheid\n• Renteninformation der Deutschen Rentenversicherung\n• Deine bestehenden Versicherungen, Depots, Bausparer sowie Kredit- und/oder Finanzierungsverträge\n• Unterlagen zur Altersvorsorge (z. B. Riester, Basisrente, Betriebsrente, private Rente)\n\nBilder oder PDFs reichen – schick mir einfach alles hier per WhatsApp. Vielen Dank!";
-window.TEA_VER="23.12. 21:20";</script>
+window.TEA_VER="23.12. 21:30";</script>
 <script>
     // ===== Folien an/aus (für alle Themen) =====
     window.teaVis=(function(){ var H; try{ H=JSON.parse(localStorage.getItem("tea-hide-v1"))||{}; }catch(e){ H={}; }
@@ -3909,6 +3909,12 @@ button.fp2-inf{border:0;padding:0;cursor:pointer}
 .fp2-cm{border:0;cursor:pointer;margin-left:8px;background:#25A35A;color:#fff;font:700 12.5px/1 Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;vertical-align:1px;box-shadow:0 4px 12px rgba(37,163,90,.25)}.fp2-cm:hover{background:#1E8A4B}
 .fp2-pmb span b{font-family:inherit;font-size:inherit;font-weight:700;color:#1B1915}
 .fp2-gw18{display:flex;flex-direction:column;gap:6px;margin-top:6px}.fp2-gw18 b{font:700 13.5px Inter,system-ui,sans-serif!important;color:#1B1915}.fp2-pmb{max-height:92vh;overflow:auto}
+.fo3{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:12px!important}
+.fo3-c{background:#fff;border:1.5px solid #EADFCB;border-radius:18px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}.fo3-c:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(142,108,56,.12)}
+.fo3-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#4F4A42}.fo3-h i{font-style:normal;font-size:20px}.fo3-h em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:#2F7A4F;background:#EAF4EC;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.fo3-b{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:700;color:#8E6C38;line-height:1.15}.fo3-c p{margin:0;font-size:14px;color:#5E574C}
+.fo3-c details{margin-top:auto;padding-top:6px}.fo3-c summary{cursor:pointer;font-size:12px;font-weight:700;color:#A88449;list-style:none}.fo3-c summary::before{content:"ⓘ ";}.fo3-c details[open] summary{margin-bottom:4px}.fo3-c details div{font-size:12.5px;color:#6B6358;line-height:1.5;background:#FBF6EC;border-radius:10px;padding:8px 10px}
+.fo3-tg{align-self:flex-start;font-style:normal;font-size:11.5px;font-weight:800;color:#2F7A4F;background:#EAF4EC;border-radius:999px;padding:3px 9px}
 </style>
 </head>
 <body>
@@ -13817,7 +13823,8 @@ var qrcode = function() {
     else if(m==="ein") h+='<div class="ta-ein">'+EINW.map(function(x){ return '<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'; }).join("")+'</div><h4>Weitere Einwände & meine Antwort</h4><textarea data-tst="ein" rows="4" placeholder="Einwand – meine Antwort">'+esc(T.st.ein||"")+'</textarea>';
     else h+='<div class="ta-dlg"><div><small>Einstieg & Verweis auf die Empfehlung</small><p>„Hi, hier ist [dein Name] aus [Ort]. Spreche ich mit [Empfehlung]? … Ich rufe mit liebem Gruß von [Empfehlungsgeber] an. Hat er/sie meinen Anruf schon angekündigt?“</p></div></div><div class="ta-2"><div class="ta-br"><b>Antwort: Ja</b><div><small>Nachfragen</small><p>„Prima. Was hat er/sie dir denn über mich erzählt?“</p></div><div><small>Terminieren</small><p>„Super. Dann geht’s jetzt nur noch darum, einen gemeinsamen Termin abzustimmen.“</p></div></div><div class="ta-br"><b>Antwort: Nein</b><div><small>Licht ins Dunkle</small><p>„Darf ich mal Licht ins Dunkle bringen, warum ich dich anrufe?“</p></div><div><small>Vorstellung</small><p>„Ich bin selbstständig im Bereich Finanzen. Eine Frage: Wie wichtig ist dir das Thema Geld?“</p></div><div><small>Vertiefen</small><p>„Warum? – Mal angenommen, ich würde es schaffen, dass auch du finanziell besser aufgestellt bist – wäre das grundsätzlich interessant?“</p></div><div><small>Terminieren</small><p>„Super. Dann geht’s nur noch darum, einen gemeinsamen Termin zu finden!“</p></div></div></div><h4>Meine eigene Formulierung</h4><textarea data-tst="emp" rows="4">'+esc(T.st.emp||"")+'</textarea>';
     return h; }
-function foView(){ var card=function(t,big,txt,tag){ return '<div class="fo-c"><div class="fo-t">'+t+(tag?'<em>'+tag+'</em>':'')+'</div><div class="fo-b">'+big+'</div><p>'+txt+'</p></div>'; };
+function foView(){ var c3=function(ic,t,big,short,tag,more){ return '<div class="fo3-c"><div class="fo3-h"><i>'+ic+'</i><span>'+t+'</span></div><div class="fo3-b">'+big+'</div>'+(tag?'<em class="fo3-tg">'+tag+'</em>':'')+'<p>'+short+'</p>'+(more?'<details><summary>Bedingungen</summary><div>'+more+'</div></details>':'')+'</div>'; };
+    var card=function(t,big,txt,tag){ return '<div class="fo-c"><div class="fo-t">'+t+(tag?'<em>'+tag+'</em>':'')+'</div><div class="fo-b">'+big+'</div><p>'+txt+'</p></div>'; };
     var parts=[["Existenzgründer-Bonus",18000,"#8E6C38"],["Existenzgründer-Bonus PLUS",18000,"#B8955A"],["Kundenbestandsbonus",15000,"#2F7A4F"],["KV-Förderbonus",4800,"#2E6E73"]], sum=parts.reduce(function(t,p){ return t+p[1]; },0);
     return '<div class="fo2"><small>Was die DVAG dir zum Start mitgibt</small><h3>Bis zu <span class="fo2-n" data-to="'+sum+'">'+nf(sum)+' €</span><br>Starthilfe – zusätzlich zu deiner Vergütung.</h3>'+
       '<div class="fo2-bar">'+parts.map(function(p,i){ return '<i style="flex:'+p[1]+';background:'+p[2]+';animation-delay:'+(0.3+i*0.2)+'s" title="'+p[0]+'"></i>'; }).join("")+'</div><div class="fo2-lg">'+parts.map(function(p){ return '<span><i style="background:'+p[2]+'"></i>'+p[0]+' <b>bis '+nf(p[1])+' €</b></span>'; }).join("")+'</div>'+
@@ -13829,39 +13836,37 @@ function foView(){ var card=function(t,big,txt,tag){ return '<div class="fo-c"><
         '<tr><td><b>VBAK</b> <small>Assistent Karriere</small></td><td>6,00 €</td><td>450 Einheiten eingereicht – oder 300 Einheiten und 2 Vertrauensmitarbeiter</td></tr>'+
         '<tr><td><b>VBAS</b> <small>Assistent Service</small></td><td>4,00 €</td><td>erfolgreich als Vertrauensmitarbeiter tätig</td></tr>'+
         '<tr><td><b>VM</b> <small>Vertrauensmitarbeiter</small></td><td>1,00 – 3,00 €</td><td>als Tippgeber, nach bestandener VM-Prüfung</td></tr></tbody></table></div>'+
-      '<h3 class="ta-h3">Starthilfe im Hauptberuf – die ersten 4 Jahre</h3><div class="fo-g">'+
-        card("Existenzgründer-Bonus","500 € im Monat","36 Monate lang ab dem Start im Hauptberuf. Dafür eigene Einheiten (Summe der letzten 3 Monate): ab Monat 3 mindestens 300, steigend bis 600 ab Monat 27. Stornoquote (EQF) höchstens 20.","bis 18.000 €")+
-        card("Existenzgründer-Bonus PLUS","bis 1.500 € im Quartal","Von der Generali in den ersten 36 Monaten – wenn du den Existenzgründer-Bonus bekommst und im Quartal je 20 Einheiten in Leben, Kranken und Sach schreibst.","bis 18.000 €")+
-        card("KV-Förderbonus","200 € im Monat","24 Monate lang, wenn du selbst eine Krankheitskostenvollversicherung bei der Generali abschließt.","bis 4.800 €")+
-        card("Karrierebonus","250 – 1.000 € im Monat","In den ersten 36 Monaten je nach Stufe: AL/P2 250 € · RGS/P3 500 € · GS/P4 750 € · HGS 1.000 € – solange du die Bedingungen deiner Stufe erfüllst.")+
-        card("Beförderungsbonus","1.200 – 12.000 €","Für jede Beförderung in den ersten 36 Monaten: P2 1.200 € · P3 1.500 € · P4 1.800 € · RGS 3.000 € · GS 6.000 € · HGS 12.000 €. Im 42. Monat noch einmal der Betrag deiner höchsten Stufe, wenn du sie zwischen Monat 37 und 42 mindestens zweimal bestätigst.")+
-        card("Kundenbestandsbonus","bis 15.000 €","Im 4. Jahr (Monat 37–48): 75 Neukunden im Bestand = 9.000 € · 100 = 12.000 € · 125 = 15.000 €. Ein Neukunde zählt mit mindestens 2 Verträgen aus 2 Sparten und 50 Einheiten. Stornoquote (EQF) höchstens 12.")+
-        card("Neukundenbonus PLUS","bis 250 € je Neukunde","Für alle Hauptberufler bis Dezember 2027: ab dem 6. Neukunden im Jahr 100 € plus je 50 € für Leben, Kranken und Sach – höchstens 10.000 € im Jahr.","bis 10.000 €/Jahr")+
-      '</div><p class="ta-fine">Karrierebonus, Beförderungsbonus und Kundenbestandsbonus gelten für neue Hauptberufler seit dem 05.12.2024 in den ersten Jahren.</p>'+
-      '<h3 class="ta-h3">Für dich als Coach</h3><div class="fo-g">'+
-        card("Ausbilder-Bonus","4,00 € je Einheit","Für jede eigene Einheit deines neuen Hauptberuflers – 36 Monate lang. Weitere 4,00 € je Einheit gehen an die übergeordnete Struktur. Ab 600 Einheiten deines Partners.")+
-        card("Zukunftspaket für Coaches","bis 7.500 € + mtl. Bonus","Kundenbestandsbonus 4.500 – 7.500 € je neuem Hauptberufler · Karrierebonus 250 – 1.000 € im Monat (als Elite-Club-Mitglied) · Beförderungsbonus in gleicher Höhe wie beim Partner.")+
-        card("Elite-Club-Bonus","1,50 – 2,00 € je Einheit","Auf die Einheiten deiner neuen Partner – für Elite-, Kapitäns- und Admirals-Club-Mitglieder.")+
-        card("Förderprovision","0,45 / 0,90 € je Einheit","Auf die Gruppeneinheiten – ab 6.000 bzw. 12.000 Einheiten Netto Gruppe in 12 Monaten.")+
+            '<h3 class="ta-h3">Starthilfe im Hauptberuf – die ersten 4 Jahre</h3><div class="fo-g fo3">'+
+        c3("🚀","Existenzgründer-Bonus","500 € / Monat","3 Jahre lang – wenn dein Eigengeschäft läuft.","bis 18.000 €","36 Monate ab dem Start im Hauptberuf. Eigene Einheiten (Summe der letzten 3 Monate): ab Monat 3 mindestens 300, steigend bis 600 ab Monat 27. Stornoquote (EQF) höchstens 20.")+
+        c3("➕","Existenzgründer-Bonus PLUS","bis 1.500 € / Quartal","Extra von der Generali – für ausgewogenes Geschäft.","bis 18.000 €","In den ersten 36 Monaten, wenn du den Existenzgründer-Bonus bekommst und im Quartal je 20 Einheiten in Leben, Kranken und Sach schreibst.")+
+        c3("🩺","KV-Förderbonus","200 € / Monat","Zuschuss zu deiner eigenen Krankenversicherung.","bis 4.800 €","24 Monate lang, wenn du selbst eine Krankheitskostenvollversicherung bei der Generali abschließt.")+
+        c3("📈","Karrierebonus","250 – 1.000 € / Monat","Je höher deine Stufe, desto mehr.","","In den ersten 36 Monaten: AL/P2 250 € · RGS/P3 500 € · GS/P4 750 € · HGS 1.000 € – solange du die Bedingungen deiner Stufe erfüllst.")+
+        c3("🏅","Beförderungsbonus","1.200 – 12.000 €","Einmalig für jede Beförderung.","","In den ersten 36 Monaten: P2 1.200 € · P3 1.500 € · P4 1.800 € · RGS 3.000 € · GS 6.000 € · HGS 12.000 €. Im 42. Monat noch einmal der Betrag deiner höchsten Stufe, wenn du sie zwischen Monat 37 und 42 mindestens zweimal bestätigst.")+
+        c3("👥","Kundenbestandsbonus","bis 15.000 €","Im 4. Jahr – für deinen aufgebauten Kundenstamm.","","Monat 37–48: 75 Neukunden = 9.000 € · 100 = 12.000 € · 125 = 15.000 €. Ein Neukunde zählt mit mindestens 2 Verträgen aus 2 Sparten und 50 Einheiten. Stornoquote (EQF) höchstens 12.")+
+        c3("✨","Neukundenbonus PLUS","bis 250 € / Neukunde","Für jeden weiteren Neukunden im Jahr.","bis 10.000 €/Jahr","Für alle Hauptberufler bis Dezember 2027: ab dem 6. Neukunden im Jahr 100 € plus je 50 € für Leben, Kranken und Sach.")+
+      '</div><p class="ta-fine">Karriere-, Beförderungs- und Kundenbestandsbonus gelten für neue Hauptberufler seit dem 05.12.2024. Tippe auf „Bedingungen“ für die Details.</p>'+
+      '<h3 class="ta-h3">Für dich als Coach</h3><div class="fo-g fo3">'+
+        c3("🎓","Ausbilder-Bonus","4,00 € je Einheit","Auf das Geschäft deines neuen Hauptberuflers.","","Für jede eigene Einheit deines neuen Hauptberuflers – 36 Monate lang, ab 600 Einheiten deines Partners. Weitere 4,00 € je Einheit gehen an die übergeordnete Struktur.")+
+        c3("🎁","Zukunftspaket","bis 7.500 € + Bonus","Du wirst mitbelohnt, wenn dein Partner wächst.","","Kundenbestandsbonus 4.500 – 7.500 € je neuem Hauptberufler · Karrierebonus 250 – 1.000 € im Monat (als Elite-Club-Mitglied) · Beförderungsbonus in gleicher Höhe wie beim Partner.")+
+        c3("⭐","Elite-Club-Bonus","1,50 – 2,00 € je Einheit","Extra auf die Einheiten deiner neuen Partner.","","Für Elite-, Kapitäns- und Admirals-Club-Mitglieder.")+
+        c3("🏗️","Förderprovision","0,45 / 0,90 € je Einheit","Auf die Einheiten deiner ganzen Gruppe.","","Ab 6.000 bzw. 12.000 Einheiten Netto Gruppe in 12 Monaten.")+
       '</div>'+
-      '<h3 class="ta-h3">Für Praxis-Profis</h3><div class="fo-g">'+
-        card("Erfolgsprovision","+ 3,25 € je Einheit","Im Hauptberuf ab AL bei starkem Eigengeschäft: je nach Dauer im Schnitt 150 – 300 eigene Einheiten im Monat. Im Nebenberuf als VBAK +2,00 €.")+
-        card("Leistungs-Bonus Praxis","+ 0,40 / 0,80 € je Einheit","Ab P5 bzw. RD1 mit 3.000 bzw. 4.800 eigenen Einheiten in 12 Monaten.")+
-        card("Kundenleistungs-Bonus","200 – 8.500 € im Monat","Je nach Bestandsvolumen – ab 500.000 €.")+
+      '<h3 class="ta-h3">Für Praxis-Profis</h3><div class="fo-g fo3">'+
+        c3("💪","Erfolgsprovision","+ 3,25 € je Einheit","Extra für starkes Eigengeschäft.","","Im Hauptberuf ab AL – je nach Dauer im Schnitt 150 – 300 eigene Einheiten im Monat. Im Nebenberuf als VBAK +2,00 €.")+
+        c3("🏆","Leistungs-Bonus","+ 0,40 / 0,80 € je Einheit","Für Top-Berater ab P5 bzw. RD1.","","Mit 3.000 bzw. 4.800 eigenen Einheiten in 12 Monaten.")+
+        c3("📊","Kundenleistungs-Bonus","200 – 8.500 € / Monat","Je größer dein Bestand, desto mehr.","","Je nach Bestandsvolumen – ab 500.000 €.")+
       '</div>'+
-      '<h3 class="ta-h3">Abgesichert & belohnt</h3><div class="ta-tw"><table class="ta-t ro"><thead><tr><th>Versorgung</th><th>ab AL</th><th>ab RGS/P2</th><th>ab GS/P3</th><th>ab RD1/P5</th><th>ab D/P7</th></tr></thead><tbody>'+
-        '<tr><td><b>Familien-Absicherungsplan</b></td><td>Unfall 25.000 €</td><td>Risiko + Unfall 50.000 €</td><td>100.000 €</td><td>150.000 €</td><td>200.000 €</td></tr>'+
-        '<tr><td><b>VASP Grundversorgung</b></td><td>–</td><td>1.500 € Einzahlung</td><td>✓</td><td>✓ + weitere 1.500 €</td><td>✓ + weitere 1.500 €</td></tr>'+
-        '<tr><td><b>Aufbauversorgung</b> <small>VA oder Investmentdepot</small></td><td>–</td><td>–</td><td>500 – 3.000 €</td><td>500 – 3.000 €</td><td>500 – 3.000 €</td></tr>'+
-        '<tr><td><b>Krankenhaus-Tagegeld</b></td><td>–</td><td>25 € täglich</td><td>✓</td><td>✓</td><td>✓</td></tr>'+
-        '<tr><td><b>Freiwillige Versicherung VBG</b></td><td>–</td><td>30.000 – 120.000 €</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div>'+
-      '<div class="fo-g">'+
-        card("Zuschuss Gewerbezulassung","Kosten über 1.000 €","Für die Zulassung nach §§ 34c/34f/34i GewO inklusive IHK-Prüfungsgebühren – gegen Nachweis.")+
-        card("Unterstützungskasse","Hilfe in Notlagen","Wenn du als Hauptberufler unverschuldet länger als 2 Monate nicht arbeiten kannst – etwa durch Krankheit oder Unfall.")+
-        card("Gesundheits-Check","2 Tage in Marburg","Für Direktionsleiter, Club-Mitglieder und bei Beförderung zum HGS, RD1, RD2, P6 oder P7.")+
-        card("Leistung punktet","Reisen gegen Punkte","Punkte für deine Erfolge, einlösbar in den VILA-VITA-Anlagen. Extra bei Beförderung: AL 1.000 · RGS 4.000 · GS 8.000 Punkte. 2026 zusätzlich 4.000 Pannonia-Punkte für neue Hauptberufler bei RGS oder GS innerhalb von 36 Monaten.")+
+      '<h3 class="ta-h3">Abgesichert & belohnt</h3><div class="fo-g fo3">'+
+        c3("🛡️","Familien-Absicherung","bis 200.000 €","Unfall- und Risikoschutz für deine Familie.","ab AL","AL: Unfall 25.000 € · RGS/P2: Risiko + Unfall 50.000 € · GS/P3: 100.000 € · RD1/P5: 150.000 € · D/P7: 200.000 €.")+
+        c3("🏦","VASP","1.500 € Einzahlung","Deine Grundversorgung von der Gesellschaft.","ab RGS/P2","Ab RGS/P2 1.500 € Einzahlung. Ab RD1/P5 und ab D/P7 je weitere 1.500 €.")+
+        c3("💰","Aufbauversorgung","500 – 3.000 €","In VA oder Investmentdepot.","ab GS/P3","Ab GS/P3, als Vermögensaufbau oder Investmentdepot.")+
+        c3("🏥","Krankenhaus-Tagegeld","25 € / Tag","Wenn du ins Krankenhaus musst.","ab RGS/P2","Ab RGS/P2 25 € täglich. Dazu freiwillige Versicherung bei der VBG über 30.000 – 120.000 €.")+
+        c3("🧾","Gewerbe-Zuschuss","Zuschuss","Für Zulassungskosten über 1.000 € (§ 34c/f/i).","","Inklusive IHK-Prüfungsgebühren – gegen Nachweis.")+
+        c3("🤝","Unterstützungskasse","Hilfe in Notlagen","Wenn du länger ausfällst.","","Für Hauptberufler, die unverschuldet länger als 2 Monate nicht arbeiten können – etwa durch Krankheit oder Unfall.")+
+        c3("❤️","Gesundheits-Check","2 Tage Marburg","Ein großer Check-up für dich.","","Für Direktionsleiter, Club-Mitglieder und bei Beförderung zum HGS, RD1, RD2, P6 oder P7.")+
+        c3("🌴","Leistung punktet","Reisen gegen Punkte","Punkte sammeln, Urlaub einlösen.","","Einlösbar in den VILA-VITA-Anlagen. Extra bei Beförderung: AL 1.000 · RGS 4.000 · GS 8.000 Punkte. 2026 zusätzlich 4.000 Pannonia-Punkte für neue Hauptberufler bei RGS oder GS innerhalb von 36 Monaten.")+
       '</div>'+
-      '<p class="ta-fine">Freiwillige Leistungen der Gesellschaft – ein Rechtsanspruch besteht nicht. Vereinfachte Zusammenfassung von „Leistung lohnt sich 2026“. Maßgeblich sind der Vermögensberater-Vertrag, die Bedingungen unter www.dvag-vertrag.de und die VB-Welt („Karriere & Vergütung“). Alle Beträge sind Möglichkeiten bei erfüllten Bedingungen – keine Einkommenszusage.</p>'; }
+'<p class="ta-fine">Freiwillige Leistungen der Gesellschaft – ein Rechtsanspruch besteht nicht. Vereinfachte Zusammenfassung von „Leistung lohnt sich 2026“. Maßgeblich sind der Vermögensberater-Vertrag, die Bedingungen unter www.dvag-vertrag.de und die VB-Welt („Karriere & Vergütung“). Alle Beträge sind Möglichkeiten bei erfüllten Bedingungen – keine Einkommenszusage.</p>'; }
   function krView(){ var ein=+(T.st.ein_ziel||3600)||0, man=ein/100;
     return '<div class="ta-3c st">'+[["VBA","Vermögensberater-Assistent · nebenberuflich","Basics absolviert, erste eigene Mandanten. VBA-Prüfung ab Monat 2 online über die DBBV."],["AL","Agenturleiter · hauptberuflich","Eigene Zulassung, eigener Mandantenstamm, volle Beratungsverantwortung. Prüfung online über die DBBV."],["Unternehmer","mit Team · nach dem Wechsel","Menschen einstellen, ausbilden und führen – bis zur eigenen Regionalgeschäftsstelle."]].map(function(x){ return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small><span>'+x[2]+'</span></div>'; }).join("")+'</div>'+
       '<div class="ta-cond"><h3 class="ta-h3">Die vier Bedingungen für den Wechsel in den Hauptberuf</h3>'+[["💶","Einkommen","Deine Vergütung trägt über mehrere Monate stabil deine Lebenshaltung – im Durchschnitt, nicht in einem guten Monat."],["🛟","Rücklage","Die Reserve steht und ist nicht schon verplant."],["🎓","Können","Sachkunde läuft oder ist abgeschlossen, du führst Termine allein und sicher."],["📈","Stufen","10 Erst- bzw. Fürsprecher-Gespräche → VBA. 600 Einheiten im 3-Monats-Schnitt → AL."]].map(function(x){ return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b><em>'+x[2]+'</em></div>'; }).join("")+'</div>'+
